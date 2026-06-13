@@ -1,0 +1,663 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Flux Command files</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">Tutorial</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a class="active" href="command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../fileformats/index.html">File formats</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../fileformats/fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../lasertechno/index.html">Recepies Lasertechno</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">Tutorial</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="command.html">Flux Command files</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Flux Command files</h1>
+<div class="sect1">
+<h2 id="_overview">Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>Test (29, "Test tooling for all machines", …)</code> lives in
+<code>Bend Tech/BendTooling.cs</code> (fixture 6, <code>Test_C187404</code>).
+Its job is to run bend tooling against <strong>every machine that Flux knows about</strong> and
+record which ones pass or fail.</p>
+</div>
+<div class="paragraph">
+<p>The entire logic is driven through the <code>RunScript</code> mechanism: instead of
+clicking through the Flux UI, the test injects C# code directly into the
+running Flux process and lets Flux execute it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_test_step_by_step">The Test Step by Step</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_full_source">Full Source</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (29, "Test tooling for all machines", Skip = true, Type = TestType.Other)]
+public void Test_C187404 () {
+    // 1. Remove any leftover results file from a previous run
+    if (File.Exists (tempPath + "results.txt"))
+        File.Delete (tempPath + "results.txt");
+
+    var commands = new List&lt;string&gt; ();
+
+    // 2. First script: snapshot the list of all available machines
+    commands.Add ("var machines = Machine.Available;");
+
+    // 3. Ensure the required tool catalogs are installed
+    InstallCatalog (29);
+    InstallCatalog (11);
+
+    // 4. Second script: set up the test part, results file path, and result list
+    commands.Add (
+        "var testPart = Part.Load(@\"" + tData + "00.01.dxf\"); " +
+        "var resultFile = @\"" + tempPath + "results.txt\"; " +
+        "var results = new List&lt;string&gt;();"
+    );
+
+    // 5. Third script: iterate every machine ID and run bend tooling
+    commands.Add (
+        "foreach (var mcID in machines) {" +
+            "if (!Machine.Installed.Contains(mcID)) Machine.Install(mcID.ToString());" +
+            "var bMachine = BendMachine.Get(mcID.ToString());" +
+            "if (bMachine != null) {" +
+                "testPart = Part.Load(@\"" + tData + "00.01.dxf\");" +
+                "testPart.FoldTo3D();" +
+                "testPart.MakeBendTech(bMachine);" +
+                "if (testPart.BendTech.ErrorCount == 0)" +
+                    "results.Add(mcID.ToString() + \" Passed\");" +
+                "else" +
+                    "results.Add(mcID.ToString() + \" Failed\");" +
+            "}" +
+        "}"
+    );
+
+    // 6. Fourth script: write the pass/fail list to disk
+    commands.Add ("System.IO.File.WriteAllLines(resultFile, results);");
+
+    // 7. Fire all four script lines in a single RunScript call
+    RunScript (commands);
+
+    // 8. Poll (max 10 minutes) until the results file appears
+    int i = 0;
+    while (!File.Exists (tempPath + "results.txt") || i &lt; 10) {
+        Thread.Sleep (60000);
+        i += 1;
+    }
+
+    // 9. Restore Flux data to a clean state
+    ResetFluxData (true);
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_1_remove_old_results">Step 1 – Remove Old Results</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">if (File.Exists (tempPath + "results.txt"))
+    File.Delete (tempPath + "results.txt");</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The test writes its output to <code>results.txt</code> in the temp directory.
+If a file from a previous (possibly crashed) run still exists it would make
+the poll-loop at step 8 exit immediately with stale data.
+Deleting it first guarantees the file that eventually appears belongs to
+this run.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_2_snapshot_available_machines">Step 2 – Snapshot Available Machines</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">commands.Add ("var machines = Machine.Available;");</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This is the first script line sent to Flux.
+<code>Machine.Available</code> returns the IDs of every machine in the Flux database
+(whether or not it is currently installed).
+The result is captured in <code>machines</code> so the foreach loop in step 5 can
+iterate it without querying the database again inside every iteration.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_3_install_tool_catalogs">Step 3 – Install Tool Catalogs</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">InstallCatalog (29);
+InstallCatalog (11);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Bend tooling cannot run without tool catalogs loaded.
+<code>InstallCatalog</code> is a helper in <code>Utils.cs</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">internal static void InstallCatalog (int catalog) {
+    if (IsRunning ())
+        RunScript ("Flux.BToolLibrary.Install(" + catalog + "); Flux.BTLIndex.Flush();");
+    else {
+        string folder = $"{fluxDataPath}Bendtools/{catalog}";
+        if (!File.Exists (folder + @"\marker.bin")) {
+            Directory.CreateDirectory (folder);
+            File.WriteAllText (folder + @"\marker.bin", "");
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If Flux is already running it sends a short <code>RunScript</code> call that calls
+<code>Flux.BToolLibrary.Install(id)</code> and then <code>Flux.BTLIndex.Flush()</code> to make
+the newly installed catalog immediately visible to the engine.
+If Flux is not yet running it creates the marker file on disk so that
+Flux picks up the catalog at startup.</p>
+</div>
+<div class="paragraph">
+<p>The two catalog IDs used here are:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ID</th>
+<th class="tableblock halign-left valign-top">Catalog</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">American (or Trumpf) standard tool catalog</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">29</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Amada tool catalog</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Installing both ensures the widest possible tool selection when tooling is
+attempted for machines from different manufacturers.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_4_load_the_part_and_prepare_result_storage">Step 4 – Load the Part and Prepare Result Storage</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">commands.Add (
+    "var testPart = Part.Load(@\"&lt;tData&gt;00.01.dxf\"); " +
+    "var resultFile = @\"&lt;tempPath&gt;results.txt\"; " +
+    "var results = new List&lt;string&gt;();"
+);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Three variables are declared inside the Flux script context:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>testPart</code></dt>
+<dd>
+<p>The sheet-metal part that will be bent.
+<code>00.01.dxf</code> is the standard single-bend test part used across many
+Fluxtester fixtures.
+Note that <code>tData</code> (the path to <code>Resources/tData/</code>) and <code>tempPath</code> are
+string-interpolated by C# <strong>before</strong> <code>commands.Add</code> is called, so the
+final script contains hard-coded absolute paths.</p>
+</dd>
+<dt class="hdlist1"><code>resultFile</code></dt>
+<dd>
+<p>The output path on disk where results will be written.</p>
+</dd>
+<dt class="hdlist1"><code>results</code></dt>
+<dd>
+<p>An in-memory list that accumulates one line per machine before being
+flushed to disk.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_5_iterate_every_machine_and_run_bend_tooling">Step 5 – Iterate Every Machine and Run Bend Tooling</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">commands.Add (
+    "foreach (var mcID in machines) {" +
+        "if (!Machine.Installed.Contains(mcID)) Machine.Install(mcID.ToString());" +
+        "var bMachine = BendMachine.Get(mcID.ToString());" +
+        "if (bMachine != null) {" +
+            "testPart = Part.Load(@\"&lt;tData&gt;00.01.dxf\");" +
+            "testPart.FoldTo3D();" +
+            "testPart.MakeBendTech(bMachine);" +
+            "if (testPart.BendTech.ErrorCount == 0)" +
+                "results.Add(mcID.ToString() + \" Passed\");" +
+            "else" +
+                "results.Add(mcID.ToString() + \" Failed\");" +
+        "}" +
+    "}"
+);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This is the core of the test.
+The foreach runs <strong>inside Flux</strong> — every line of the body is a Flux API call.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>Machine.Installed.Contains(mcID)</code> / <code>Machine.Install(…)</code></dt>
+<dd>
+<p>Some machines in <code>Machine.Available</code> may not be installed yet.
+If a machine is not installed it is installed on the fly so that
+<code>BendMachine.Get</code> can return a usable object.</p>
+</dd>
+<dt class="hdlist1"><code>BendMachine.Get(mcID.ToString())</code></dt>
+<dd>
+<p>Returns the <code>BendMachine</code> object for the given ID.
+Returns <code>null</code> for non-bend machines (e.g. fold or cut machines), which
+the <code>if (bMachine != null)</code> guard skips silently.</p>
+</dd>
+<dt class="hdlist1"><code>Part.Load(…)</code> inside the loop</dt>
+<dd>
+<p>The part is <strong>reloaded fresh</strong> for every machine iteration.
+Reusing the same part instance after <code>MakeBendTech</code> would leave it in a
+used state, potentially contaminating the next machine&#8217;s result.</p>
+</dd>
+<dt class="hdlist1"><code>testPart.FoldTo3D()</code></dt>
+<dd>
+<p>Converts the flat DXF geometry into a 3-D folded part.
+This is a prerequisite for bend technology calculation.</p>
+</dd>
+<dt class="hdlist1"><code>testPart.MakeBendTech(bMachine)</code></dt>
+<dd>
+<p>Runs the full bend-technology computation for the given machine.
+Flux selects tools, calculates bend sequences, and checks for collisions.</p>
+</dd>
+<dt class="hdlist1"><code>BendTech.ErrorCount == 0</code></dt>
+<dd>
+<p>The cleanest way to determine success: zero errors means tooling
+completed without issues.
+Anything else is recorded as Failed.</p>
+</dd>
+<dt class="hdlist1"><code>results.Add(…)</code></dt>
+<dd>
+<p>Appends either <code>"&lt;ID&gt; Passed"</code> or <code>"&lt;ID&gt; Failed"</code> to the in-memory list.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_6_write_results_to_disk">Step 6 – Write Results to Disk</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">commands.Add ("System.IO.File.WriteAllLines(resultFile, results);");</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>After the foreach completes, the entire result list is written to
+<code>results.txt</code> in one call.
+This is standard .NET I/O called from within the Flux scripting context —
+the script has access to the full .NET BCL.
+The file&#8217;s appearance on disk is also the signal the test process polls for
+in step 8.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_7_fire_the_script">Step 7 – Fire the Script</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">RunScript (commands);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>All four command strings added in steps 2, 4, 5, and 6 are passed to
+<code>RunScript</code> as a single <code>List&lt;string&gt;</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>RunScript</code> writes them as consecutive lines into <code>script.cs</code>, then sends
+the path to Flux over the <code>meta-flux</code> named pipe.
+Flux executes the file as a single C# compilation unit, so all variables
+declared in earlier lines (<code>machines</code>, <code>testPart</code>, <code>resultFile</code>, <code>results</code>)
+are still in scope when later lines reference them.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_8_poll_for_the_results_file">Step 8 – Poll for the Results File</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">int i = 0;
+while (!File.Exists (tempPath + "results.txt") || i &lt; 10) {
+    Thread.Sleep (60000);
+    i += 1;
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Because tooling every machine in the database can take many minutes, the
+test does not use a short timeout.
+It sleeps for 60 seconds per iteration and loops at least 10 times (10
+minutes) regardless.
+The loop exits as soon as <strong>both</strong> conditions are true: the file exists <strong>and</strong>
+at least 10 iterations have passed.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <code>|| i &lt; 10</code> (OR) means the loop always runs at least 10 minutes even if
+<code>results.txt</code> appears quickly.
+This guards against Flux writing an incomplete file and the test reading it
+mid-write.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_9_reset_flux_data">Step 9 – Reset Flux Data</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">ResetFluxData (true);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Clears the Flux data directory back to its factory state so that machines
+installed during the test (step 5) do not leak into subsequent tests.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_data_flow_summary">Data Flow Summary</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Test process (C#)                            Flux process (C# script host)
+─────────────────────────────────────────    ─────────────────────────────
+Build List&lt;string&gt; commands
+Write commands → tempPath/script.cs
+SubmitCommand("-script …script.cs")  ──────► Receive path on meta-flux pipe
+App.WaitWhileBusy()                          Load &amp; compile script.cs
+                                             var machines = Machine.Available
+InstallCatalog(29) ──RunScript──────────►    Flux.BToolLibrary.Install(29)
+InstallCatalog(11) ──RunScript──────────►    Flux.BToolLibrary.Install(11)
+RunScript(commands) ────────────────────►    Part.Load / FoldTo3D /
+                                               MakeBendTech  (for each machine)
+                                             File.WriteAllLines(resultFile, …)
+Poll File.Exists(results.txt) ◄──────────── results.txt written to disk
+ResetFluxData()</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_why_this_pattern">Why This Pattern</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Using <code>RunScript</code> with a <code>List&lt;string&gt;</code> instead of individual <code>RunScript</code>
+calls per machine has two concrete advantages:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Single pipe round-trip.</strong> The four script lines are sent as one file.
+Flux compiles and runs the entire script in one shot.
+Opening and closing the pipe once is cheaper than once per machine.</p>
+</li>
+<li>
+<p><strong>Shared variable scope.</strong> <code>machines</code>, <code>testPart</code>, <code>results</code>, and
+<code>resultFile</code> are declared once and reused across all lines.
+Individual <code>RunScript</code> calls each start a new execution context, so
+variables do not survive between them.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_overview">Overview</a>
+  </li>
+  <li level="1">
+   <a href="#_the_test_step_by_step">The Test Step by Step</a>
+  </li>
+  <li level="2">
+   <a href="#_full_source">Full Source</a>
+  </li>
+  <li level="2">
+   <a href="#_step_1_remove_old_results">Step 1 – Remove Old Results</a>
+  </li>
+  <li level="2">
+   <a href="#_step_2_snapshot_available_machines">Step 2 – Snapshot Available Machines</a>
+  </li>
+  <li level="2">
+   <a href="#_step_3_install_tool_catalogs">Step 3 – Install Tool Catalogs</a>
+  </li>
+  <li level="2">
+   <a href="#_step_4_load_the_part_and_prepare_result_storage">Step 4 – Load the Part and Prepare Result Storage</a>
+  </li>
+  <li level="2">
+   <a href="#_step_5_iterate_every_machine_and_run_bend_tooling">Step 5 – Iterate Every Machine and Run Bend Tooling</a>
+  </li>
+  <li level="2">
+   <a href="#_step_6_write_results_to_disk">Step 6 – Write Results to Disk</a>
+  </li>
+  <li level="2">
+   <a href="#_step_7_fire_the_script">Step 7 – Fire the Script</a>
+  </li>
+  <li level="2">
+   <a href="#_step_8_poll_for_the_results_file">Step 8 – Poll for the Results File</a>
+  </li>
+  <li level="2">
+   <a href="#_step_9_reset_flux_data">Step 9 – Reset Flux Data</a>
+  </li>
+  <li level="1">
+   <a href="#_data_flow_summary">Data Flow Summary</a>
+  </li>
+  <li level="1">
+   <a href="#_why_this_pattern">Why This Pattern</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="attrib.html">Attributes</a></span>
+ <span class="next"><a href="ahk.html">Using AHK for Coordinates</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

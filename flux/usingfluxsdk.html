@@ -1,0 +1,600 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Build a Flux SDK Program</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">Flux Guidelines</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a class="active" href="usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../technotes/index.html">TechNotes</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../technotes/structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../technotes/structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../technotes/structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/bend/index.html">Bend Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/bend/createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/laser/index.html">Laser Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/laser/loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/laser/laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../technotes/robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../technotes/pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../documentation/index.html">Documentation</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../documentation/styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../documentation/flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../documentation/citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">Flux Guidelines</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="usingfluxsdk.html">Build a Flux SDK Program</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Build a Flux SDK Program</h1>
+<div class="sect1">
+<h2 id="_overview">Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This document explains to users about how to use Flux API binaries in an application to implement the API functionalities.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_locate_api_resources">Locate API Resources</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Default location: C:/FluxSDK
+
+Note: If the SDK is not installed in the default path, then obtain the installed location.</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>API Binaries:</code> Flux SDK installed path / <strong>Bin</strong></p>
+</div>
+<div class="paragraph">
+<p><code>API Reference:</code> <a href="https://metamation-fluxapi.onrender.com/classes.htm">Documentation</a></p>
+</div>
+<div class="paragraph">
+<p><code>API sample programs:</code> Flux SDK installed path / <strong>Samples</strong></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_license">License</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Contact  <a href="mailto:support@metamation.com">support@metamation.com</a> to get license key.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_steps_to_build_a_flux_sdk_program">Steps to build a Flux SDK program</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Below steps provide information about how to write a simple Flux API console application.</p>
+</div>
+<div class="sect2">
+<h3 id="_step_1_create_a_net_core_application_using_microsoft_visual_studio"><code>Step 1:</code> Create a .Net Core application using Microsoft Visual Studio</h3>
+<div class="paragraph">
+<p>Create a .net console application in a desired path.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/sdk_001.png" alt="sdk 001">
+</div>
+</div>
+<div class="paragraph">
+<p>On the next page choose the framework and create the project.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/sdk_002.png" alt="sdk 002">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_2_after_successfully_creating_project_modify_the_csprojcsproject_file_to_add_properties_to_comply_with_flux_api_architecture"><code>Step 2:</code> After successfully creating project, modify the .csproj(csproject) file to add properties to comply with Flux API architecture</h3>
+<div class="paragraph">
+<p>Below commands should go under <code>&lt;PropertyGroup&gt;</code> in the project file.</p>
+</div>
+<div class="paragraph">
+<p>Target the platform to <code>x64</code> (Console &amp; WPF projects)</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-XML hljs" data-lang="XML">&lt;PlatformTarget&gt;x64&lt;/PlatformTarget&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Another way to change the target platform is right click the project from <code>Solution Explorer</code> and select <code>Properties</code>, and modify the target platform under <code>Build &gt; General</code> tab.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/sdk_003.png" alt="sdk 003">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Important:</strong> For console application, add the below property elements to <code>&lt;PropertyGroup&gt;</code> in the project file.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-XML hljs" data-lang="XML">&lt;TargetFramework&gt;net8.0-windows&lt;/TargetFramework&gt;
+&lt;UseWPF&gt;true&lt;/UseWPF&gt;</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_3_move_the_api_binaries_to_the_application_bin_folder"><code>Step 3:</code> Move the API binaries to the application bin folder</h3>
+<div class="paragraph">
+<p>Copy all the binaries and files from <code>Flux SDK installed path / Bin</code> folder (<em>e.g., C:/FluxSDK/Bin</em>) to the project bin folder (<em>e.g., C:/FluxSDK/Samples/PartInfo/bin/Release/net8.0</em>).</p>
+</div>
+<div class="paragraph">
+<p><strong><em>OR</em></strong></p>
+</div>
+<div class="paragraph">
+<p>Target the application output directory to <code><em>Flux SDK installed path / Bin</em></code> in .csproj file.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-XML hljs" data-lang="XML">&lt;Project Sdk="Microsoft.NET.Sdk"&gt;
+   &lt;PropertyGroup&gt;
+      ....
+      &lt;OutDir&gt;C:/FluxSDK/Bin&lt;/OutDir&gt;
+   &lt;/PropertyGroup&gt;
+&lt;/Project&gt;</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_4_include_flux_api_dll_reference_in_the_project"><code>Step 4:</code> Include Flux.API.dll reference in the project</h3>
+<div class="imageblock">
+<div class="content">
+<img src="img/sdk_004.png" alt="sdk 004">
+</div>
+</div>
+<div class="paragraph">
+<p><strong><em>OR</em></strong></p>
+</div>
+<div class="paragraph">
+<p>Add the Flux.API.dll reference in the .csproj file.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-XML hljs" data-lang="XML">&lt;Project Sdk="Microsoft.NET.Sdk"&gt;
+   &lt;ItemGroup&gt;
+     &lt;Reference Include="Flux.API"&gt;
+        &lt;HintPath&gt;C:/FluxSDK/Bin/Flux.API.dll&lt;/HintPath&gt;
+     &lt;/Reference&gt;
+   &lt;/ItemGroup&gt;
+&lt;/Project&gt;</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_5_add_flux_api_assembly_reference_in_the_program_file"><code>Step 5:</code> Add Flux.API assembly reference in the program file</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">using Flux.API;
+class Program {
+    static void Main (string args[]) {
+
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_6_initialize_flux_api_in_the_program"><code>Step 6:</code> Initialize Flux API in the program</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">using Flux.API;
+class Program {
+   static void Main (string[] args) {
+      // Initialize library
+      // Init method accepts three parameters.
+      // param 1: Flux data directory (e.g. SDK installed path / Data)
+      // param 2: Flux SDK bin directory (e.g. SDK installed path / Bin)
+      // param 3: Window object (set null for console apps)
+      Library.Init ("C:/FluxSDK/Data", "C:/FluxSDK/Bin", null);
+   }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_7_implement_logics_and_run_the_application"><code>Step 7:</code> Implement logics and run the application</h3>
+<div class="paragraph">
+<p><code>Example:</code> Implement some logic to print part information</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">using Flux.API;
+using System.IO;
+class Program {
+   static void Main (string[] args) {
+      if (args.Length == 0)
+         Console.WriteLine ("Provide a valid geo file path as an argument");
+      var file = args[0];
+      if (!File.Exists (file)) Console.WriteLine ("Invalid file");
+      // Initialize library
+      Library.Init ("C:/FluxSDK/Data", "C:/FluxSDK/Bin", null);
+      Console.WriteLine ("Flux build {0}", Sys.FluxBuild);
+      var part = Part.Load (file);
+      Console.WriteLine ($"Name: {part.Info.Name}");
+      Console.WriteLine ($"Author: {part.Info.Author}");
+      foreach (var pair in part.Info.Dict)
+         Console.WriteLine ($"{pair.Key}: {pair.Value}");
+   }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>Execute program:</code> Build the project and execute the program in command prompt</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">C:\FluxSDK\Bin&gt;PartInfo.exe C:/etc/060030.sldprt</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>Output:</code></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Flux build 522
+Name: 060030
+Author: vignesh
+SrcSystem: Slw
+Component Type: 0
+HMOTNOST: 1155.61
+MATERIAL: 1.4016
+NAZEV: CELO ZASUVKY GN1/2 &lt;SCHGN&gt;
+SW-HasDesignTable: 0
+SW-Long Date: 18. prosince 2015
+SW-MassProp-Config-0: 0.059877, 0.007752, 0.207499, 0.000148, 0.372030, 1.155611, 0.021033, 0.033245, 0.012511, -0.000246, -0.000000, -0.000000, 1.000000, 0.000000
+SW-MassProp-Config-3: 0.059772, -0.000400, 0.207500, 0.000148, 0.370623, 1.151364, 0.022145, 0.035843, 0.013698, -0.000000, -0.000000, -0.000000, 1.000000, 0.000000
+SW-Naposledy Ulozen Kym(Last Saved By): Spicák
+SW-Název konfigurace(Configuration Name): Default
+SW-Short Date: 18.12.2015
+SW-datum tvorby(Created Date): 14. srpna 2006 7:03:10
+SW-naposledy ulozen(Last Saved Date): 18. prosince 2015 7:34:52
+SW-název slozky(Folder Name): F:\doslá posta\PLOCHA\208604_CELO_GN_1_2_710\
+SW-název souboru(File Name): 060030
+TLOUSTKA: 0.8
+UNIT_OF_MEASURE: - zádné -
+SHEETMETAL_PARAMETERS: 0.32</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_register_product_license">Register product license</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Note:</strong> Execution of the program might launch <strong>NoLicense</strong> API exception if Flux license for SDK is not registered already.</p>
+</div>
+<div class="sect2">
+<h3 id="_api_to_register_product">API to register product</h3>
+<div class="sect3">
+<h4 id="_console_application">Console application</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Register license (non user interface method for console apps).
+Library.RegisterLicense (serial, user, email);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_windows_application">Windows application</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Register license (user interface method for windows apps).
+Library.RegisterLicenseUI ();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Windows application license prompt</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/sdk_005.png" alt="sdk 005">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> Request TMM support for license.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_overview">Overview</a>
+  </li>
+  <li level="1">
+   <a href="#_locate_api_resources">Locate API Resources</a>
+  </li>
+  <li level="1">
+   <a href="#_license">License</a>
+  </li>
+  <li level="1">
+   <a href="#_steps_to_build_a_flux_sdk_program">Steps to build a Flux SDK program</a>
+  </li>
+  <li level="2">
+   <a href="#_step_1_create_a_net_core_application_using_microsoft_visual_studio"><code>Step 1:</code> Create a .Net Core application using Microsoft Visual Studio</a>
+  </li>
+  <li level="2">
+   <a href="#_step_2_after_successfully_creating_project_modify_the_csprojcsproject_file_to_add_properties_to_comply_with_flux_api_architecture"><code>Step 2:</code> After successfully creating project, modify the .csproj(csproject) file to add properties
+   to comply with Flux API architecture</a>
+  </li>
+  <li level="2">
+   <a href="#_step_3_move_the_api_binaries_to_the_application_bin_folder"><code>Step 3:</code> Move the API binaries to the application bin folder</a>
+  </li>
+  <li level="2">
+   <a href="#_step_4_include_flux_api_dll_reference_in_the_project"><code>Step 4:</code> Include Flux.API.dll reference in the project</a>
+  </li>
+  <li level="2">
+   <a href="#_step_5_add_flux_api_assembly_reference_in_the_program_file"><code>Step 5:</code> Add Flux.API assembly reference in the program file</a>
+  </li>
+  <li level="2">
+   <a href="#_step_6_initialize_flux_api_in_the_program"><code>Step 6:</code> Initialize Flux API in the program</a>
+  </li>
+  <li level="2">
+   <a href="#_step_7_implement_logics_and_run_the_application"><code>Step 7:</code> Implement logics and run the application</a>
+  </li>
+  <li level="1">
+   <a href="#_register_product_license">Register product license</a>
+  </li>
+  <li level="2">
+   <a href="#_api_to_register_product">API to register product</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="sonarcloud.html">SonarCloud analysis for Flux</a></span>
+ <span class="next"><a href="shippingflux.html">Shipping Flux</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

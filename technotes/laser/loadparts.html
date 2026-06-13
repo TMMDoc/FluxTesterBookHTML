@@ -1,0 +1,967 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>LoadParts: What Gets Loaded and How</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../flux/index.html">Flux Guidelines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../flux/fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../index.html">TechNotes</a>
+   <ul>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../bend/index.html">Bend Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../bend/createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../bend/importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../bend/importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="../bend/importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="../bend/fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="../bend/toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="../bend/kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="../bend/bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="../bend/bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="../bend/suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="../bend/customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="../bend/creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="../bend/customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="index.html">Laser Notes</a>
+     <ul>
+      <li><button class="tree blank"></button><a class="active" href="loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../documentation/index.html">Documentation</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../../documentation/flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../index.html">TechNotes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Laser Notes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="loadparts.html">LoadParts: What Gets Loaded and How</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>LoadParts: What Gets Loaded and How</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>LoadParts</code> is the preparation phase that runs at the start of every nesting operation.
+Its job is to make sure every <code>NestPart</code> in the job is fully loaded, validated, and
+geometrically ready before the packing algorithm starts touching any of it.</p>
+</div>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Nest/NestJobImp.cs</code> — method <code>NestJob.LoadParts(bool doTooling = false)</code></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_loadparts_does_overview">1. What LoadParts Does — Overview</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">LoadParts()
+ ├── For each NestPart:
+ │    ├── Assign UID, Index, Owner
+ │    ├── Try to resolve a missing file path
+ │    └── [optional] PrepTooling()   ← generate laser tooling
+ │
+ ├── Compute 'Small' (smallest part dimension in the whole job)
+ │
+ ├── PrecomputeNestData() — for every part in parallel:
+ │    ├── Prep()       ← load file, unfold, compute nesting geometry
+ │    └── PrepPixMaps()← rasterise the part outline at every rotation angle
+ │
+ ├── Update sheet.Used counts from existing patterns
+ └── Build sorted parts list, assign sheet UIDs</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Nothing in the nesting algorithm loads a file on demand — <code>LoadParts</code> front-loads
+everything so the inner packing loop never has to wait for I/O or geometry computation.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_1_bookkeeping_and_path_resolution">2. Step 1 — Bookkeeping and Path Resolution</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">for (int i = 0; i &lt; mParts.Count; i++) {
+    var part = mParts[i];
+    if (part.mUID == 0) part.mUID = ++mNextUID;  // assign a stable identity
+    part.Index = i;
+    part.Owner = this;
+
+    if (part.State == NestPart.EStatus.FileNotFound) {
+        // Try: look in the same folder as the .njob file
+        var candidate = Path.Combine(jobDir, Path.GetFileName(part.Filename));
+        if (candidate.IsFile()) {
+            part.Filename = candidate;
+            part.ReevaluateState();   // re-check existence
+        }
+    }
+
+    if (doTooling) part.PrepTooling();
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Every <code>NestPart</code> gets a numeric <code>UID</code>, an <code>Index</code> (its position in the list), and a
+back-reference to the owning <code>NestJob</code>.
+If the part file was previously marked as not found, Flux tries to locate it next to the
+job file before giving up.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_2_loading_the_part_file_lazy_inside_nestpart_part">3. Step 2 — Loading the Part File (Lazy, Inside NestPart.Part)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The file is not loaded by <code>LoadParts</code> directly.
+It is loaded the first time anyone reads <code>NestPart.Part</code> — a lazy property.
+<code>PrecomputeNestData</code> triggers this by calling <code>Prep()</code> on each part.</p>
+</div>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Nest/NestJob.cs</code> — property <code>NestPart.Part</code> getter (≈ line 1470)</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">public Part Part {
+    get {
+        if (mPart == null) {
+            mState = EStatus.Ready;
+
+            if (Filename.IsFile() || Filename.IsRepoFile()) {
+                try {
+                    mPart = FX.LoadPart(Filename, Part.EFXLoadFlags.Nest);
+                } catch { mPart = null; }
+
+                if (mPart != null) {
+                    mPart.Info.FileName = Filename;
+                    mPart.Info.NestID = UID;
+
+                    // If no 2D drawing exists yet, generate one
+                    if (mPart.Dwg == null) {
+                        if (mPart.SurfaceModel != null)
+                            mPart.DoSheetMetalize();  // CAD surface → sheet-metal model
+                        if (mPart.Model != null)
+                            mPart.DoUnfold();         // 3D model → flat drawing
+                    }
+
+                    if (mPart.Dwg != null) {
+                        AssignLayerUses();            // map layer names to their uses
+                        if (!FixPartMaterial(false))
+                            mState = EStatus.MaterialMismatch;
+                    } else {
+                        mState = EStatus.DrawingMissing;
+                    }
+                } else {
+                    mState = EStatus.CorruptFile;
+                }
+            } else {
+                mState = EStatus.FileNotFound;
+            }
+        }
+        return mPart;
+    }
+}</code></pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_fx_loadpart_does_here">3.1. What FX.LoadPart Does Here</h3>
+<div class="paragraph">
+<p><code>FX.LoadPart(Filename, EFXLoadFlags.Nest)</code> is the same loader described in
+<code>laserflow.adoc</code>. For nesting it reads the <code>.fx</code> part file (Flux&#8217;s own binary format)
+or an external CAD format (DXF, IGES, STEP, etc.) and returns a <code>Part</code> with:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Part.Info</code> — name, material name, thickness, grain direction</p>
+</li>
+<li>
+<p><code>Part.Model</code> — 3D folded model (if the file contains one)</p>
+</li>
+<li>
+<p><code>Part.Dwg</code> — 2D flat drawing (if already unfolded or loaded from DXF)</p>
+</li>
+<li>
+<p><code>Part.CutTech</code> — laser tooling (if saved in the file)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_automatic_unfolding">3.2. Automatic Unfolding</h3>
+<div class="paragraph">
+<p>If the loaded file has a 3D model but no drawing, Flux generates the drawing on the fly:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Situation</th>
+<th class="tableblock halign-left valign-top">What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dwg</code> is null, <code>Model</code> exists</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Part.DoUnfold()</code> — unfolds the 3D model to a 2D drawing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dwg</code> is null, only <code>SurfaceModel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Part.DoSheetMetalize()</code> then <code>Part.DoUnfold()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dwg</code> already present</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nothing — use it as-is</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_layer_use_assignment">3.3. Layer Use Assignment</h3>
+<div class="paragraph">
+<p>After loading, Flux maps each drawing layer&#8217;s name to a semantic role (<code>EUse</code>):
+<code>CutTooling</code>, <code>Marks</code>, <code>Bends</code>, <code>Inner</code>, <code>Outer</code>, etc.
+This mapping is read from <code>IOSettings</code> which is derived from <code>CutConfig</code>.
+Layers with unknown names are left as <code>EUse.Unknown</code> and may be skipped by the nester.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_material_validation_fixpartmaterial">3.4. Material Validation — FixPartMaterial</h3>
+<div class="paragraph">
+<p>Before a part is accepted, its material and thickness are compared to the job&#8217;s
+<code>CutConfig</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">bool FixPartMaterial(bool force) {
+    bool ok = mOwner.Config.IsPartMaterialOK(mPart.Info);
+    if (mPart.Info.MatlName == "NONE" || (force &amp;&amp; !ok)) {
+        // Override with job's material (e.g. when part has no material set)
+        mPart.Info.Thickness  = mOwner.Config.Thickness;
+        mPart.Info.MatlName   = mOwner.Config.MaterialName;
+        return true;
+    }
+    return ok;
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the materials genuinely differ and cannot be reconciled, the state is set to
+<code>MaterialMismatch</code> and the part is excluded from nesting.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_3_part_status_estatus">4. Step 3 — Part Status (EStatus)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>After loading, every <code>NestPart</code> carries a status that the nesting algorithm checks
+before touching the part.</p>
+</div>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Nest/NestJob.cs</code> — enum <code>NestPart.EStatus</code> (≈ line 1907)</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-left valign-top">Numeric</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Unknown</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not evaluated yet</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FileNotFound</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The file path does not exist on disk</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CorruptFile</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The file could not be parsed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DrawingMissing</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No 2D flat drawing exists (and could not be generated)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OutlineMissing</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The drawing has no valid outer contour</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MaterialMismatch</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Part material / thickness does not match the job</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PartOK</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0xFF</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Part is loaded and geometry is valid</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BadNestData</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0xFFF</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nesting geometry computation failed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Ready</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PartOK</code> + <code>NestData</code> fully computed (alias used in code)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Only parts with <code>State == Ready</code> end up in <code>GoodParts</code> and are sent to the packing loop:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">IEnumerable&lt;NestPart&gt; GoodParts
+    =&gt; mParts.Where(p =&gt; p.State == NestPart.EStatus.Ready);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_4_optional_tooling_generation_preptooling">5. Step 4 — Optional Tooling Generation (PrepTooling)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If <code>LoadParts(doTooling: true)</code> is called, each part gets laser tooling generated
+before nesting:</p>
+</div>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Nest/NestJob.cs</code> — method <code>NestPart.PrepTooling()</code> (≈ line 1764)</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">void PrepTooling() {
+    var part = Part;              // triggers file load if not yet loaded
+    var tech = part.CutTech;
+
+    if (tech == null || tech.Config.Machine != mOwner.Config.Machine) {
+        // No tooling or wrong machine — create from scratch
+        part.Dwg.PrepareForCAM();
+        part.CutTech = new FlatTech(part.Dwg, mOwner.Config);
+        part.DoCutTooling();      // runs LaserAutotooler
+    } else if (tech.Config != mOwner.Config) {
+        // Right machine, wrong config — clone with updated config
+        part.CutTech = tech.Clone(mOwner.Config);
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The tooling matters for nesting because:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The laser approach path (lead-in) adds an exclusion zone around each part.</p>
+</li>
+<li>
+<p>Commonlining (shared cuts between adjacent parts) requires knowing the kerf width.</p>
+</li>
+<li>
+<p>The <code>NestOutline</code> is derived from the tooled contours, not just the raw drawing plines.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_5_nestdata_computation_prep">6. Step 5 — NestData Computation (Prep)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Once every part is loaded, <code>PrecomputeNestData</code> runs <code>Prep()</code> on all parts in parallel:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">static void PrecomputeNestData(IList&lt;NestPart&gt; parts) {
+    Parallel.For(0, parts.Count, n =&gt; parts[n].Prep());  // multi-threaded
+    foreach (var part in parts) part.PrepPixMaps();       // sequential (thread-safety)
+}</code></pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_nestpart_prep">6.1. NestPart.Prep()</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">void Prep() {
+    var data = Data;   // creates NestData if null (see below)
+    data.Prep();       // precomputes NFPs and cells
+    mState = EStatus.Ready;
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_nestdata_holds">6.2. What NestData Holds</h3>
+<div class="paragraph">
+<p><code>NestData</code> is created the first time <code>NestPart.Data</code> is read.
+It does the geometric work of turning a flat drawing into nesting geometry.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">mData = new NestData(
+    Part,
+    halfBridge,            // half the part-gap spacing
+    rotationConstraint,    // Free / D90 / D180 / None
+    layoutSettings,
+    kerfWidth,             // non-zero for commonlining jobs
+    onlyOneAllowed         // true if quantity == 1
+);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Inside the constructor:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Computed item</th>
+<th class="tableblock halign-left valign-top">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NOutline</code> (<code>NestOutline</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part&#8217;s outline expanded by half the part gap, so two touching outlines automatically have the correct clearance. Arcs are discretised to line segments.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cells</code> (<code>NestCell[]</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Several packing options for this part: single, rotated 180°, paired (two copies interleaved), and array variants.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Payload</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Usable area of the part (area of the flat blank).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BiasedPayload</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Payload weighted toward larger parts, used to prioritise big parts during packing.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FuzzyPayload</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Average of outline area and bounding box area — a less strict size measure used for sorting.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_nestdata_prep_nfp_precomputation">6.3. NestData.Prep() — NFP Precomputation</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Nest/NestData.cs</code> — method <code>NestData.Prep()</code> (≈ line 531)</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">public void Prep() {
+    _ = RotNOutline;          // rotated variant of the outline
+    _ = NFP(false);           // No-Fit Polygon with itself (standard)
+    _ = RotNFP(false);        // rotated NFP
+    if (mKerfWidth &gt; 0) {
+        _ = NFP(true);        // kerf-width NFP (for commonlining)
+        _ = RotNFP(true);
+    }
+    _ = Cells;                // finalise all NestCell options
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <strong>No-Fit Polygon (NFP)</strong> of a part with itself defines all positions where a second
+copy of the part would collide with the first. Pre-computing it means the packing loop
+can check collisions cheaply without re-doing the polygon math each time.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_6_pixmap_precomputation_preppixmaps">7. Step 6 — PixMap Precomputation (PrepPixMaps)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>After <code>Prep()</code>, each part is rasterised into a <code>PixelMap</code> — one bitmap per allowed
+rotation angle.</p>
+</div>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Nest/NestJob.cs</code> — property <code>NestPart.PixMaps</code> (≈ line 1834)</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">PixelMap[] PixMaps {
+    get {
+        GetAngles(Rotate, out int startDeg, out int stepDeg);  // e.g. 0°, 90°, 180°, 270°
+        mMaps = new PixelMap[360 / stepDeg];
+        IEnumerable&lt;Pline&gt; plines = Part.GetNestOutline(...).NestingPlines;
+        Parallel.For(0, mMaps.Length, i =&gt; {
+            double angle = Geo.DegToRad(startDeg + i * stepDeg);
+            mMaps[i] = new PixelMap(plines, halfPartGap, noPierceZone, angle);
+        });
+        return mMaps;
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each <code>PixelMap</code> is a compact bitmap that represents the part&#8217;s footprint at one rotation.
+The gap-filling stage of nesting (<code>PackFiller</code>) tests placement positions by doing fast
+bitwise AND operations on these bitmaps rather than computing polygon intersections.</p>
+</div>
+<div class="paragraph">
+<p>The number of bitmaps depends on the rotation constraint:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ERotationConstraints</th>
+<th class="tableblock halign-left valign-top">Angles generated</th>
+<th class="tableblock halign-left valign-top">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Free</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Every 15° → 24 bitmaps</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Any orientation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>D90</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0°, 90°, 180°, 270° → 4 bitmaps</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rectilinear parts</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>D180</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0°, 180° → 2 bitmaps</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Symmetric parts</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>None</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0° only → 1 bitmap</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fixed orientation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_7_final_bookkeeping">8. Step 7 — Final Bookkeeping</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>After all geometry is ready:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Recompute how many of each sheet are already consumed by existing patterns
+foreach (var sheet in Sheets) sheet.Used = 0;
+foreach (var pattern in Patterns) pattern.Sheet.Used += pattern.Qty;
+
+// Build the working list in priority order
+mSorted = GoodParts.ToList();
+
+// Ensure all sheets have a UID
+foreach (var sheet in Sheets)
+    if (sheet.UID == 0) sheet.UID = ++mNextUID;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>mSorted</code> is the list the packing loop iterates. It gets re-sorted before each sheet
+by <code>PrepareForNext()</code> — largest unfinished parts first.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_summary_what_a_nestpart_contains_after_loadparts">9. Summary: What a NestPart Contains After LoadParts</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">NestPart  (after LoadParts completes successfully)
+ │
+ ├── Filename            path that was loaded
+ ├── State               EStatus.Ready
+ ├── UID, Index, Owner   identity / bookkeeping
+ │
+ ├── Part                the loaded Part object
+ │    ├── Info           name, material, thickness, grain
+ │    ├── Dwg            2D flat drawing (generated if needed)
+ │    │    ├── E2Pline[] outer contour + holes
+ │    │    └── E2Bendline[] bend marks
+ │    └── CutTech        laser tooling (if doTooling=true)
+ │         └── PlineCut[] one cut step per contour
+ │
+ ├── Data                NestData — nesting geometry
+ │    ├── NOutline       expanded outline (half-bridge offset)
+ │    ├── Cells[]        rotation / pairing options (NestCell)
+ │    ├── NFP            No-Fit Polygon (collision shape)
+ │    ├── Payload        usable area
+ │    └── BiasedPayload  size-weighted payload
+ │
+ └── PixMaps[]           one PixelMap per allowed rotation angle</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_key_files">10. Key Files</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 37.5%;">
+<col style="width: 62.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">File</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Nest/NestJobImp.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LoadParts()</code> entry point, <code>PrecomputeNestData()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Nest/NestJob.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NestPart</code> class: <code>Part</code> getter, <code>Prep()</code>, <code>PrepTooling()</code>, <code>PrepPixMaps()</code>, <code>EStatus</code>, <code>FixPartMaterial()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Nest/NestData.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NestData</code> constructor, <code>Prep()</code> (NFP + cells)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Nest/NestOutline.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Part outline expansion: simplify, half-bridge, kerf offset</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Nest/PixelMap.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bitmap collision map at one rotation angle</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/FX.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FX.LoadPart()</code> — file loading, format routing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Part/Part.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DoUnfold()</code>, <code>DoSheetMetalize()</code>, <code>DoCutTooling()</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_what_loadparts_does_overview">1. What LoadParts Does — Overview</a>
+  </li>
+  <li level="1">
+   <a href="#_step_1_bookkeeping_and_path_resolution">2. Step 1 — Bookkeeping and Path Resolution</a>
+  </li>
+  <li level="1">
+   <a href="#_step_2_loading_the_part_file_lazy_inside_nestpart_part">3. Step 2 — Loading the Part File (Lazy, Inside NestPart.Part)</a>
+  </li>
+  <li level="2">
+   <a href="#_what_fx_loadpart_does_here">3.1. What FX.LoadPart Does Here</a>
+  </li>
+  <li level="2">
+   <a href="#_automatic_unfolding">3.2. Automatic Unfolding</a>
+  </li>
+  <li level="2">
+   <a href="#_layer_use_assignment">3.3. Layer Use Assignment</a>
+  </li>
+  <li level="2">
+   <a href="#_material_validation_fixpartmaterial">3.4. Material Validation — FixPartMaterial</a>
+  </li>
+  <li level="1">
+   <a href="#_step_3_part_status_estatus">4. Step 3 — Part Status (EStatus)</a>
+  </li>
+  <li level="1">
+   <a href="#_step_4_optional_tooling_generation_preptooling">5. Step 4 — Optional Tooling Generation (PrepTooling)</a>
+  </li>
+  <li level="1">
+   <a href="#_step_5_nestdata_computation_prep">6. Step 5 — NestData Computation (Prep)</a>
+  </li>
+  <li level="2">
+   <a href="#_nestpart_prep">6.1. NestPart.Prep()</a>
+  </li>
+  <li level="2">
+   <a href="#_what_nestdata_holds">6.2. What NestData Holds</a>
+  </li>
+  <li level="2">
+   <a href="#_nestdata_prep_nfp_precomputation">6.3. NestData.Prep() — NFP Precomputation</a>
+  </li>
+  <li level="1">
+   <a href="#_step_6_pixmap_precomputation_preppixmaps">7. Step 6 — PixMap Precomputation (PrepPixMaps)</a>
+  </li>
+  <li level="1">
+   <a href="#_step_7_final_bookkeeping">8. Step 7 — Final Bookkeeping</a>
+  </li>
+  <li level="1">
+   <a href="#_summary_what_a_nestpart_contains_after_loadparts">9. Summary: What a NestPart Contains After LoadParts</a>
+  </li>
+  <li level="1">
+   <a href="#_key_files">10. Key Files</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="index.html">Laser Notes</a></span>
+ <span class="next"><a href="laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

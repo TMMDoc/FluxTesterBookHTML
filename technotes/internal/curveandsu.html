@@ -1,0 +1,573 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Curve and Surface Parametrization</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../flux/index.html">Flux Guidelines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../flux/fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../index.html">TechNotes</a>
+   <ul>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="index.html">Internals</a>
+     <ul>
+      <li><button class="tree blank"></button><a class="active" href="curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../bend/index.html">Bend Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../bend/createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../bend/importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../bend/importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="../bend/importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="../bend/fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="../bend/toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="../bend/kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="../bend/bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="../bend/bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="../bend/suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="../bend/customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="../bend/creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="../bend/customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../laser/index.html">Laser Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../laser/loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="../laser/laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../documentation/index.html">Documentation</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../../documentation/flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../index.html">TechNotes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Internals</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="curveandsu.html">Curve and Surface Parametrization</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Curve and Surface Parametrization</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>V1 ● 20150228 ● AV</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_curves">Curves</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_line3">Line3</h3>
+<div class="paragraph">
+<p>A line is defined in its own coordinate system and stretches along the X axis in that system. Technically, the orientations of the Y and Z axes are irrelevant, so only the origin and X-vector are stored rather than a complete coordinate system.</p>
+</div>
+<div class="paragraph">
+<p>Definition:
+The parametrization is in mm and is simply the distance along the X axis.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_arc3">Arc3</h3>
+<div class="paragraph">
+<p>An arc is defined in its own local coordinate system, where it lies in the XY plane and winds around the Z axis. The center of the arc is at the origin, and <code>T=0</code> corresponds to a point lying on the X axis. <code>T</code> is measured in radians.</p>
+</div>
+<div class="paragraph">
+<p>Definition:
+<code>R</code> is the radius of the arc.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ellipse3">Ellipse3</h3>
+<div class="paragraph">
+<p>The parametrization of <code>Ellipse3</code> is identical to that of an arc. The ellipse is defined in the XY plane with center at the origin. <code>T</code> is measured in radians, winding clockwise about the X axis.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image19.png" alt="image19" width="174" height="119"></span></p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image20.png" alt="image20" width="226" height="159"></span></p>
+</div>
+<div class="paragraph">
+<p>Definition:
+<code>XRadius</code> is the radius measured along the X axis.
+<code>YRadius</code> is the radius measured along the Y axis.</p>
+</div>
+<div class="paragraph">
+<p>Note that the X and Y directions must be the major and minor axes of the ellipse, though either of them can be the major and the other the minor. That is, <code>XRadius</code> may be smaller or larger than <code>YRadius</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_coniccurve3">ConicCurve3</h3>
+<div class="paragraph">
+<p>The parametrization of <code>ConicCurve3</code> varies depending on the form of the curve. This type can represent ellipses, hyperbolas, or parabolas, all the conic sections, and the parametrization is different for each type. For an exhaustive definition, see the IGES reference, Entity type 104.</p>
+</div>
+<div class="paragraph">
+<p>This is rarely used except to import type 104 entities from IGES. It is possible that in the future this may be deprecated and converted into <code>NurbCurve</code> on import.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_piecewisecubic3">PiecewiseCubic3</h3>
+<div class="paragraph">
+<p>This represents a piecewise cubic curve. There are multiple knots in the curve, and between each knot the curve is a cubic with its own cubic polynomial coefficients. The parametrization can be understood by studying the polynomial curve, Entity type 112, in the IGES reference.</p>
+</div>
+<div class="paragraph">
+<p>Like <code>ConicCurve3</code>, this may be deprecated in the future and converted into <code>NurbCurve</code> on import.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_polyline3">Polyline3</h3>
+<div class="paragraph">
+<p>This represents a simple piecewise linear approximation given by <code>N</code> points where <code>N &gt;= 2</code>. The parametrization goes from <code>0 .. N-1</code>.</p>
+</div>
+<div class="paragraph">
+<p>The integer part of the parameter is used to select a segment within the polyline, and the fractional part is the lie along that segment, where <code>0</code> is start of segment and <code>1</code> is end of segment. Thus, a point with parameter <code>2.5</code> lies at the midpoint of the third segment in the <code>Polyline3</code>.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image21.png" alt="image21" width="293" height="108"></span></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_nurbcurve3">NurbCurve3</h3>
+<div class="paragraph">
+<p>This is a classic NURBS curve, and the parametrization is given by the knot vector.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_surfaces">Surfaces</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_cylinder">Cylinder</h3>
+<div class="paragraph">
+<p>A cylinder is defined in its own local coordinate space and is then lofted into the desired location and orientation using a transform.</p>
+</div>
+<div class="paragraph">
+<p>Definition:
+<code>R</code> is the radius of the cylinder in mm.</p>
+</div>
+<div class="paragraph">
+<p>Parametrization:
+<code>U</code> goes around the Z axis, along the XY plane, and is in radians from <code>0 .. 2PI</code>.
+<code>V</code> goes along the Z axis, is in mm, and is unbounded.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_cone">Cone</h3>
+<div class="paragraph">
+<p>A cone is defined in its own local coordinate space and has a transform to move it into the desired location and orientation.</p>
+</div>
+<div class="paragraph">
+<p>Definition:
+<code>R</code> is the radius of the cone at the XY plane.
+As we go higher in Z, the radius increases.
+<code>A</code> is the semi-angle subtended by the cone at the tip.
+At a given <code>Z</code>, radius is <code>R + tan(A)</code>.</p>
+</div>
+<div class="paragraph">
+<p>Parametrization:
+<code>U</code> goes around the Z axis, along the XY plane, and is in radians from <code>0 .. 2PI</code>.
+<code>V</code> goes vertically along the Z axis and is in mm.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image22.png" alt="image22" width="196" height="164"></span></p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image23.png" alt="image23" width="206" height="205"></span></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_plane">Plane</h3>
+<div class="paragraph">
+<p>A plane is defined in its own local coordinate system. In this coordinate system, the plane coincides with the XY plane.</p>
+</div>
+<div class="paragraph">
+<p>Parametrization:
+<code>U</code> is in mm along the X axis of the local coordinate system, from <code>-Infinity .. +Infinity</code>.
+<code>V</code> is in mm along the Y axis of the local coordinate system, from <code>-Infinity .. +Infinity</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ruledsurface">RuledSurface</h3>
+<div class="paragraph">
+<p>A <code>RuledSurface</code> is defined by two generator curves. The surface is obtained by connecting corresponding points of these two curves with straight lines. The two generator curves must therefore have equal parametric domains.</p>
+</div>
+<div class="paragraph">
+<p>Definition:
+<code>Cb</code> is the bottom generator curve.
+<code>Ct</code> is the top generator curve, which must have the same parameter domain as <code>Cb</code>.</p>
+</div>
+<div class="paragraph">
+<p>Parametrization:
+<code>V</code> is used to evaluate points <code>Pb</code> on curve <code>Cb</code> and <code>Pt</code> on curve <code>Ct</code>, using <code>V</code> as parameter input to these curves. <code>V</code> must lie between <code>Tmin .. Tmax</code> of the domain of <code>Cb</code>.
+<code>U</code> is used to interpolate between <code>Pb</code> and <code>Pt</code> and must lie between <code>0 .. 1</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sphere">Sphere</h3>
+<div class="paragraph">
+<p><span class="image"><img src="img/image24.png" alt="image24" width="140" height="117"></span></p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image25.png" alt="image25" width="234" height="150"></span></p>
+</div>
+<div class="paragraph">
+<p>A sphere is defined in its own local coordinate system.</p>
+</div>
+<div class="paragraph">
+<p>Definition:
+<code>R</code> is the radius of the sphere in mm.</p>
+</div>
+<div class="paragraph">
+<p>Parametrization:
+<code>U</code> goes around the Z axis, along the XY plane, and is in radians from <code>0 .. 2PI</code>.
+<code>V</code> goes vertically and is the elevation angle of the point from the XY plane. The domain is <code>-PI .. +PI</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_spunsurface">SpunSurface</h3>
+<div class="paragraph">
+<p>A <code>SpunSurface</code> is defined by rotating a generator curve about the Z axis.</p>
+</div>
+<div class="paragraph">
+<p>Definition:
+<code>Cg</code> is the parametric generator curve that is spun around the Z axis.</p>
+</div>
+<div class="paragraph">
+<p>Parametrization:
+<code>V</code> is used to evaluate a point <code>Peval</code> on the generator curve <code>Cg</code>. The domain of <code>V</code> is the same as the <code>T</code> domain of <code>Cg</code>.
+<code>U</code> is used to rotate point <code>Peval</code> around the Z axis in a counter-clockwise direction and is measured in radians. The domain of <code>U</code> is <code>0 .. 2PI</code>.</p>
+</div>
+<div class="paragraph">
+<p>Note: The picture often shows a generator curve lying in the XZ plane, but this is not mandatory. The generator curve may be positioned anywhere in space and need not be planar. The point obtained at <code>U=0</code> is not necessarily in the XZ plane. Wherever that point is, it is rotated about the Z axis by <code>U</code> radians to get the final point.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sweptsurface">SweptSurface</h3>
+<div class="paragraph">
+<p><span class="image"><img src="img/image26.png" alt="image26" width="191" height="163"></span></p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image27.png" alt="image27" width="196" height="204"></span></p>
+</div>
+<div class="paragraph">
+<p>A <code>SweptSurface</code> is defined by moving a generator curve <code>Cg</code> along a direction <code>D</code>.</p>
+</div>
+<div class="paragraph">
+<p>Definition:
+<code>Cg</code> is the parametric generator curve that is swept.
+<code>Dir</code> is a unit vector defining the sweep direction.</p>
+</div>
+<div class="paragraph">
+<p>Parametrization:
+<code>U</code> is used to evaluate a point <code>Peval</code> on the generator curve <code>Cg</code>. The domain of <code>U</code> is the same as the <code>T</code> domain of <code>Cg</code>.
+<code>V</code> is used as a distance to move <code>Peval</code> along direction vector <code>Dir</code>. <code>V</code> is measured in mm, and the domain of <code>V</code> is <code>-Infinity .. +Infinity</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_torus">Torus</h3>
+<div class="paragraph">
+<p>A torus is defined in its local coordinate system and is lofted into space with a transformation. A torus is defined by taking a small circle with center on the X axis, lying in the XZ plane, and sweeping it around the Z axis.</p>
+</div>
+<div class="paragraph">
+<p>Definition:
+<code>RMajor</code> is the radius of the big circle traced by the centerline of the torus tube.
+<code>RMinor</code> is the radius of the small circle rotated around to form the torus.</p>
+</div>
+<div class="paragraph">
+<p>Parametrization:
+<code>U</code> is the rotation of the generator circle about the Z axis. <code>U=0</code> corresponds to the generator circle lying in the XY plane. <code>U</code> goes from <code>0 .. 2PI</code>.
+<code>V</code> is the angle around the generator circle itself. At <code>U=0</code>, <code>V=0</code> corresponds to a point at <code>RMajor + RMinor</code>, the furthest point. As <code>V</code> increases, we go around the generator circle counter-clockwise.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image28.png" alt="image28" width="210" height="150"></span></p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image29.png" alt="image29" width="308" height="167"></span></p>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_curves">Curves</a>
+  </li>
+  <li level="2">
+   <a href="#_line3">Line3</a>
+  </li>
+  <li level="2">
+   <a href="#_arc3">Arc3</a>
+  </li>
+  <li level="2">
+   <a href="#_ellipse3">Ellipse3</a>
+  </li>
+  <li level="2">
+   <a href="#_coniccurve3">ConicCurve3</a>
+  </li>
+  <li level="2">
+   <a href="#_piecewisecubic3">PiecewiseCubic3</a>
+  </li>
+  <li level="2">
+   <a href="#_polyline3">Polyline3</a>
+  </li>
+  <li level="2">
+   <a href="#_nurbcurve3">NurbCurve3</a>
+  </li>
+  <li level="1">
+   <a href="#_surfaces">Surfaces</a>
+  </li>
+  <li level="2">
+   <a href="#_cylinder">Cylinder</a>
+  </li>
+  <li level="2">
+   <a href="#_cone">Cone</a>
+  </li>
+  <li level="2">
+   <a href="#_plane">Plane</a>
+  </li>
+  <li level="2">
+   <a href="#_ruledsurface">RuledSurface</a>
+  </li>
+  <li level="2">
+   <a href="#_sphere">Sphere</a>
+  </li>
+  <li level="2">
+   <a href="#_spunsurface">SpunSurface</a>
+  </li>
+  <li level="2">
+   <a href="#_sweptsurface">SweptSurface</a>
+  </li>
+  <li level="2">
+   <a href="#_torus">Torus</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="index.html">Internals</a></span>
+ <span class="next"><a href="../bend/index.html">Bend Notes</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

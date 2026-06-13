@@ -1,0 +1,536 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Bend Information in DXF files</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../flux/index.html">Flux Guidelines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../flux/fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../index.html">TechNotes</a>
+   <ul>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="index.html">Bend Notes</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a class="active" href="bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../laser/index.html">Laser Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../laser/loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="../laser/laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../documentation/index.html">Documentation</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../../documentation/flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../index.html">TechNotes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Bend Notes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="bendinform.html">Bend Information in DXF files</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Bend Information in DXF files</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>V1 ● 20140416 ● AV
+V2 ● 20180706 ● AV ● Extended to support simple TEXT</p>
+</div>
+<div class="paragraph">
+<p>The DXF file format is widely used for storing and transmitting 2-D drawing data. However, this file format, nor its sister format DWG, does not define a mechanism for defining bend lines. Since this is a basic requirement for sheet metal drawings, some conventions are used to store bend lines in DXF files. Flux supports some of these conventions.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_bend_information_in_text_entities">Bend Information in TEXT entities</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The simplest way to transmit bend information to Flux is to create TEXT entities containing the required information. For each <code>LINE</code> that should be treated as a bend, a <code>TEXT</code> entity is created that has an insertion point lying exactly on that <code>LINE</code>. The text should be formatted like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">A-75 R1.2 K0.83</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The value after <code>A</code> is the bend angle. Depending on the <code>Angles in DXF</code> setting in the Import/Export page of the Settings dialog, this could be either the interior angle or the exterior, meaning turn, angle. The value after <code>R</code> is the inner radius of the bend, and the value after <code>K</code> is the K-factor of the bend. This could be either an ISO or DIN K-factor; Flux will determine which one is intended.</p>
+</div>
+<div class="paragraph">
+<p>Here is an example of such a <code>TEXT</code> entity attached to a <code>LINE</code>.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image5.png" alt="Bend Info" width="457" height="90"></span></p>
+</div>
+<div class="paragraph">
+<p>If this DXF file is imported, the text entity and the line are combined together and converted into a Flux bend-line entity. After import, the <code>TEXT</code> is no longer visible, and the information it carried is applied to the bend line.</p>
+</div>
+<div class="paragraph">
+<p>The actual layers in which the line or text reside, the size and style of the text, and the angle of the text are all ignored during this import. It only matters that the <code>TEXT</code> entity insertion point be snapped to the <code>LINE</code> entity. Instead of a <code>LINE</code> entity, the geometry defining the bend location could also be a <code>POLYLINE</code> or <code>LWPOLYLINE</code> entity with a single linear segment.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_cycad_format">CyCAD format</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The CyCAD format, used by the CyCAD drawing system as well as by some other utilities, is a variation of the format described above. It uses some special layer conventions to structure the bend information, and it also provides some drawing metadata in the form of <code>TEXT</code> entities. Here is a very simple CyCAD format DXF file.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image6.png" alt="Bend Info-2" width="435" height="239"></span></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Part outline layer: There is a special layer in which all the part outlines are drawn. This layer does not have any pre-assigned name, but is identified as the layer in which the text entity <code>CYCAD : OUTLINE</code> is found. All part outlines, as well as holes, are drawn in this layer.</p>
+</li>
+<li>
+<p>Bend-data layer: There is another layer in which all the bend lines, and the text entities defining bend-line properties, are drawn. This layer is identified as the one containing the text entity <code>CYCAD : BENDS</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image7.png" alt="CyCAD format file" width="827" height="367"></span></p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Traditionally, in the CyCAD format, there are spaces before and after the colon, but Flux is tolerant of this. The layer is recognized whether you use <code>CYCAD : OUTLINE</code> or <code>CYCAD:OUTLINE</code>.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_drawing_metadata">Drawing metadata</h3>
+<div class="paragraph">
+<p>There can be text entities in the part-outline layer that define drawing-level metadata. These take the form of <code>Key = Value</code> pairs. Flux is agnostic to spaces before and after the equals sign, and it does not treat the keys as case-sensitive.</p>
+</div>
+<div class="paragraph">
+<p>These are the keys currently recognized:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Key</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name for the part. If this is missing, the part is named using the file name of the DXF file it was imported from.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Thick</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part thickness.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Radius</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The default bend radius that applies to all bends where the radius is not specified.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This key is special and has no value. Its presence implies that the drawing is in inches. If this key is not found, the default unit for the drawing is mm. This unit applies both to the geometry in the drawing and to linear measurement values found in key-value text.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_bend_line_metadata">Bend-line metadata</h3>
+<div class="paragraph">
+<p>Bend lines in the CyCAD format are just <code>LINE</code> entities drawn in the special bend-data layer. Each of these bend-line entities is typically decorated with a nearby <code>TEXT</code> entity containing information about the bend.</p>
+</div>
+<div class="paragraph">
+<p>Flux uses this algorithm to determine which <code>TEXT</code> entities are associated with which <code>LINE</code> entities. For each text entity in the bend-data layer, Flux uses the insertion point of the text and searches for the closest <code>LINE</code> entity in the bend-data layer. It associates the text entity with that line entity and goes on to the next <code>TEXT</code> entity.</p>
+</div>
+<div class="paragraph">
+<p>It is possible that some bend lines may not have any text entities associated with them. In that case, they become 90-degree bends with the default radius. This is not recommended.</p>
+</div>
+<div class="paragraph">
+<p>The text entity for bend-line metadata contains a number at the beginning. This number is the interior angle of the bend in degrees. Positive numbers are up-bends, while negative numbers are down-bends. Following this there can be additional key-value pairs. Each key is separated from its value using an equals sign, and the key-value pairs are separated by forward slashes.</p>
+</div>
+<div class="paragraph">
+<p>These bend-line metadata keys are supported:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Key</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inner radius for bending.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">K</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The K-factor, as per DIN6935, not ANSI, convention. <code>K=0</code> means the neutral line corresponds to the internal surface. <code>K=1.0</code> means the neutral line is in the middle of the thickness.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>For example, here is a typical bend-line annotation:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">120.0 / R=2.14 / K=0.716</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The CyCAD format specifies the bottom-left corner point of the text, but this is not very portable. In DXF files, text is defined by providing an insertion point and then selecting vertical and horizontal alignments that determine how that insertion point is interpreted. If the insertion point is defined as top-right, for example, computation of the bottom-left corner is not portable across systems because it depends on the exact font file used for the text. Those font files are not transported with the DXF, and the font used by the creating system may not exist on the receiving system. Flux therefore ignores that issue and simply uses the insertion point of the text, which is constant and unvarying. To ensure portability with other CAD packages, use bottom-left alignment when creating these bend-line annotations.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_group_1000_codes">Group 1000 Codes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Some drawing systems add bend annotations to <code>LINE</code> entities, or even to <code>POLYLINE</code> or <code>LWPOLYLINE</code> entities with just a single segment, effectively converting them into bending lines. These are stored as <code>1000</code> group codes, also called extension codes according to the DXF specification. Since there is no precise formal definition for these codes, the common conventions used by various modelers are described below. Flux supports all of them.</p>
+</div>
+<div class="paragraph">
+<p>In this system, a <code>LINE</code> entity contains several <code>1000</code> group codes, each of which is a key-value pair separated by a colon. Several keys are recognized by Flux, but for Flux to identify such a set of group codes as bend information, the <code>BENDANGLE:</code> or <code>TCBEND_ANGLE:</code> key must be present. All the others are optional and have reasonable default values.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Key</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BENDANGLE:, TCBEND_ANGLE:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bend angle. Depending on the <code>Angles in DXF</code> setting in the Import/Export page of the Settings dialog, this is treated as either an interior angle or an exterior, meaning turn, angle.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MATERIAL:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The material name. This is not really a per-bendline setting, but some modelers transmit the part material in this key.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">THICKNESS:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part thickness. This is not really a per-bendline setting, but some modelers transmit the part thickness in this key.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BEND_RADIUS:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inner radius of the bend.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BEND_FACTOR:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The bend deduction.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DIE:, BENDDIEID:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The die to be used for this bend. This could be a die name or a die-group name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUNCH:, BENDPISTONID:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The punch to be used for this bend. This could be a punch name or a punch-group name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">K_FACTOR:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The K-factor, meaning neutral axis position, for this bend. Either a DIN or ISO K-factor can be provided; Flux will determine which one is intended.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BUMP_COUNT:</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For a bump bend, the number of bumping steps.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_bend_information_in_text_entities">Bend Information in TEXT entities</a>
+  </li>
+  <li level="1">
+   <a href="#_cycad_format">CyCAD format</a>
+  </li>
+  <li level="2">
+   <a href="#_drawing_metadata">Drawing metadata</a>
+  </li>
+  <li level="2">
+   <a href="#_bend_line_metadata">Bend-line metadata</a>
+  </li>
+  <li level="1">
+   <a href="#_group_1000_codes">Group 1000 Codes</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="bendareamo.html">Bend Area Modeling</a></span>
+ <span class="next"><a href="suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

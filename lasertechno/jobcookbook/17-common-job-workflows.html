@@ -1,0 +1,494 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Common Job Workflows</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../tutorial/index.html">Tutorial</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../tutorial/tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../fileformats/index.html">File formats</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../fileformats/fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../index.html">Recepies Lasertechno</a>
+   <ul>
+    <li>
+     <button class="tree open"></button>
+     <a href="index.html">Job</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a class="active" href="17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../index.html">Recepies Lasertechno</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Job</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="17-common-job-workflows.html">Common Job Workflows</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Common Job Workflows</h1>
+<div class="sect1">
+<h2 id="_basic_job_creation_workflow">Basic Job Creation Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (1528, "Selecting 'New Job' toolbar button opens a pop-up dialog")]
+public void Test_C122130 () {
+    // 1. Open Flux
+    Utils.OpenFlux ();
+
+    // 2. Open New Job dialog
+    Utils.MainWin.FindFirstChild ("CmdBar").FindFirstChild (a =&gt; a.ByName ("new job")).Click ();
+
+    // 3. Verify dialog appears
+    Assert.IsNotNull (Utils.MainWin.FindFirstChild (a =&gt; a.ByName ("NewJobDlg")),
+        "New job dialog is not found");
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_job_with_parts_addition_workflow">Job with Parts Addition Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (1530, "Save Parts(s) from the job")]
+public void Test_C200408 () {
+    // 1. Open Flux and create job
+    Utils.OpenFlux ();
+    var job = CreateNewJob ();
+
+    // 2. Add parts
+    string[] parts = [FXFILE, "InnerContour.fx"];
+    AddPartsOrLayouts (ELoadOption.Part, parts);
+
+    // 3. Switch to parts tab
+    Utils.FindElement (() =&gt; job.FindFirstChild (a =&gt; a.ByName ("parts"))).Click ();
+
+    // 4. Select all and save
+    job.FindFirstChild (a =&gt; a.ByClassName ("PartsTable")).FindFirstChild ()
+        .FindFirstChild (a =&gt; a.ByName ("Name")).Click ();
+    Utils.Type ('a', CONTROL);
+    job.FindFirstChild ("cSavePart").Click ();
+
+    // 5. Specify save location
+    Utils.FindElement (() =&gt; job.FindFirstChild (a =&gt; a.ByName ("Select Folder")))
+        .FindFirstChild (a =&gt; a.ByControlType (ControlType.Edit).And (a.ByName ("Folder:")))
+        .Click ();
+    Utils.Type (Utils.tempPath.Replace ('/', '\\')[..^1]);
+
+    // 6. Save and verify
+    Utils.FindElement (() =&gt; Utils.MainWin.FindFirstDescendant (a =&gt; a.ByName ("Select Folder")
+        .And (a.ByClassName ("Button")))).Click ();
+
+    foreach (var filename in parts) {
+        var file = Utils.tempPath + filename;
+        Utils.WaitForFileExists (file);
+        Assert.True (File.Exists (file));
+        Thread.Sleep (500);
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_layout_management_workflow">Layout Management Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (401, "Adding and deleting layouts")]
+public void Test_C150732 () {
+    // 1. Open job
+    Utils.OpenJobOrLayout (Utils.tData + "TwinJob.fxjob");
+
+    // 2. Get job window and switch to layouts
+    var jobWin = Utils.MainWin.FindFirstDescendant (a =&gt; a.ByName ("parts")).Parent;
+    jobWin.FindFirstChild (a =&gt; a.ByName ("layouts")).Click ();
+
+    // 3. Get buttons
+    var addBtn = jobWin.FindFirstChild ("cAddLayout");
+    var removeBtn = jobWin.FindFirstChild ("cRemovePattern");
+
+    // 4. Add layouts
+    Assert.True (layoutsCount () = 1);
+    for (int i = 0; i &lt; 6; i++) addBtn.Click ();
+    Assert.True (layoutsCount () = 7);
+
+    // 5. Remove layouts
+    for (int i = 0; i &lt; 3; i++) removeBtn.Click ();
+    Assert.True (layoutsCount () = 4);
+
+    // 6. Remove middle layout
+    jobWin.FindFirstChild ("cPatternsList").FindChildAt (new Random ().Next (3)).Click ();
+    removeBtn.Click ();
+    Assert.True (layoutsCount () = 3);
+
+    // Helper
+    int layoutsCount () =&gt; jobWin.FindFirstChild ("cPatternsList").FindAllChildren ().Length;
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_priority_setting_workflow">Priority Setting Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (3527, "Set the priority for the part")]
+public void Test_C122180 () {
+    // 1. Open job
+    Utils.OpenJobOrLayout (Utils.tData + "NestingJobSample.fxjob");
+
+    // 2. Test multiple priority combinations
+    string[] parts = ["BigCircle", "Rectangle(400x200)", "Square(250x250)"];
+    List&lt;string[]&gt; priorityCombinations = [["1", "2", "3"], ["2", "1", "3"], ["3", "2", "1"], ["0", "1", "2"]];
+
+    for (int j = 0; j &lt; priorityCombinations.Count; j++) {
+        var newJobWindow = GetNewJobWindow ();
+        newJobWindow.FindFirstChild (a =&gt; a.ByName ("parts")).Click ();
+
+        // 3. Get parts table
+        var partsTable = Utils.FindElement (() =&gt; newJobWindow
+            .FindFirstChild (a =&gt; a.ByClassName ("PartsTable")
+            .And (a.ByControlType (ControlType.Custom)))).FindFirstChild ();
+
+        // 4. Set priority for each part
+        for (int k = 0; k &lt; 3; k++) {
+            var idx = Array.FindIndex (partsTable.FindAllChildren (), a =&gt; a.Name = parts[k]);
+            partsTable.FindChildAt (idx + 3).DoubleClick ();
+            Utils.MouseClick (Mouse.Position, doubleClick: true);
+            Utils.Type ($"{priorityCombinations[j][k]}");
+        }
+
+        // 5. Switch to layout and renest
+        SwitchToLayoutPage ();
+        Utils.FindElement (() =&gt; newJobWindow.FindFirstChild ("cPatternsList").FindFirstChild ()).Click ();
+        Utils.Type ("a", CONTROL);
+        Utils.Type (DELETE);
+        newJobWindow.FindFirstChild ("cNesting").Click ();
+
+        // 6. Validate layouts
+        var layouts = Utils.FindElements (() =&gt; newJobWindow.FindFirstChild ("cPatternsList").FindAllChildren ());
+        for (int i = 0; i &lt; layouts.Length; i++) {
+            layouts[i].Click ();
+            Nesting.CheckPartsInLayout ("C122180", $"test_SetPriority{j + 1}-{i + 1}");
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_search_sort_workflow">Search &amp; Sort Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (3531, "Search the parts by its name in add button")]
+public void Test_C200439 () {
+    // 1. Open job
+    OpenJob ("NestingJobSample.fxjob");
+
+    // 2. Get job window and parts
+    var mainWin = Utils.MainWin;
+    var newJobWindow = mainWin.FindFirstChild ("NewJobWindow");
+    newJobWindow.FindFirstChild (a =&gt; a.ByName ("parts")).Click ();
+
+    // 3. Get all part names
+    List&lt;string&gt; commands = [
+        "StringBuilder sb = new ();",
+        "foreach (var part in Flux.JobEditor.Current.Job.Parts) sb.Append(part.Name + \",\");",
+        "var result = sb.ToString();"
+    ];
+    string[] partNames = Utils.RunScriptWithOutput (commands)
+        .Split (',', options: StringSplitOptions.RemoveEmptyEntries);
+
+    // 4. Open Add dialog
+    Utils.Type (ESC);
+    Utils.Type ('a');
+    var searchBoxQuery = GetSearchBox ()
+        .FindFirstChild (a =&gt; a.ByClassName ("TextBox")).AsTextBox ();
+
+    // 5. Search for each unique part
+    foreach (var uniquePartName in partNames.Distinct ()) {
+        searchBoxQuery.Text = uniquePartName;
+        var addPartNames = ExtractPartNames (GetParts ());
+        Assert.True (addPartNames.All (addPartName =&gt; addPartName = uniquePartName));
+    }
+
+    // 6. Test case-insensitive search
+    foreach (var uniquePartName in partNames.Distinct ()) {
+        searchBoxQuery.Text = uniquePartName.ToUpper ();
+        var uppercaseResults = GetParts ();
+        searchBoxQuery.Text = uniquePartName.ToLower ();
+        var lowercaseResults = GetParts ();
+        Assert.AreEqual (ExtractPartNames (uppercaseResults), ExtractPartNames (lowercaseResults));
+    }
+
+    // 7. Test empty search and invalid search
+    searchBoxQuery.Text = "";
+    var addPartNames1 = ExtractPartNames (GetParts ());
+    Assert.True (partNames.All (partName =&gt; addPartNames1.Contains (partName)));
+
+    searchBoxQuery.Text = "ahsk%$$^%^&amp;";
+    Assert.True (GetParts ().Length = 0);
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_copypaste_workflow">Copy/Paste Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (3530, "Cut/Copy &amp; Paste parts in layout sheets")]
+public void C145731 () {
+    // 1. Open job
+    Utils.OpenJobOrLayout (Utils.tData + "AsymmetricalPolygon.fxjob");
+
+    // 2. Handle material warning if needed
+    var newJobWindow = Utils.FindElement (() =&gt; Utils.MainWin.FindFirstChild ("NewJobWindow"));
+    newJobWindow.FindFirstChild (a =&gt; a.ByName ("parts")).Click ();
+    var scrollViewer = newJobWindow.FindFirstChild (a =&gt; a.ByClassName ("PartsTable"))
+        .FindFirstChild (a =&gt; a.ByClassName ("ScrollViewer"));
+    var warning = scrollViewer.FindFirstChild (a =&gt; a.ByClassName ("Image"));
+    if (warning != null) {
+        warning.Click ();
+        Utils.MainWin.FindFirstChild ()
+            .FindFirstChild (a =&gt; a.ByClassName ("ScrollViewer"))
+            .FindFirstChild (a =&gt; a.ByName ("Ignore and convert"))?.Click ();
+    }
+
+    // 3. Test Copy/Paste
+    SwitchToLayoutPage ();
+    Thread.Sleep (2000);
+    Utils.Type (ESC);
+    var pt = Utils.MeasurePtToPixel (new Utils.Measure (50, 90));
+    Utils.MouseClick (pt);
+    Utils.Type ("c", CONTROL);    // Copy
+    Utils.Type ("v", CONTROL);    // Paste
+    Assert.True (Nesting.AreAllPartsNestedWithinSheet ());
+    Nesting.CheckPartsInLayout ("C145731", "test_CopyPaste");
+
+    // 4. Test Cut/Paste
+    SwitchToLayoutPage ();
+    newJobWindow.FindFirstChild ("cRemovePattern").Click ();
+    newJobWindow.FindFirstChild ("cNesting").Click ();
+    Thread.Sleep (2000);
+    Utils.Type (ESC);
+    Thread.Sleep (500);
+    Utils.MouseClick (pt);
+    Utils.Type ("x", CONTROL);    // Cut
+    Utils.Type ("v", CONTROL);    // Paste
+    Assert.True (Nesting.AreAllPartsNestedWithinSheet ());
+    Nesting.CheckPartsInLayout ("C145731", "test_CutPaste");
+}</code></pre>
+</div>
+</div>
+<hr>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_basic_job_creation_workflow">Basic Job Creation Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_job_with_parts_addition_workflow">Job with Parts Addition Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_layout_management_workflow">Layout Management Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_priority_setting_workflow">Priority Setting Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_search_sort_workflow">Search &amp; Sort Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_copypaste_workflow">Copy/Paste Workflow</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="15-data-extraction-validation.html">Data Extraction & Validation</a></span>
+ <span class="next"><a href="18-helper-methods-reference.html">Helper Methods Reference</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

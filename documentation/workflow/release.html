@@ -1,0 +1,371 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Release cycle</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../flux/index.html">Flux Guidelines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../flux/fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../technotes/index.html">TechNotes</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../technotes/structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../technotes/structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../technotes/structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="../../technotes/structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="../../technotes/structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="../../technotes/structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="../../technotes/structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="../../technotes/structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../../technotes/structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../technotes/structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../technotes/structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../../technotes/structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../../technotes/structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../technotes/internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../technotes/internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../technotes/bend/index.html">Bend Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../technotes/bend/createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/bend/customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../technotes/laser/index.html">Laser Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../technotes/laser/loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/laser/laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../technotes/ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../technotes/ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../technotes/robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../technotes/flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../technotes/flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../../technotes/flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../technotes/pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../index.html">Documentation</a>
+   <ul>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="index.html">Workflow</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a class="active" href="release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../index.html">Documentation</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Workflow</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="release.html">Release cycle</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Release cycle</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A software release cycle is the process through which software is developed, tested, and released to users. It ensures that software is delivered in a structured and reliable manner, involving planning, development, testing, and deployment. The cycle helps manage the progression of software from initial concept to final release, ensuring quality and functionality.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_notes">Release notes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A release note is a technical document that announces the updates to a product. It is published alongside new or updated software and details the technical features of the product. For every build releases, these release notes provide end-users with a brief summary of the product itself. Release notes are distributed with software products, sometimes when the product is still in the development or test state.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_software_build_release_frequency">Software build release frequency</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The frequency of updating release notes depends on product&#8217;s release cycle and the nature of the updates.</p>
+</div>
+<div class="paragraph">
+<p>See the table below for release frequency:</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top" rowspan="2"><p class="tableblock"><strong>Product</strong></p></td>
+<td class="tableblock halign-center valign-top" rowspan="2"><p class="tableblock"><strong>Build Release Frequency</strong></p></td>
+<td class="tableblock halign-center valign-top" colspan="2"><p class="tableblock"><strong>Build Release Type</strong></p></td>
+<td class="tableblock halign-center valign-top" rowspan="2"><p class="tableblock"><strong>Build Release Authority</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Internal Build</strong></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><strong>Customer Build</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Weekly once</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Every monday</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7th of every month</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arvind</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Praxis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Weekly once</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Every tuesday</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last tuesday of every month</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rajesh Kumar</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Right Angle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Monthly twice</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">End of the month</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15th of every month</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dinesh. S</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vulcan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Monthly once</p></td>
+<td class="tableblock halign-center valign-top" colspan="2"><p class="tableblock">24th of every month</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Priyarathna. S</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_document_request_notification">Document request notification</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Product Owners selects and releases an effective build for the client. Based on the release notes of this build, the Product Owners then adds a 'DocUpdate' tag to the product cases in FogBugz to notify the documentation team.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_release_notes">Release notes</a>
+  </li>
+  <li level="1">
+   <a href="#_software_build_release_frequency">Software build release frequency</a>
+  </li>
+  <li level="1">
+   <a href="#_document_request_notification">Document request notification</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="publish.html">Publish</a></span>
+ <span class="next"><a href="informationrequired.html">Information required for Documentation Team</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

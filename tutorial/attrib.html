@@ -1,0 +1,655 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Attributes</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">Tutorial</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a class="active" href="attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../fileformats/index.html">File formats</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../fileformats/fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../lasertechno/index.html">Recepies Lasertechno</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">Tutorial</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="attrib.html">Attributes</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Attributes</h1>
+<div class="sect1">
+<h2 id="_what_is_an_attribute">What is an Attribute?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In C#, an <strong>attribute</strong> is metadata (information about code) that you attach to code elements. It provides instructions to the compiler or runtime about how to handle that code.</p>
+</div>
+<div class="paragraph">
+<p>Think of it like a <strong>label on a shipping box</strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Box Contents:                          Code Element:
+┌──────────────────────┐              ┌──────────────────────┐
+│ ┌────────────────┐   │              │ [Test(...)]          │
+│ │ FRAGILE        │   │              │ public void          │
+│ │ HANDLE WITH    │   │              │ Test_C259194() { }    │
+│ │ CARE           │   │              │                      │
+│ │ THIS SIDE UP   │   │              │ The attribute tells  │
+│ └────────────────┘   │              │ the test framework   │
+│                      │              │ how to handle this   │
+└──────────────────────┘              └──────────────────────┘
+Labels tell the               Attributes tell the
+shipping system what          test framework what
+to do                         to do</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_attribute_syntax">Attribute Syntax</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[AttributeName(parameters)]
+public void MethodName()
+{
+    // Code here
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Key Points:</strong>
+* Attributes go in square brackets <code>[&#8230;&#8203;]</code>
+* They appear immediately above the code element they describe
+* They can have parameters passed in parentheses
+* They don&#8217;t affect how the code runs—they provide metadata</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_common_attributes_in_c">Common Attributes in C#</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>|==
+| Attribute | Purpose | Example</p>
+</div>
+<div class="paragraph">
+<p>| <code>[Test]</code>
+| Marks a method as a unit test
+| <code>[Test]</code> on a test method</p>
+</div>
+<div class="paragraph">
+<p>| <code>[Obsolete]</code>
+| Marks code as outdated
+| <code>[Obsolete("Use NewMethod instead")]</code></p>
+</div>
+<div class="paragraph">
+<p>| <code>[Serializable]</code>
+| Marks a class as serializable
+| <code>[Serializable]</code> on a class</p>
+</div>
+<div class="paragraph">
+<p>| <code>[Deprecated]</code>
+| Marks code for removal
+| <code>[Deprecated]</code> on an old method
+|==</p>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_part_2_the_test_attribute_detailed_breakdown">Part 2: The Test Attribute - Detailed Breakdown</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_complete_test_attribute">The Complete Test Attribute</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Here&#8217;s the actual code from your project:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (1, "Basic bend tooling test - B03 machine", Type = TestType.Sanity)]
+public void Test_C259194 ()
+{
+    var w = OpenFile (tData + "00.01.dxf");
+    using var _ = new TmpMachine ("120066");
+    Type ('b');
+    FlaUI.Core.Tools.Retry.WhileNull (() =&gt; w.FindFirstChild ("CmdBar")
+        .FindFirstChild (a =&gt; a.ByName ("recompute")));
+    var ncFile = tempPath + "temp.bnc";
+    GenBendCode (ncFile);
+    Assert.AreTextFilesEqual (reference:tData + "sanity/nc/c259194.bnc", ncFile);
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_attribute_syntax_breakdown">Attribute Syntax Breakdown</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">[Test (1, "Basic bend tooling test - B03 machine", Type = TestType.Sanity)]
+        │  └─ Parameter 1           └──────────────────────────────┬──────────────────────────────────┘
+        │     (Test ID)             Parameter 2 (Description)       Parameter 3 (Type)
+        │
+        └─ Attribute name</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_parameter_1_test_id_number">Parameter 1: Test ID Number</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Value:</strong> <code>1</code></p>
+</div>
+<div class="paragraph">
+<p><strong>Type:</strong> <code>int</code> (integer)</p>
+</div>
+<div class="paragraph">
+<p><strong>Purpose:</strong> A unique numerical identifier for this test</p>
+</div>
+<div class="paragraph">
+<p>|==
+| Concept | Explanation</p>
+</div>
+<div class="paragraph">
+<p>| What it is
+| A number that uniquely identifies this test in the entire test suite</p>
+</div>
+<div class="paragraph">
+<p>| Why it matters
+| Makes it easy to reference tests in reports, discussions, and bug tracking</p>
+</div>
+<div class="paragraph">
+<p>| In this project
+| This is "Test #1" in the BendTooling test class</p>
+</div>
+<div class="paragraph">
+<p>| Real-world use
+| When someone says "Test 1 failed", everyone knows exactly which test they mean
+|==</p>
+</div>
+<div class="paragraph">
+<p><strong>Example in test reports:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Test Results - 2026-06-13
+================
+
+✓ Test 1: PASSED (2.3 seconds)
+  Basic bend tooling test - B03 machine
+
+✗ Test 2: FAILED (5.1 seconds)
+  Add a pre-bend to a bend op
+
+✓ Test 3: PASSED (1.8 seconds)
+  Punch should NOT be flipped...
+
+Summary: 2 passed, 1 failed</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Numbering convention:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">[Test (1, ...)]     ← First test
+[Test (2, ...)]     ← Second test
+[Test (196, ...)]   ← Another test (not sequential!)
+[Test (254, ...)]   ← Skip numbers for organization</code></pre>
+</div>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+Notice in the actual file that tests don&#8217;t have sequential numbers. This allows organizing tests by feature or inserting new tests later without renumbering.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_parameter_2_test_description">Parameter 2: Test Description</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Value:</strong> <code>"Basic bend tooling test - B03 machine"</code></p>
+</div>
+<div class="paragraph">
+<p><strong>Type:</strong> <code>string</code> (text)</p>
+</div>
+<div class="paragraph">
+<p><strong>Purpose:</strong> A human-readable description of what this test validates</p>
+</div>
+<div class="paragraph">
+<p>|==
+| Aspect | Details</p>
+</div>
+<div class="paragraph">
+<p>| What it describes
+| The feature being tested: Basic bend tooling for a B03 machine</p>
+</div>
+<div class="paragraph">
+<p>| Who reads it
+| Developers, QA engineers, managers, test reports</p>
+</div>
+<div class="paragraph">
+<p>| Readability
+| English-language explanation, not code</p>
+</div>
+<div class="paragraph">
+<p>| Detail level
+| Specific enough to understand the test purpose without reading code
+|==</p>
+</div>
+<div class="paragraph">
+<p><strong>Good vs. Bad Descriptions:</strong></p>
+</div>
+<div class="paragraph">
+<p>|==
+| Quality | Example | Why?</p>
+</div>
+<div class="paragraph">
+<p>| ✓ Good
+| "Basic bend tooling test - B03 machine"
+| Specific, mentions feature and machine</p>
+</div>
+<div class="paragraph">
+<p>| ✗ Poor
+| "Test 1"
+| Too vague, no information</p>
+</div>
+<div class="paragraph">
+<p>| ✗ Poor
+| "Check if bend works"
+| Unclear what specifically is being tested</p>
+</div>
+<div class="paragraph">
+<p>| ✓ Good
+| "Flux should allow fold bar to be added to appropriate dies"
+| Clear action and expected behavior</p>
+</div>
+<div class="paragraph">
+<p>| ✗ Poor
+| "Flux test"
+| Which test? What&#8217;s being tested?
+|==</p>
+</div>
+<div class="paragraph">
+<p><strong>Test description in Visual Studio:</strong></p>
+</div>
+<div class="paragraph">
+<p>When you run tests in Visual Studio, you see this description:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Test Explorer Panel (Visual Studio)
+├─ BendTooling
+│  ├─ Test_C259194
+│  │  └─ Display name: "Basic bend tooling test - B03 machine"
+│  │  └─ Status: ✓ Passed
+│  │  └─ Duration: 2.3 seconds
+│  ├─ Test_C259196
+│  │  └─ Display name: "Add a pre-bend to a bend op (split it into two ops)"
+│  └─ Test_C146491
+│     └─ Display name: "Flux should allow bend setups to be added from bnc and bsetup files"</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_parameter_3_test_typecategory">Parameter 3: Test Type/Category</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Format:</strong> <code>Type = TestType.Sanity</code></p>
+</div>
+<div class="paragraph">
+<p><strong>Type:</strong> Named parameter using an enum</p>
+</div>
+<div class="paragraph">
+<p><strong>Purpose:</strong> Categorizes the test by its scope, severity, and execution strategy</p>
+</div>
+<div class="paragraph">
+<p>|==
+| Category | Scope | Purpose | Frequency</p>
+</div>
+<div class="paragraph">
+<p>| Sanity
+| Core functionality
+| Quick verification that basic features work. Catches obvious problems fast.
+| Every commit</p>
+</div>
+<div class="paragraph">
+<p>| Smoke
+| Basic integration
+| Similar to Sanity; verifies system is minimally operational.
+| Every commit</p>
+</div>
+<div class="paragraph">
+<p>| Regression
+| Bug prevention
+| Ensures previously fixed bugs don&#8217;t reappear.
+| Daily</p>
+</div>
+<div class="paragraph">
+<p>| Functional
+| Feature testing
+| Thoroughly tests specific features work correctly.
+| Daily</p>
+</div>
+<div class="paragraph">
+<p>| Acceptance
+| User requirements
+| Validates system meets business/user requirements.
+| Before release</p>
+</div>
+<div class="paragraph">
+<p>| Usability
+| User experience
+| Tests features work well and are intuitive from user perspective.
+| Weekly</p>
+</div>
+<div class="paragraph">
+<p>| Other
+| General/miscellaneous
+| Tests that don&#8217;t fit other categories.
+| As needed
+|==</p>
+</div>
+<div class="paragraph">
+<p><strong>Why "Sanity" for this test?</strong></p>
+</div>
+<div class="paragraph">
+<p>This test performs basic, essential workflow steps:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">1. Load a file .......................... Basic I/O
+2. Install a machine .................... Basic setup
+3. Run bend tooling ..................... Core feature
+4. Generate output ...................... Basic output
+5. Verify results ....................... Basic validation
+
+Result: Confirms the system works at a fundamental level
+Category: SANITY TEST ✓</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Why is Sanity testing important?</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Development Timeline
+═══════════════════════════════════════
+
+Developer commits code
+         │
+         ▼
+    Run Sanity Tests (1-2 minutes)
+         │
+    ┌────┴────────────────────────────┐
+    │                                  │
+Fail: Fix &amp; commit              Pass: Continue
+    │                                  │
+    └────────────┬─────────────────────┘
+                 ▼
+         Run Functional Tests (5-10 minutes)
+                 │
+         ┌───────┴──────────────┐
+         │                      │
+      Fail              Pass: Ready for QA
+         │
+      Fix &amp; commit</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>How test categories are used in VS Test Explorer:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Visual Studio → Test Explorer → Run Tests
+
+Quick Run (Developers):
+  ✓ Run only Sanity tests
+  ✓ Time: ~2 minutes
+  ✓ Catches immediate problems
+
+Comprehensive Run (Before Check-in):
+  ✓ Run Sanity + Smoke + Regression
+  ✓ Time: ~10 minutes
+  ✓ More thorough verification
+
+Full Run (CI/CD Pipeline):
+  ✓ Run ALL tests
+  ✓ Time: ~30 minutes
+  ✓ Complete validation</code></pre>
+</div>
+</div>
+<hr>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_what_is_an_attribute">What is an Attribute?</a>
+  </li>
+  <li level="1">
+   <a href="#_attribute_syntax">Attribute Syntax</a>
+  </li>
+  <li level="1">
+   <a href="#_common_attributes_in_c">Common Attributes in C#</a>
+  </li>
+  <li level="1">
+   <a href="#_part_2_the_test_attribute_detailed_breakdown">Part 2: The Test Attribute - Detailed Breakdown</a>
+  </li>
+  <li level="1">
+   <a href="#_the_complete_test_attribute">The Complete Test Attribute</a>
+  </li>
+  <li level="1">
+   <a href="#_attribute_syntax_breakdown">Attribute Syntax Breakdown</a>
+  </li>
+  <li level="1">
+   <a href="#_parameter_1_test_id_number">Parameter 1: Test ID Number</a>
+  </li>
+  <li level="1">
+   <a href="#_parameter_2_test_description">Parameter 2: Test Description</a>
+  </li>
+  <li level="1">
+   <a href="#_parameter_3_test_typecategory">Parameter 3: Test Type/Category</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="tst1.html">Learm from other tests</a></span>
+ <span class="next"><a href="command.html">Flux Command files</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

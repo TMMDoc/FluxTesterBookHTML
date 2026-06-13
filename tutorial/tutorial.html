@@ -1,0 +1,395 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Fluxtester Tutorial</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">Tutorial</a>
+   <ul>
+    <li><button class="tree blank"></button><a class="active" href="tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../fileformats/index.html">File formats</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../fileformats/fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../lasertechno/index.html">Recepies Lasertechno</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">Tutorial</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="tutorial.html">Fluxtester Tutorial</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Fluxtester Tutorial</h1>
+<div class="sect1">
+<h2 id="_overview">1. Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Fluxtester is the UI test automation framework for the <strong>Flux</strong> application (Metamation&#8217;s sheet metal design and manufacturing software).
+It drives the Flux desktop application through Windows UI Automation (via FlaUI/UIA3) and provides a custom test harness called <strong>Flit</strong> for writing, running, and reporting tests.</p>
+</div>
+<div class="paragraph">
+<p>Test coverage spans multiple product lines:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Bend Tech</strong> – sheet metal bending operations</p>
+</li>
+<li>
+<p><strong>Fold Tech</strong> – folding operations</p>
+</li>
+<li>
+<p><strong>FluxCut</strong> – laser and cutting operations</p>
+</li>
+<li>
+<p><strong>General</strong> – databases, undo/redo, bulk workflow, error messages, etc.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_project_structure">2. Project Structure</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre>Fluxtester/
+├── FluxTester.sln            ← Visual Studio solution
+├── FluxTester.csproj         ← .NET 10 project file
+├── FluxTester.cs             ← Entry point and test runner
+├── Utils.cs                  ← Central helper/utility methods
+├── TestSnippet.snippet       ← VS code snippet for new tests
+│
+├── *.cs                      ← Top-level test fixtures
+│   ├── BulkWorkflow.cs
+│   ├── Databases.cs
+│   ├── FoldTech.cs
+│   └── ...
+│
+├── Bend Tech/                ← Bend-specific test fixtures
+├── FluxCut/                  ← Cut/laser test fixtures
+│   └── Smoke/                ← Smoke tests for FluxCut
+│
+├── Resources/                ← Test data and reference output
+│   └── tData/
+│       ├── SomeFile.dxf
+│       └── Test_C&lt;CaseID&gt;/   ← Per-test reference files
+│
+└── libs/                     ← Flit.dll and testrailtool.exe</pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_key_source_files">2.1. Key Source Files</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>FluxTester.cs</code></dt>
+<dd>
+<p>Main entry point. Parses CLI arguments, discovers test fixtures via reflection, runs selected tests, and generates the HTML report.</p>
+</dd>
+<dt class="hdlist1"><code>Utils.cs</code></dt>
+<dd>
+<p>Static class with ~1400 lines of helpers: opening files, simulating input, running Flux scripts, waiting for UI elements, resetting data, and posting TestRail results.</p>
+</dd>
+<dt class="hdlist1"><code>TestSnippet.snippet</code></dt>
+<dd>
+<p>Visual Studio XML snippet. Import it once via <strong>Tools → Code Snippets Manager</strong> to scaffold new test methods instantly with the shortcut <code>ft</code> + Tab.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_building_the_project">3. Building the Project</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell"># From the repository root
+dotnet build FluxTester.sln</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The build output lands in <code>bin\Debug\net10.0-windows\</code> or <code>bin\Release\</code>.
+Make sure <code>libs\Flit.dll</code> is present before building; the project references it directly.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_understanding_the_test_model">4. Understanding the Test Model</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Fluxtester organises tests in two levels:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Fixture</dt>
+<dd>
+<p>A C# class decorated with <code>[TestFixture]</code>. Groups related tests.
+Has its own setup/teardown that runs once per fixture invocation.</p>
+</dd>
+<dt class="hdlist1">Test</dt>
+<dd>
+<p>A method inside a fixture decorated with <code>[Test]</code>.
+Represents a single test case that maps to a TestRail case ID.</p>
+</dd>
+</dl>
+</div>
+<div class="sect2">
+<h3 id="_test_ids">4.1. Test IDs</h3>
+<div class="paragraph">
+<p>Every fixture and every test carries a unique integer ID.
+Run <code>FluxTester.exe nextid</code> to find the next available ID in your branch allocation (determined by <code>FLUXTESTERBRANCH</code>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_test_types">4.2. Test Types</h3>
+<div class="paragraph">
+<p>Tests are classified by <code>TestType</code>:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Smoke</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimal checks that the application starts and core flows work.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sanity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quick checks for the most important functionality.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Functional</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Normal feature tests covering expected behavior.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Regression</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tests that guard against known past bugs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceptance</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Formal acceptance criteria.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Other</code> / <code>None</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uncategorised.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_overview">1. Overview</a>
+  </li>
+  <li level="1">
+   <a href="#_project_structure">2. Project Structure</a>
+  </li>
+  <li level="2">
+   <a href="#_key_source_files">2.1. Key Source Files</a>
+  </li>
+  <li level="1">
+   <a href="#_building_the_project">3. Building the Project</a>
+  </li>
+  <li level="1">
+   <a href="#_understanding_the_test_model">4. Understanding the Test Model</a>
+  </li>
+  <li level="2">
+   <a href="#_test_ids">4.1. Test IDs</a>
+  </li>
+  <li level="2">
+   <a href="#_test_types">4.2. Test Types</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="index.html">Tutorial</a></span>
+ <span class="next"><a href="first.html">Writing Your First Test</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

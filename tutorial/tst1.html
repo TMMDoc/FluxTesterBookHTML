@@ -1,0 +1,526 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Learm from other tests</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">Tutorial</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a class="active" href="tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../fileformats/index.html">File formats</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../fileformats/fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../lasertechno/index.html">Recepies Lasertechno</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">Tutorial</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="tst1.html">Learm from other tests</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Learm from other tests</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This chapter breaks down the structure of a  <code>[Test (1, "Basic bend tooling test - B03 machine", Type = TestType.Sanity)]</code> in BendTooling.cs. It explains the purpose of the <code>[Test]</code> attribute, its parameters, and how the test method works. By understanding this example, you can learn how to write your own tests in the same style.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_test1_a_basic_bend_tooling_test">Test1: A Basic Bend Tooling Test</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_what_the_test_does">What the Test Does</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (1, "Basic bend tooling test - B03 machine", Type = TestType.Sanity)]
+public void Test_C259194 ()
+{
+    // Step 1: Load a design file
+    var w = OpenFile (tData + "00.01.dxf");
+
+    // Step 2: Set up a temporary machine (B03)
+    using var _ = new TmpMachine ("120066");
+
+    // Step 3: Trigger bend tooling (simulates user pressing 'b')
+    Type ('b');
+
+    // Step 4: Wait for the UI to be ready
+    FlaUI.Core.Tools.Retry.WhileNull (
+        () =&gt; w.FindFirstChild ("CmdBar")
+              .FindFirstChild (a =&gt; a.ByName ("recompute"))
+    );
+
+    // Step 5: Generate NC code (machine instructions)
+    var ncFile = tempPath + "temp.bnc";
+    GenBendCode (ncFile);
+
+    // Step 6: Verify the output matches expected results
+    Assert.AreTextFilesEqual (
+        reference: tData + "sanity/nc/c259194.bnc",  // Expected output
+        ncFile                                        // Actual output
+    );
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_test_execution_flow_diagram">Test Execution Flow Diagram</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">[Test] Attribute Read
+       │
+       ▼
+Test Framework Creates Test Instance
+       │
+       ▼
+Test_C259194() Method Executes
+       │
+       ├─► Step 1: Load File (00.01.dxf)
+       │   Status: OK ✓
+       │
+       ├─► Step 2: Install Machine (120066)
+       │   Status: OK ✓
+       │
+       ├─► Step 3: Trigger Bend Tooling
+       │   Status: OK ✓
+       │
+       ├─► Step 4: Wait for Completion
+       │   Status: OK ✓
+       │
+       ├─► Step 5: Generate NC Code
+       │   Output file: temp.bnc ✓
+       │
+       ├─► Step 6: Compare Files
+       │   Expected: c259194.bnc
+       │   Actual:   temp.bnc
+       │   Match:    YES ✓
+       │
+       ▼
+Test Result: PASSED ✓
+Test Duration: 2.3 seconds</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_each_step_does">What Each Step Does</h3>
+<div class="paragraph">
+<p><strong>Step 1: Load File</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">var w = OpenFile (tData + "00.01.dxf");
+----
+* Loads a design file (00.01.dxf)
+* `tData` = path to test data folder
+* `w` = window object containing the loaded file
+* A DXF file is a CAD (Computer-Aided Design) format</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Step 2: Set Up Machine</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">using var _ = new TmpMachine ("120066");
+----
+* `TmpMachine` = Temporary Machine (B03 bending machine)
+* `using` = automatically cleans up after the test
+* `_` = we don't use the variable; `using` statement handles cleanup
+* Machine 120066 is a specific bending machine model</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Step 3: Trigger Bend Tooling</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Type ('b');
+----
+* `Type('b')` = simulates user pressing the 'b' key
+* In the Flux software, 'b' starts the bend tooling process
+* Automates what a real user would do manually</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Step 4: Wait for Completion</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">FlaUI.Core.Tools.Retry.WhileNull (
+    () =&gt; w.FindFirstChild ("CmdBar")
+          .FindFirstChild (a =&gt; a.ByName ("recompute"))
+);
+----
+* Waits until the UI shows "recompute" button is available
+* `Retry.WhileNull` = keep checking until not null
+* Ensures the system has finished processing before moving on
+* **Important:** Tests need synchronization to avoid timing issues</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Step 5: Generate Code</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">var ncFile = tempPath + "temp.bnc";
+GenBendCode (ncFile);
+----
+* Generates NC (Numerical Control) code
+* NC code = machine instructions for the bending machine
+* Saves to `temp.bnc` file
+* BNC = Bending Code format</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Step 6: Verify Results</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Assert.AreTextFilesEqual (
+    reference: tData + "sanity/nc/c259194.bnc",
+    ncFile
+);
+----
+* Compares two files line-by-line
+* `reference` = expected output (pre-stored baseline)
+* `ncFile` = actual output from this test run
+* If files differ → Test FAILS
+* If files match → Test PASSES</code></pre>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_part_4_practical_context_your_project">Part 4: Practical Context - Your Project</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_where_this_test_runs">Where This Test Runs</h3>
+<div class="paragraph">
+<p>Your project structure:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">C:\user\GIT_Metamation\Fluxtester\
+├── Bend Tech\
+│   └── BendTooling.cs .............. Your current file
+│       ├── [TestFixture(6, "Bend Tooling Tests", Module = "Bend Tech")]
+│       │   └── class BendTooling
+│       │       ├── [Test(1, "Basic bend tooling test - B03 machine")]
+│       │       │   └── Test_C259194() ........... THIS TEST
+│       │       ├── [Test(2, "Add a pre-bend to a bend op")]
+│       │       │   └── Test_C259196()
+│       │       └── ... (more tests)
+│       │
+│       └── [TestFixture(9, "Hemming Tests", Module = "Bend Tech")]
+│           └── class Hemming
+│               ├── [Test(95, "Coining should NOT be displayed...")]
+│               └── ... (more tests)
+│
+├── Test Data\
+│   ├── 00.01.dxf .................. Test file used by this test
+│   └── sanity/nc/c259194.bnc ...... Expected output for comparison
+│
+└── Temp\
+    └── temp.bnc ................... Actual generated output</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_running_this_test_in_visual_studio">Running This Test in Visual Studio</h3>
+<div class="paragraph">
+<p><strong>Method 1: Using Test Explorer</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">In Visual Studio:
+1. Menu → Test → Test Explorer
+2. Locate "BendTooling" class
+3. Find "Test_C259194" method
+4. Right-click → "Run"
+5. Watch Status and Duration in Test Explorer window</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Method 2: Using Test Adapter</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">In Test Explorer, you can:
+• Run single test: Right-click → Run
+• Run all Sanity tests: Filter by Type = "Sanity"
+• Run entire test class: Right-click on "BendTooling" → Run
+• Debug test: Right-click → Debug (step through code)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Test Results Display:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Test Explorer Results:
+
+✓ BendTooling.Test_C259194 (PASSED - 2.345 seconds)
+  Display Name: Basic bend tooling test - B03 machine
+  Category: Sanity
+
+Details Panel Shows:
+  Outcome: Passed
+  Duration: 2.345 seconds
+  Output: [No output generated]
+  Error Message: [None]</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_test_data_files">Test Data Files</h3>
+<div class="paragraph">
+<p><strong>Test Input File:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Location: C:\user\GIT_Metamation\Fluxtester\Test Data\00.01.dxf
+Purpose: Design file to be processed by bend tooling
+Format: DXF (Drawing Exchange Format)
+Used by: Step 1 of the test</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Expected Output File:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Location: C:\user\GIT_Metamation\Fluxtester\Test Data\sanity\nc\c259194.bnc
+Purpose: The correct NC code output for 00.01.dxf
+Format: BNC (Bend Code format)
+Used by: Step 6 for comparison
+When created: Pre-generated by running test manually and validating output</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Temporary Output File:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Location: C:\user\GIT_Metamation\Fluxtester\Temp\temp.bnc
+Purpose: NC code generated during test run
+Format: BNC
+Lifecycle: Created during test, compared, deleted after test</code></pre>
+</div>
+</div>
+<hr>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_test1_a_basic_bend_tooling_test">Test1: A Basic Bend Tooling Test</a>
+  </li>
+  <li level="2">
+   <a href="#_what_the_test_does">What the Test Does</a>
+  </li>
+  <li level="2">
+   <a href="#_test_execution_flow_diagram">Test Execution Flow Diagram</a>
+  </li>
+  <li level="2">
+   <a href="#_what_each_step_does">What Each Step Does</a>
+  </li>
+  <li level="1">
+   <a href="#_part_4_practical_context_your_project">Part 4: Practical Context - Your Project</a>
+  </li>
+  <li level="2">
+   <a href="#_where_this_test_runs">Where This Test Runs</a>
+  </li>
+  <li level="2">
+   <a href="#_running_this_test_in_visual_studio">Running This Test in Visual Studio</a>
+  </li>
+  <li level="2">
+   <a href="#_test_data_files">Test Data Files</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="first.html">Writing Your First Test</a></span>
+ <span class="next"><a href="attrib.html">Attributes</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

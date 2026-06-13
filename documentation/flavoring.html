@@ -1,0 +1,514 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Flavoring</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../flux/index.html">Flux Guidelines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../flux/fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="../flux/fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../flux/releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../flux/sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../flux/usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="../flux/shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="../flux/virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="../flux/fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="../flux/fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="../flux/fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../technotes/index.html">TechNotes</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../technotes/structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../technotes/structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../technotes/structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/bend/index.html">Bend Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/bend/createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/laser/index.html">Laser Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/laser/loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/laser/laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../technotes/robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../technotes/pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">Documentation</a>
+   <ul>
+    <li>
+     <button class="tree closed"></button>
+     <a href="asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a class="active" href="flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">Documentation</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="flavoring.html">Flavoring</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Flavoring</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>At TINC, we create documents for a set of products that are used by different
+customers within TRUMPF. Each customer has their own identity, which is
+reflected in the product name, the logo, and other branding elements. To support
+this, we use a process called <strong>Flavoring</strong>.</p>
+</div>
+<div class="paragraph">
+<p>Flavoring is the process of adapting a core document into a customer-specific
+version—such as for Trumpf, JFY, or Lantek. Flavoring can be apply to entire
+product documents (e.g., Praxis transformed to JFY+) or modular extractions,
+where components are split into tailored modules (e.g., Flux transformed into
+FluxCut, FluxBend, FluxFold).</p>
+</div>
+<div class="paragraph">
+<p><strong><a href="asciidoc/bento.html">Bento</a></strong> tool has a set of functionality to perform these
+tasks using substitutional and conditional compilation. The flavoring is mainly
+defined by <a href="asciidoc/attributes.html">attributes</a> in the <em>manifest.txt</em> and
+<em>contents.txt</em> file.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_substitutional_compilation">Substitutional compilation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Below is a typical example of substitutional compilation in <em>manifest.txt</em> for
+<strong>Flux reference manual</strong> to create <strong>TecZone reference manual</strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">FLAVORS=FLUX, JFY, TRUMPF <i class="conum" data-value="1"></i><b>(1)</b>
+
+TITLE=Flux Reference Manual <i class="conum" data-value="2"></i><b>(2)</b>
+OUTDIR=../FluxHTML
+LOGO=img/logo.png,103,34
+COPYRIGHT=Copyright &amp;copy; 2025 by Metamation. All rights reserved.
+FAVICON=img/flux-icon.png
+
+ATTRIBUTE=APPNAME:Flux <i class="conum" data-value="3"></i><b>(3)</b>
+ATTRIBUTE=BENDAPP:Flux
+ATTRIBUTE=FOLDAPP:Flux
+ATTRIBUTE=CUTAPP:Flux
+ATTRIBUTE=PRAXISAPP=Praxis
+ATTRIBUTE=BRAND:TRUMPF
+
+#if TRUMPF <i class="conum" data-value="4"></i><b>(4)</b>
+  TITLE=TecZone Bend Reference Manual
+  OutDIR=../BoostHTML
+  COPYRIGHT=Copyright &amp;copy; 2025 by TRUMPF SE + Co.KG. All rights reserved.
+
+  ATTRIBUTE=APPNAME:TecZone
+  ATTRIBUTE=BENDAPP:TecZone Bend
+  ATTRIBUTE=FOLDAPP:TecZone Fold
+  ATTRIBUTE=CUTAPP:TecZone Cut
+  ATTRIBUTE=PRAXISAPP=HomeZone
+  ATTRIBUTE=BRAND:TRUMPF
+#endif</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>The FLAVORS line defines the available flavors for this document. Each flavor
+can have its own set of attributes and files, which are used to customize
+the document for different customers. The first flavor name in this line is
+the default flavor.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>The second section defines the title of the document and other metadata.
+The OUTDIR specifies where the generated HTML files will be placed, and LOGO
+provides the path to the logo image. COPYRIGHT and FAVICON are also defined
+here.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>The ATTRIBUTE section define substitution attributes that replace <strong>product</strong> names
+within the document. These attributes can be used to customize the content
+for different flavors, such as <strong>Flux or TecZone</strong>.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>The <code>#if TRUMPF</code> conditional block allows for specific attributes and content
+to be included only when the TRUMPF flavor is being processed. This is
+useful for tailoring the document to the specific needs of TRUMPF customers.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conditional_compilation">Conditional compilation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Below is a typical example of conditional compilation in <em>contents.txt</em> for a
+<strong>Flux reference manual</strong> to create <strong>TecZone Cut reference manual</strong>:</p>
+</div>
+<div class="paragraph">
+<p>On the left is the files or folder names and on the right is the conditional
+attributes.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">[Intro] <i class="conum" data-value="1"></i><b>(1)</b>
+[CAD]
+[Cut]           #ifdef TRUMPF <i class="conum" data-value="2"></i><b>(2)</b>
+[Bend]          #ifndef TRUMPF
+[BCell]         #ifndef TRUMPF
+[Fold]          #ifndef TRUMPF
+[Settings]      #ifdef TRUMPF
+[Database]
+[Report]
+[Appendix]</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Defines the content for the document.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>The <code>#ifdef TRUMPF</code> &amp; <code>#ifndef TRUMPF</code> directive allows for specific sections
+to be included or excluded based on the flavor being processed. In this case,
+the <strong>Cut</strong> section is included only for the TRUMPF flavor, while the <strong>Bend</strong>,
+<strong>BCell</strong>, and <strong>Fold</strong> sections are excluded.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exchange_files_for_a_flavor">Exchange files for a flavor</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In addition to the manifest file, each flavor can have its own set of files
+that are used to customize the document. These files can include:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Asciidoc files (.adoc)</p>
+</li>
+<li>
+<p>Images (.png)</p>
+</li>
+<li>
+<p>CSS files (.css)</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>To enable this, the naming of the files must have the flavor name at the
+beginning as shown below:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Impressum.adoc
+TRUMPF.Impressum.adoc</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">logo.png
+TRUMPF.logo.png</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Site.css
+TRUMPF.Site.css</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This option is highly essential for images when creating a flavored document.
+The images for TRUMPF flavor can be placed in the same <strong>img</strong> folder. <strong>Bento</strong>
+will identify the images based on the flavor name and use the appropriate image
+for the TRUMPF document.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conditional_attributes_in_asciidoc_file">Conditional attributes in asciidoc file</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Conditional attributes can also be used to include or exclude
+content<sup class="footnote">[<a id="_footnoteref_1" class="footnote" href="#_footnotedef_1" title="View footnote.">1</a>]</sup> based on the current flavor. This is done using the
+<code>ifdef</code> directive in the Asciidoc files. For example, to include content only
+for the TRUMPF flavor, you can use:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs"> ifdef::TRUMPF[]
+ The text here is included only in the TRUMPF flavor of the product and describes
+ how TecZone module is used.
+ endif::[]</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can also use the <code>ifndef</code> directive to exclude content for a specific flavor:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs"> ifndef::TRUMPF[]
+ The text here is included in all flavors except for the TRUMPF flavor.
+ endif::[]</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="footnotes">
+<hr>
+<div class="footnote" id="_footnotedef_1">
+<a href="#_footnoteref_1">1</a>. This content can a paragraph, table, images or an entire section in a document.
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_substitutional_compilation">Substitutional compilation</a>
+  </li>
+  <li level="1">
+   <a href="#_conditional_compilation">Conditional compilation</a>
+  </li>
+  <li level="1">
+   <a href="#_exchange_files_for_a_flavor">Exchange files for a flavor</a>
+  </li>
+  <li level="1">
+   <a href="#_conditional_attributes_in_asciidoc_file">Conditional attributes in asciidoc file</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="styleguide.html">Styleguide</a></span>
+ <span class="next"><a href="translation/index.html">Translation</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

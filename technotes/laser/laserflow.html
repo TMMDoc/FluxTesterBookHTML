@@ -1,0 +1,1124 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Laser Flow: From 3D Model to Laser Tooling</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../flux/index.html">Flux Guidelines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../flux/fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../index.html">TechNotes</a>
+   <ul>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../bend/index.html">Bend Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../bend/createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../bend/importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../bend/importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="../bend/importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="../bend/fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="../bend/toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="../bend/kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="../bend/bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="../bend/bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="../bend/suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="../bend/customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="../bend/creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="../bend/customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="index.html">Laser Notes</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a class="active" href="laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../documentation/index.html">Documentation</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../../documentation/flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../index.html">TechNotes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Laser Notes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Laser Flow: From 3D Model to Laser Tooling</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This document traces the complete pipeline that turns an imported 3D CAD file into a
+finished laser cutting program. There are three distinct stages:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Stage 1 — IMPORT     : CAD file  →  Model3   (3D geometry tree)
+Stage 2 — UNFOLD     : Model3   →  Drawing2  (2D flat blank)
+Stage 3 — TOOLING    : Drawing2 →  FlatTech  (laser cut steps)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each stage is handled by a different subsystem and produces a different data object.
+All three results are stored on the central <code>Part</code> object.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_stage_1_loading_a_3d_model">1. Stage 1 — Loading a 3D Model</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_entry_point_fx_loadpart">1.1. Entry Point: FX.LoadPart</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/FX.cs</code> — method <code>FX.LoadPart(string file, &#8230;&#8203;)</code> (≈ line 1246)</p>
+</div>
+<div class="paragraph">
+<p>When the user opens a CAD file, everything starts here.
+<code>FX.LoadPart</code> inspects the file extension and routes to the right reader:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Simplified view of what LoadPart does:
+Part part = new Part();
+
+Drawing2 dwg = FX.LoadDrawing(file, keys);   // try 2D formats first (DXF, etc.)
+if (dwg != null) {
+    part.Dwg = dwg;
+    return part;
+}
+
+Model3 model = FX.LoadModel(file, keys);     // try 3D formats
+if (model != null) {
+    // sheet-metal model (has flat faces and bend elements)
+    if (model.Entities.Any(e =&gt; e is E3Thick))
+        part.Model = model;
+    else
+        // pure surface import — needs "Sheetmetalizer" before it can be unfolded
+        part.SurfaceModel = model;
+}
+return part;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The distinction between <code>Part.Model</code> and <code>Part.SurfaceModel</code> is important:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Part.Model</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A <em>sheet-metal</em> model — has flat faces (<code>E3Plane</code>) and bends (<code>E3Flex</code>). Can be unfolded immediately.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Part.SurfaceModel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Raw CAD surfaces — geometry only, no sheet-metal structure yet. Needs an extra "Sheetmetalizer" step first.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_supported_file_formats">1.2. Supported File Formats</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Extension</th>
+<th class="tableblock halign-left valign-top">Reader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.iges</code>, <code>.igs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IGESReader</code> (internal C# reader)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.stl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>STLReader</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.obj</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OBJReader</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.mesh</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Flux mesh format</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.step</code>, <code>.stp</code>, <code>.sat</code>, <code>.sldprt</code>, <code>.catpart</code>, <code>.ipt</code>, <code>.jt</code>, <code>.x_t</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hoops/Boost native converter (C++ library, called via P/Invoke)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.dxf</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Loaded as <code>Drawing2</code> directly (already 2D)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_inside_the_iges_reader">1.3. Inside the IGES Reader</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/IO/IGS/IGSIn.cs</code> — class <code>IGESReader</code></p>
+</div>
+<div class="paragraph">
+<p>For <code>.iges</code> files the reader does its work in three steps:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">IGESReader.Load()
+ ├── LoadFromRaw()       — parse the binary file into raw IGES entity records (IGSEnt[])
+ ├── AddSubfigures()     — convert reusable block definitions → Block3 + E3Insert
+ ├── AddManifolds()      — convert closed shell bodies → E3Plane + E3Flex trees
+ └── AddSurfaces()       — convert any remaining orphaned surfaces → E3Surface</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The factory that turns raw IGES records into Flux geometry lives in a separate file:</p>
+</div>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/IO/IGS/IGSMakeModel.cs</code> — method <code>MakeEntity(IGSEnt ent)</code> (≈ line 351)</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Entity3 MakeEntity(IGSEnt ent) {
+    switch (ent.Type) {
+        case IGS.Plane:
+            Surface surf = MakeFlatSurface(ent.Contours, ent.Normal);
+            return new E3Surface(surf);        // will become E3Plane after analysis
+
+        case IGS.BSplineSurface:
+            return new E3Surface(new RepaSurface(...));
+
+        case IGS.SubFigure:
+            Block3 block = MakeBlock3(ent);
+            return new E3Insert(block, transform);
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>MakeFlatSurface</code> (≈ line 302) creates a <code>Plane</code> from the face&#8217;s contour curves and its
+normal vector. At this point every face is still an <code>E3Surface</code>; Flux analyses the
+topology afterwards to promote connected, same-thickness faces into the
+<code>E3Plane</code> / <code>E3Flex</code> sheet-metal tree.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_result_the_model3_geometry_tree">1.4. Result: the Model3 Geometry Tree</h3>
+<div class="paragraph">
+<p>After loading, <code>Part.Model</code> holds a <code>Model3</code> whose <code>Entities</code> list contains:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Model3.Entities
+ ├── E3Plane  "Base"          ← the largest flat face, root of the tree
+ │    └── (child via E3Flex "Bend 1")
+ │         ├── E3Flex  "Bend 1"    ← the bend connecting Base to Side
+ │         └── E3Plane "Side"
+ │              └── (child via E3Flex "Bend 2")
+ │                   ├── E3Flex  "Bend 2"
+ │                   └── E3Plane "Flange"
+ └── E3Mesh  (optional: decorative mesh geometry)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each node knows its parent (<code>Windward</code>) and children (<code>Leeward</code>), forming a directed
+acyclic graph rooted at <code>Model3.Baseplane</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_stage_2_unfolding_the_3d_model_to_2d">2. Stage 2 — Unfolding the 3D Model to 2D</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_entry_point_part_dounfold">2.1. Entry Point: Part.DoUnfold</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Part/Part.cs</code> — method <code>Part.DoUnfold(EDoFlags flags)</code> (≈ line 839)</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">public void DoUnfold(EDoFlags flags) {
+    var unfolder = new Unfolder(this.Model);
+    unfolder.Process(out Drawing2 dwg, flags);
+    this.Dwg = dwg;
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>All the actual work happens inside <code>Unfolder</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_inside_the_unfolder">2.2. Inside the Unfolder</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Model/Ops/Unfolder.cs</code> — method <code>Unfolder.Process(&#8230;&#8203;)</code> (≈ line 30)</p>
+</div>
+<div class="paragraph">
+<p>The unfolder needs to "lay flat" every face that is currently at some angle in 3D space.
+It does this by traversing the geometry tree from <code>Baseplane</code> outward,
+rotating each face around its bend spine until the whole part is flat.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Unfolder.Process()
+ ├── Validate model
+ │    ├── HasLoops()       — reject if topology has cycles
+ │    └── IsDisjoint()     — reject if faces are not all connected
+ ├── GatherDoubleBends()   — find hem / double-sheet bends
+ ├── For each tolerance level [tight → loose]:
+ │    ├── ProcessEnts()         — flatten all faces and bends
+ │    │    ├── AddPlaneLoops()  — one call per E3Plane
+ │    │    └── AddFlexLoops()   — one call per E3Flex
+ │    └── StitchContours()      — weld coincident edge segments into closed loops
+ ├── AddFormingRegions()   — mark press-form areas on the flat
+ ├── AddMarkings()         — engrave / etch lines
+ └── Optional post-processing:
+      ├── MirrorAfterUnfold()
+      ├── FlipAnglesAfterUnfold()
+      └── RotateHorizontal()</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The tolerance loop (<code>[0.01, 0.05, 0.2]</code> mm) retries stitching with progressively looser
+gap tolerances. A model with small numeric gaps between faces would fail at tight tolerance
+but succeed at a slightly looser one.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_how_a_flat_face_is_unfolded_addplaneloops">2.3. How a Flat Face is Unfolded — AddPlaneLoops</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Model/Ops/Unfolder.cs</code> — method <code>AddPlaneLoops(E3Plane)</code> (≈ line 143)</p>
+</div>
+<div class="paragraph">
+<p>Each <code>E3Plane</code> holds its contours in 3D space.
+<code>AddPlaneLoops</code> multiplies each contour point by the <code>PoseSheet</code> matrix — a transform
+that maps the plane&#8217;s local coordinate system onto the global 2D drawing plane:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">void AddPlaneLoops(E3Plane plane) {
+    foreach (Contour3 c in plane.Contours) {
+        Point2[] pts = c.Points.Select(p =&gt; PoseSheet.Apply(p)).ToArray();
+        E2Pline pline = new E2Pline(pts, isOuter: plane.IsBaseplane);
+        drawing.Add(pline);
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Result: every face becomes one or more <code>E2Pline</code> contours in the drawing.
+The outer boundary of the blank comes from the base plane and its immediate children;
+holes come from the contours that were cut out of faces.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_how_a_bend_is_unfolded_addflexloops">2.4. How a Bend is Unfolded — AddFlexLoops</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Model/Ops/Unfolder.cs</code> — method <code>AddFlexLoops(E3Flex)</code> (≈ line 97)</p>
+</div>
+<div class="paragraph">
+<p>A bend (<code>E3Flex</code>) is a curved strip connecting two flat faces.
+When unfolded it becomes a rectangle of width equal to the <em>flat length</em> (the developed
+length along the neutral fibre of the bend):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">void AddFlexLoops(E3Flex flex) {
+    // Find where the centerline of the bend meets its trim curves
+    Point2[] inters = FindSpineIntersections(flex);
+
+    E2Bendline bl = new E2Bendline {
+        Points     = inters,           // the bend line path in 2D
+        Angle      = flex.Angle,       // bend angle in degrees
+        Radius     = flex.Radius,      // inner radius
+        FlatLength = flex.FlatLength,  // developed length (neutral fibre)
+        Thickness  = flex.Thickness,
+    };
+    drawing.Add(bl);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>E2Bendline</code> carries enough information for the press-brake or folding machine to
+re-create the 3D shape from the flat blank.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_result_drawing2">2.5. Result: Drawing2</h3>
+<div class="paragraph">
+<p>After <code>DoUnfold</code>, <code>Part.Dwg</code> is populated:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Drawing2
+ ├── E2Pline  (outer contour)    ← the overall flat blank shape
+ ├── E2Pline  (hole)             ← each cutout, slot, or internal feature
+ ├── E2Pline  (hole)
+ ├── E2Bendline                  ← where to bend, at what angle and radius
+ ├── E2Bendline
+ └── E2Point  (optional)         ← pierce points, forming centres</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_stage_3_generating_laser_tooling">3. Stage 3 — Generating Laser Tooling</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_entry_point_part_docuttooling">3.1. Entry Point: Part.DoCutTooling</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Part/Part.cs</code> — method <code>Part.DoCutTooling(EDoFlags flags)</code> (≈ line 338)</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">public void DoCutTooling(EDoFlags flags) {
+    // Licence check — laser feature must be enabled
+    Permit.Require(EFeature.Laser);
+
+    // First call: create the FlatTech container
+    if (this.CutTech == null) {
+        Dwg.PrepareForCAM();           // clean up drawing geometry
+        CutMachine machine = FX.DefaultCutMachine;
+        this.CutTech = new FlatTech(
+            Dwg,
+            new CutConfig(Info.MatlName, Info.Thickness, machine,
+                          Info.Film, Info.Treatment)
+        );
+    }
+
+    if (flags.HasFlag(EDoFlags.DropAllTooling))
+        CutTech.DropAllTooling();
+
+    // Delegate to the auto-tooler
+    new LaserAutotooler(this).DoTooling(flags);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>CutConfig</code> is the key settings object — it locks in the material, thickness, and machine.
+From those three values Flux looks up the matching entry in the laser database
+(<code>LaserDBPage</code>) which provides the cutting parameters: power, speed, frequency, pierce
+type, and so on.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_cutconfig_the_cutting_context">3.2. CutConfig — the Cutting Context</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/CAM/CutTooling.cs</code> — class <code>CutConfig</code> (≈ line 394)</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MaterialName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>string</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">e.g. <code>"Stainless Steel"</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Thickness</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>double</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sheet thickness in mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Machine</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CutMachine</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The target laser machine</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Film</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EFilm</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Surface film (None / Oil / Paste)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Treatment</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ETreatment</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Surface treatment (None / Zinc / Painted)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LaserPage</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LaserDBPage</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Resolved cutting parameters (power, speed, etc.)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>CutConfig</code> is immutable once created — tooling created for 2 mm stainless cannot
+silently switch to 3 mm parameters mid-calculation.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_inside_laserautotooler">3.3. Inside LaserAutotooler</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Laser/Ops/LaserAuto.cs</code> — method <code>LaserAutotooler.DoTooling(EDoFlags flags)</code> (≈ line 24)</p>
+</div>
+<div class="paragraph">
+<p>This class walks every entity in <code>Part.Dwg</code> and creates a <code>CutStep</code> for each one:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">LaserAutotooler.DoTooling()
+ ├── Validate: LaserPage exists for this material/thickness/machine
+ ├── GatherSpecialEntities()    — collect any user-placed approach markers
+ ├── Handle stitch cutting      — if micro-joint option is on
+ ├── FOR EACH entity in Drawing2:
+ │    ├── Skip if already tooled
+ │    ├── IF E2Pline  → create PlineCut
+ │    │    ├── Try special shape (standard hole macros)
+ │    │    └── Otherwise: new PlineCut(pline, config)
+ │    └── IF E2Point  → create PointCut(point, config)
+ ├── ApplyFinishingRules()      — micro-jets, lead-in / lead-out geometry
+ ├── OptimizeCutEnds()          — remove redundant start/end moves
+ └── RefreshMarkings()          — add laser engrave text / icons
+      └── MarkBendLines()       — optional: scribe bend lines</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_plinecut_step">3.4. The PlineCut Step</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/Laser/PlineCut.cs</code> — class <code>PlineCut</code> (≈ line 14)</p>
+</div>
+<div class="paragraph">
+<p><code>PlineCut</code> is the most important <code>CutStep</code> subtype — it represents cutting one closed
+contour (the outer blank boundary or a hole).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Entity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>E2Pline</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The contour being cut</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Config</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CutConfig</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Material + machine settings</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Pierce</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EPierce</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How the beam enters the material (flying, stationary, on-contour …)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Angle</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>double</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bevel cutting angle (0 = straight)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dynamics</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EDynamics</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Speed profile (normal / high-speed / precision)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BeamOffset</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EBeamOffset</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kerf compensation mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FixedApproachLie</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Point2?</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User-locked entry point (overrides auto)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FixedEndLie</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Point2?</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User-locked exit point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mTraces</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TraceNode[]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Computed cutting path segments (set after sequencing)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The hierarchy of <code>CutStep</code> subtypes:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">CutStep  (abstract base — has Entity2, Config, Flags)
+ ├── PlineCut    ← cuts a closed contour (outer boundary or hole)
+ ├── PointCut    ← pierce-only at a single point
+ ├── ScrapCut    ← cuts a scrap slug free
+ └── SliceCut    ← straight-line cut (shear geometry)</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_flattech_the_tooling_container">3.5. FlatTech — the Tooling Container</h3>
+<div class="paragraph">
+<p><strong>File:</strong> <code>Core/CAM/CutTech.cs</code> — class <code>FlatTech</code> (≈ line 12)</p>
+</div>
+<div class="paragraph">
+<p><code>FlatTech</code> is the collection that holds all <code>CutStep</code> objects for one part.
+It is stored at <code>Part.CutTech</code>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property / Method</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dwg</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Drawing2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The drawing this tooling belongs to</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Config</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CutConfig</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Material + machine context</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AllSteps</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IEnumerable&lt;CutStep&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Every cut step in the drawing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CutStep[]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Steps in optimised cutting order</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Add(step)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Register a new step</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Remove(step)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Delete a step</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DropAllTooling()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clear everything and start over</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The mapping from drawing entity to tooling is maintained internally as a dictionary keyed
+on <code>Entity2.UID</code>, so each contour can be looked up in O(1) time.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_complete_pipeline_diagram">4. Complete Pipeline Diagram</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">┌─────────────────────────────────────────────────────────────────┐
+│  STAGE 1 — IMPORT                                               │
+│                                                                 │
+│  .iges / .step / .sldprt …                                      │
+│       │                                                         │
+│       ▼  FX.LoadPart()                                          │
+│  IGESReader.Load()                                              │
+│   ├── LoadFromRaw()     parse file → IGSEnt[]                   │
+│   ├── MakeEntity()      IGSEnt → E3Surface / E3Insert           │
+│   └── AddManifolds()    surfaces → E3Plane + E3Flex tree        │
+│       │                                                         │
+│       ▼                                                         │
+│  Part.Model = Model3                                            │
+│   └── Entities: [E3Plane "Base", E3Flex "Bend1",               │
+│                   E3Plane "Side", E3Flex "Bend2",               │
+│                   E3Plane "Flange", …]                          │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  STAGE 2 — UNFOLD                                               │
+│                                                                 │
+│  Part.DoUnfold()                                                │
+│   └── Unfolder(Model3).Process()                                │
+│        ├── AddPlaneLoops()   E3Plane  → E2Pline (flat face)     │
+│        ├── AddFlexLoops()    E3Flex   → E2Bendline              │
+│        └── StitchContours()  weld edges → closed loops         │
+│            │                                                    │
+│            ▼                                                    │
+│  Part.Dwg = Drawing2                                            │
+│   ├── E2Pline  (outer contour)                                  │
+│   ├── E2Pline  (hole 1)                                         │
+│   ├── E2Pline  (hole 2)                                         │
+│   └── E2Bendline  (bend mark, angle, radius, flat length)       │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  STAGE 3 — LASER TOOLING                                        │
+│                                                                 │
+│  Part.DoCutTooling()                                            │
+│   ├── new CutConfig(material, thickness, machine)               │
+│   ├── new FlatTech(Dwg, config)  ← creates the container        │
+│   └── LaserAutotooler.DoTooling()                               │
+│        ├── FOR EACH E2Pline → new PlineCut(pline, config)       │
+│        │    └── FlatTech.Add(plineCut)                          │
+│        ├── FOR EACH E2Point → new PointCut(point, config)       │
+│        ├── ApplyFinishingRules()  lead-ins, micro-jets          │
+│        └── OptimizeCutEnds()                                    │
+│            │                                                    │
+│            ▼                                                    │
+│  Part.CutTech = FlatTech                                        │
+│   └── AllSteps: [PlineCut(outer), PlineCut(hole1),             │
+│                   PlineCut(hole2), …]                           │
+└─────────────────────────────────────────────────────────────────┘</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_key_files_at_a_glance">5. Key Files at a Glance</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 37.5%;">
+<col style="width: 62.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">File</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/FX.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entry point: <code>LoadPart</code>, <code>LoadModel</code>, format routing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/IO/IGS/IGSIn.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IGES binary parser: <code>IGESReader.Load()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/IO/IGS/IGSMakeModel.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IGES → Flux entity factory: <code>MakeEntity()</code>, <code>MakeFlatSurface()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Model/Model3.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3D geometry container: <code>Model3</code>, entity list, baseplane</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Part/Part.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Root domain object: <code>DoUnfold()</code>, <code>DoCutTooling()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Model/Ops/Unfolder.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unfolding algorithm: <code>Process()</code>, <code>AddPlaneLoops()</code>, <code>AddFlexLoops()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/CAM/CutTooling.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cutting context: <code>CutConfig</code>, <code>LaserDBPage</code> lookup</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/CAM/CutTech.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tooling container: <code>FlatTech</code>, step collection</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/CAM/Step.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Step base class: <code>CutStep</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Laser/Ops/LaserAuto.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auto-tooler: <code>LaserAutotooler.DoTooling()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Core/Laser/PlineCut.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Contour cut step: <code>PlineCut</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>API/Cut/CutTech.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Public API wrapper for plugin access</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_concepts_to_study_as_a_beginner">6. Concepts to Study as a Beginner</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The pipeline uses several C# concepts worth understanding before diving into the code:</p>
+</div>
+<div class="paragraph">
+<p><strong>Inheritance and abstract classes</strong> — <code>CutStep</code> is <code>abstract</code>; you never create it directly.
+You create <code>PlineCut</code> or <code>PointCut</code> and store them as <code>CutStep</code> references.
+This is the <em>Liskov Substitution Principle</em> in practice.</p>
+</div>
+<div class="paragraph">
+<p><strong>Factory method pattern</strong> — <code>LaserAutotooler.DoTooling()</code> acts as a factory: it decides
+which concrete <code>CutStep</code> subtype to create depending on the entity type (<code>E2Pline</code> vs
+<code>E2Point</code>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Immutability</strong> — <code>CutConfig</code> is immutable after construction.
+This prevents accidental changes to cutting parameters mid-calculation.</p>
+</div>
+<div class="paragraph">
+<p><strong>LINQ</strong> — Used throughout for filtering entities:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// "Any E3Thick entity?" decides whether this is a sheet-metal model
+model.Entities.Any(e =&gt; e is E3Thick)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Pattern matching</strong> — <code>is</code> and <code>switch</code> on type are used to branch on entity kinds:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">if (entity is E2Pline pline)   { /* cut a contour */ }
+if (entity is E2Point  point)  { /* pierce a point */ }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Static global state</strong> — <code>FX.DefaultCutMachine</code>, <code>Part.Current</code>, and similar static
+properties are the application&#8217;s global context. Understanding them helps you follow
+why certain values appear "from nowhere" in the middle of a method.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_stage_1_loading_a_3d_model">1. Stage 1 — Loading a 3D Model</a>
+  </li>
+  <li level="2">
+   <a href="#_entry_point_fx_loadpart">1.1. Entry Point: FX.LoadPart</a>
+  </li>
+  <li level="2">
+   <a href="#_supported_file_formats">1.2. Supported File Formats</a>
+  </li>
+  <li level="2">
+   <a href="#_inside_the_iges_reader">1.3. Inside the IGES Reader</a>
+  </li>
+  <li level="2">
+   <a href="#_result_the_model3_geometry_tree">1.4. Result: the Model3 Geometry Tree</a>
+  </li>
+  <li level="1">
+   <a href="#_stage_2_unfolding_the_3d_model_to_2d">2. Stage 2 — Unfolding the 3D Model to 2D</a>
+  </li>
+  <li level="2">
+   <a href="#_entry_point_part_dounfold">2.1. Entry Point: Part.DoUnfold</a>
+  </li>
+  <li level="2">
+   <a href="#_inside_the_unfolder">2.2. Inside the Unfolder</a>
+  </li>
+  <li level="2">
+   <a href="#_how_a_flat_face_is_unfolded_addplaneloops">2.3. How a Flat Face is Unfolded — AddPlaneLoops</a>
+  </li>
+  <li level="2">
+   <a href="#_how_a_bend_is_unfolded_addflexloops">2.4. How a Bend is Unfolded — AddFlexLoops</a>
+  </li>
+  <li level="2">
+   <a href="#_result_drawing2">2.5. Result: Drawing2</a>
+  </li>
+  <li level="1">
+   <a href="#_stage_3_generating_laser_tooling">3. Stage 3 — Generating Laser Tooling</a>
+  </li>
+  <li level="2">
+   <a href="#_entry_point_part_docuttooling">3.1. Entry Point: Part.DoCutTooling</a>
+  </li>
+  <li level="2">
+   <a href="#_cutconfig_the_cutting_context">3.2. CutConfig — the Cutting Context</a>
+  </li>
+  <li level="2">
+   <a href="#_inside_laserautotooler">3.3. Inside LaserAutotooler</a>
+  </li>
+  <li level="2">
+   <a href="#_the_plinecut_step">3.4. The PlineCut Step</a>
+  </li>
+  <li level="2">
+   <a href="#_flattech_the_tooling_container">3.5. FlatTech — the Tooling Container</a>
+  </li>
+  <li level="1">
+   <a href="#_complete_pipeline_diagram">4. Complete Pipeline Diagram</a>
+  </li>
+  <li level="1">
+   <a href="#_key_files_at_a_glance">5. Key Files at a Glance</a>
+  </li>
+  <li level="1">
+   <a href="#_concepts_to_study_as_a_beginner">6. Concepts to Study as a Beginner</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="loadparts.html">LoadParts: What Gets Loaded and How</a></span>
+ <span class="next"><a href="../ra/index.html">RightAngle</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>CURL File Overview</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../tutorial/index.html">Tutorial</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../tutorial/tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">File formats</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a class="active" href="curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../lasertechno/index.html">Recepies Lasertechno</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">File formats</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="curl.html">CURL File Overview</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>CURL File Overview</h1>
+<div class="sect1">
+<h2 id="_what_is_a_curl_file">1. What Is a CURL File</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A <code>.curl</code> file is Flux&#8217;s own text-based serialisation format.
+Any Flux object — a part, a machine, a tool catalog, application settings —
+can be saved to and loaded from a <code>.curl</code> file.
+The name comes from the internal Flux API <code>AuCurl</code> (Auto Curl), the
+serialisation engine that writes and reads these files.</p>
+</div>
+<div class="paragraph">
+<p>In the Fluxtester project <code>.curl</code> files appear in two roles:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Configuration on disk</strong> — Flux reads them at startup to restore settings,
+machine definitions, and tool catalogs from the data directory.</p>
+</li>
+<li>
+<p><strong>Reference output in tests</strong> — <code>SaveToCurl</code> and <code>CompareCurl</code> generate a
+<code>.curl</code> snapshot of the computed bend result and compare it against a
+committed reference file to detect regressions.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_syntax_at_a_glance">2. Syntax at a Glance</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">(TypeName){                          ← object with its C++ / C# type name
+  ScalarField:value                  ← plain key : value
+  StringField:"quoted string"        ← strings may be quoted
+  EnumField:SomeEnumValue            ← enum values are plain identifiers
+  Flags:Flag1,Flag2,Flag3            ← bitmask stored as comma-separated names
+  Nested:{ X:1  Y:2  Z:0 }          ← inline nested object
+  Array:[ item1  item2  item3 ]      ← array / list
+  Dict:&lt; key1=value1  key2=value2 &gt;  ← dictionary
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Fields are separated by whitespace (spaces or newlines). <code>CompareCurl</code>
+strips all whitespace before comparing, so indentation is cosmetic.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_gets_stored_in_a_curl_file">3. What Gets Stored in a CURL File</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Because any Flux object can be serialised, the <strong>contents</strong> of a <code>.curl</code> file
+depend entirely on its type tag.
+The table below lists the types found in Fluxtester&#8217;s reference data.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Type tag</th>
+<th class="tableblock halign-left valign-top">Filename pattern</th>
+<th class="tableblock halign-left valign-top">What it contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(Part){…}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>*.curl</code> in <code>Sanity/Curl/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The complete part: 2-D flat drawing (<code>Dwg</code>), 3-D folded model (<code>Model</code>),
+ material, thickness, bend lines with punch/die names, K-factor, and
+ metadata (build number, GUID, source file).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(BendMachine){…}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>machine.curl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine identity (name, brand, control type), physical dimensions
+ (table length, open/close height, tonnage), backgauge system type,
+ capability flags (ACB Classic/Wireless/Laser, BendGuard, etc.),
+ and the full backgauge finger geometry.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(BToolLibrary){…}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bendtools.curl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A tool catalog: one <code>(BPunch){…}</code> or <code>(BDie){…}</code> record per tool,
+ each carrying its name, angle, height, cross-section shape (SVG-like path
+ string), valency (Trumpf/Amada compatibility), and available segment
+ lengths.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(BToolList){…}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>inventory.curl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The workshop inventory: maps each tool GUID and name to the set of
+ segment lengths actually stocked, encoded as a dictionary entry.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(FluxSettings){…}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>settings.curl</code> in <code>System/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Application-level preferences: language, unit system, output file paths
+ for bend reports and NC code, most recently used machine IDs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(BCupGrip[])[…]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>custom.curl</code> in gripper DBs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bend-cell gripper definitions: suction cup positions, dimensions, timing
+ values, cup types, and grouping.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_annotated_examples">4. Annotated Examples</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_part_file">4.1. Part File</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">(Part){
+  Flags:0  Info:{
+    FXBuildNo:264  Name:90degreeBend  Unit:MM  MatlName:DC01  Thickness:2.5
+    Guid:cb6e6831-2631-4dd9-91ef-5e687f274e8e
+    GangCount:1  QtyInAssy:1  FileName:90degreeBend.fx
+    SrcFilename:"D:\\...\\90degreeBend.dxf"
+    SrcTimestamp:"2017-10-13T14:19:15"  IsSrc3D:False
+    Dict:&lt; Author=asfar  CodeFileName="...\\90degreeBend.bnc" &gt;
+  }
+  Dwg:{                          ← 2-D flat geometry
+    Layers:[ { Name:0  Color:"#4F0000"  Use:Std } … ]
+    Entities:[
+      (E2Bendline){              ← one entry per bend line
+        Thickness:2.5  Angle:-1.5707963…  Radius:3.2348…  KFactor:0.4683…
+        Pts:[ 47.8471,0  47.8471,500 ]
+        PunchName:"OW202/S R1/28 H220"  DieName:"EV005 W16/30 R1.6"  SeqNo:1
+      }
+    ]
+  }
+  Model:{                        ← 3-D folded geometry
+    Entities:[
+      (E3Plane){ … }             ← flat panel
+      (E3Flex){                  ← bent zone
+        Spine:(AirBendSpine){ Thickness:2.5  Angle:1.5707963…  DownBend:False … }
+      }
+    ]
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_machine_file">4.2. Machine File</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">; Source: "TruBend 5130 (6-axes)_B23.arv"
+
+(BendMachine){
+  Id:120057  Name:"5130 6A B23"  Brand:TruBend  ControlType:B23
+  OpenHeight:385  ClosedHeight:170  DieRefHeight:100
+  BGSystem:T6Axis  TableLength:3230  NCXCenter:1615  Tonnage:1300
+  Flags:FingerGauges,ACBClassic,ACBWireless,ACBLaser,Trumpf,BendGuard
+  Gauges:[
+    { Surfaces:[
+        (FlatBGSurfDef){ Support:False  DZ:8  DX:52  Cen:26,0,0 }
+        (FingerBGSurfDef){ … }
+      ]
+      Stroke:"-1235,3,-50:1235,600,200"
+    }
+  ]
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_settings_file">4.3. Settings File</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">(FluxSettings){
+  Bend:{
+    Outputs:{
+      BendRepDestination:"D:\\...\\temp\\"
+      BendCodeDestination:"D:\\...\\temp\\"
+    }
+  }
+  Env:{ Language:EN  Unit:MM  RecentBendMC:99  RecentFoldMC:98 }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_info_block_and_comparecurl">5. The Info Block and CompareCurl</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Part <code>.curl</code> files produced by <code>SaveToCurl</code> include an <code>Info:{…}</code> block that
+contains build-specific values — the Flux build number, a GUID, and
+timestamps. These change every time a new Flux version writes the file, so a
+naive line-by-line diff would always fail.</p>
+</div>
+<div class="paragraph">
+<p><code>CompareCurl</code> handles this by stripping the <code>Info</code> block from both files
+before comparing:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Skip everything from Info:{ up to its closing }
+while (!refArray[i].Equals("}")) { i++; }
+while (!newArray[y].Equals("}")) { y++; }
+refArray = refArray.GetRange(i, …);   // resume after }
+newArray = newArray.GetRange(y, …);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It also strips all whitespace from every line before comparing, so
+formatting differences are ignored.
+Only the actual field values — geometry, tool names, bend angles — cause a
+failure.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_where_curl_files_live_in_the_flux_data_directory">6. Where CURL Files Live in the Flux Data Directory</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">&lt;FluxDataPath&gt;/
+  System/
+    Settings.curl          ← application settings  (FluxSettings)
+  Machine/
+    &lt;machineID&gt;/
+      settings.curl        ← per-machine configuration  (BendMachine)
+  Bendtools/
+    &lt;catalogID&gt;/
+      *.curl               ← tool catalog data  (BToolLibrary)
+  BGrippers/
+    custom.curl            ← custom gripper definitions  (BCupGrip[])
+    priority.csv           ← (non-curl, gripper priority list)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Tests that call <code>Utils.ResetFluxData()</code> delete and recreate this directory
+tree, so each fixture starts from a known clean state.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_curl_files_are_produced_in_tests">7. How CURL Files Are Produced in Tests</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>SaveToCurl</code> converts a <code>.fx</code> part file into a <code>.curl</code> snapshot:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Utils.cs : 950
+public static void SaveToCurl (string fxFile, string curlFile) {
+    var script = new List&lt;string&gt; {
+        "var fx = (" + fxFile + ");",
+        "var curl = (" + curlFile + ");",
+        "Flux.AuCurl.Save (Flux.Part.LoadFX (fx), curl);"
+    };
+    RunScript (script);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It sends a three-line script to Flux that loads the <code>.fx</code> binary part,
+then calls <code>Flux.AuCurl.Save</code> to write the equivalent <code>.curl</code> text file.
+The resulting file is then compared with <code>CompareCurl</code> against the reference:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">SaveToCurl (tempPath + name + ".fx",  tempPath + name + ".curl");
+SaveToCurl (refFile  + ".fx",         refFile  + ".curl");
+if (!CompareCurl (refFile + ".curl", tempPath + name + ".curl"))
+    status = false;</code></pre>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_what_is_a_curl_file">1. What Is a CURL File</a>
+  </li>
+  <li level="1">
+   <a href="#_syntax_at_a_glance">2. Syntax at a Glance</a>
+  </li>
+  <li level="1">
+   <a href="#_what_gets_stored_in_a_curl_file">3. What Gets Stored in a CURL File</a>
+  </li>
+  <li level="1">
+   <a href="#_annotated_examples">4. Annotated Examples</a>
+  </li>
+  <li level="2">
+   <a href="#_part_file">4.1. Part File</a>
+  </li>
+  <li level="2">
+   <a href="#_machine_file">4.2. Machine File</a>
+  </li>
+  <li level="2">
+   <a href="#_settings_file">4.3. Settings File</a>
+  </li>
+  <li level="1">
+   <a href="#_the_info_block_and_comparecurl">5. The Info Block and CompareCurl</a>
+  </li>
+  <li level="1">
+   <a href="#_where_curl_files_live_in_the_flux_data_directory">6. Where CURL Files Live in the Flux Data Directory</a>
+  </li>
+  <li level="1">
+   <a href="#_how_curl_files_are_produced_in_tests">7. How CURL Files Are Produced in Tests</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="bnc.html">BNC File Overview</a></span>
+ <span class="next"><a href="dump.html">TechDump file</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

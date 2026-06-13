@@ -1,0 +1,473 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Common Nesting Workflows</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../tutorial/index.html">Tutorial</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../tutorial/tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../fileformats/index.html">File formats</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../fileformats/fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../index.html">Recepies Lasertechno</a>
+   <ul>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="index.html">Nesting</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a class="active" href="15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../index.html">Recepies Lasertechno</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Nesting</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="15-common-nesting-workflows.html">Common Nesting Workflows</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Common Nesting Workflows</h1>
+<div class="sect1">
+<h2 id="_basic_part_movement_workflow">Basic Part Movement Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (428, "Moving the part by dragging")]
+public void Test_C122169 () {
+    // 1. Open file and create quick nest
+    Utils.OpenFile (Utils.tData + fxFile);
+    DoNewQuickNest (true);
+
+    // 2. Get target coordinates
+    var p = Utils.MeasurePtsToPixel ([new (50, 90), new (150, 90)]);
+
+    // 3. Move part
+    Utils.MouseClick (p[0]);
+    Utils.DragAndDrop (Mouse.Position, p[1]);
+    Utils.Type (ESC);
+
+    // 4. Validate
+    CheckPartsInLayout (folder: "C122169", filename: "test_MovePartByDrag");
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_part_selection_workflow">Part Selection Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (437, "Parts Selection")]
+public void Test_C123187 () {
+    string[] options = ["Same Parts", "Similar Parts in Row", "Similar Parts in Column"];
+
+    for (int i = 0; i &lt; 3; i++) {
+        string option = options[i];
+
+        // 1. Setup
+        Utils.OpenFile (Utils.tData + fxFile);
+        DoNewQuickNest (false);
+
+        // 2. Select part
+        Utils.MouseClick (Utils.MeasurePtToPixel (new (50, 90)));
+
+        // 3. Apply selection mode
+        SelectPartsBy (option);
+
+        // 4. Validate
+        CheckSelectedParts ("C123187", $"test_{option}");
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_grouping_workflow">Grouping Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (1513, "Group parts together")]
+public void Test_C123186 () {
+    // Setup
+    Utils.OpenFile (Utils.tData + fxFile);
+    DoNewQuickNest ();
+
+    // GROUPING PHASE
+    // 1. Select initial part
+    Utils.MouseClick (Utils.MeasurePtToPixel (new (50, 90)));
+
+    // 2. Select similar and group
+    SelectPartsBy ("Similar").FindFirstDescendant (a =&gt; a.ByName ("Group")).Click ();
+    Utils.Type (ESC);
+
+    // 3. Verify group selection
+    Utils.MouseClick (Utils.MeasurePtToPixel (new (150, 90)));
+    CheckSelectedParts ("C123186", "test_grouped");
+
+    // UNGROUPING PHASE
+    // 4. Select part and ungroup
+    Utils.MouseClick (Utils.MeasurePtToPixel (new (50, 90)));
+    Utils.WaitForGlob ().FindFirstDescendant (a =&gt; a.ByName ("Ungroup")).Click ();
+
+    // 5. Verify ungrouped
+    Utils.MouseClick (Utils.MeasurePtToPixel (new (150, 90)));
+    CheckSelectedParts ("C123186", "test_ungrouped");
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_quick_nest_with_settings_workflow">Quick-Nest with Settings Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (1514, "Nest start corner option")]
+public void Test_C123192 () {
+    int index = 0;
+    Utils.OpenFile (Utils.tData + fxFile);
+    DoNewQuickNest (true);
+
+    foreach (var type in new string[] { "Bottom left", "Bottom right", "Top left", "Top right" }) {
+        // 1. Open workflow
+        Utils.MainWin.FindFirstDescendant (e =&gt; e.ByName ("workflow")).Click ();
+
+        // 2. Access settings
+        var qnBtn = Utils.FindElement (() =&gt; Utils.MainWin.FindFirstChild ("WorkflowPanel"))
+            .FindAllChildren ().First (a =&gt; a.Name.StartsWith ("Quick-Nest"))
+            .GetClickablePoint ();
+        Utils.MouseClick (qnBtn);
+
+        // 3. Select corner option
+        var qnSettings = Utils.MainWin.FindFirstChild ("SheafEditor");
+        var combo = qnSettings.FindFirstChild (a =&gt; a.ByControlType (ControlType.Pane))
+            .FindAllChildren (a =&gt; a.ByControlType (ControlType.ComboBox))[1]
+            .AsComboBox ();
+        combo.Expand ();
+        combo.Items[index++].Click ();
+
+        // 4. Create new nest
+        Utils.MouseClick (qnBtn);
+        DoNewQuickNest (true);
+
+        // 5. Validate
+        CheckPartsInLayout (folder: "C123192", filename: $"test_{type}");
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_renesting_workflow">Renesting Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (1517, "Nesting options")]
+public void Test_C145736 () {
+    string[] nestConds = ["CreateRemSheet", "UseFullSheet", "SpreadAlongX", "SpreadAlongY", "SpreadAlongXandY"];
+
+    // Setup
+    Utils.OpenFile (Utils.tData + fxFile);
+    DoNewQuickNest (singlePart: true);
+
+    // Create some parts
+    var p = Utils.MeasurePtsToPixel ([new (50, 90), new (87, 167), new (1500, 1500)]);
+    Utils.MouseClick (p[0]);
+    Utils.MoveGlob ();
+    Utils.DragAndDrop (p[1], p[2]);
+    Thread.Sleep (1000);
+    Utils.Type (ESC);
+
+    // Test each renest option
+    for (int i = 0; i &lt; 5; i++) {
+        Renest ((RenestOption)i);
+        CheckPartsInLayout ("C145736", $"test_{nestConds[i]}");
+        Thread.Sleep (2000);
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_twinline_nesting_workflow">Twinline Nesting Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (1518, "Manual Twinline Nesting")]
+public void Test_C150617 () {
+    // Setup
+    Utils.OpenFile (Utils.tData + fxFile);
+    DoNewQuickNest (singlePart: true);
+
+    // Select and position
+    Utils.MouseClick (Utils.MeasurePtToPixel (new (50, 90)));
+    Utils.MoveGlob ();
+
+    // Create twinline with Shift+drag
+    using (var ob = Keyboard.Pressing ((VirtualKeyShort)SHIFT))
+        Utils.DragAndDrop (
+            Utils.MeasurePtToPixel (new (87, 167)),
+            Utils.MeasurePtToPixel (new (3000, 1500))
+        );
+
+    Thread.Sleep (500);
+    Utils.Type (ESC);
+
+    // Validate twinline
+    List&lt;string&gt; commands = [
+        "StringBuilder sb = new ();",
+        "bool twinline = true;",
+        "foreach (var v in Flux.Layout.Current.Children) { if (v.Tech != Flux.CLGroup) twinline = false; }",
+        "var result = (twinline = true).ToString();"
+    ];
+    Assert.AreEqual (Utils.RunScriptWithOutput (commands), "True");
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_array_creation_workflow">Array Creation Workflow</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (1511, "Creating array of parts in layout")]
+public void Test_C122172 () {
+    Utils.OpenFile (Utils.tData + fxFile);
+    DoNewQuickNest (true);
+
+    var p = Utils.MeasurePtsToPixel ([
+        new (50, 90),        // Click point
+        new (87, 167),       // Column start
+        new (190, 1500),     // Column end
+        new (90, 1360),      // Row start
+        new (3000, 1500)     // Row end
+    ]);
+
+    // Column array
+    Utils.MouseClick (p[0]);
+    Utils.MoveGlob ();
+    Utils.DragAndDrop (p[1], p[2]);
+    Utils.Type (ESC);
+
+    // Row array
+    Utils.Type ('a', CONTROL);      // Select all
+    Utils.MoveGlob ();
+    Utils.DragAndDrop (p[3], p[4]);
+    Utils.Type (ESC);
+
+    // Validate
+    CheckPartsInLayout ("C122172", "test_CreatePartsArray");
+}</code></pre>
+</div>
+</div>
+<hr>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_basic_part_movement_workflow">Basic Part Movement Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_part_selection_workflow">Part Selection Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_grouping_workflow">Grouping Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_quick_nest_with_settings_workflow">Quick-Nest with Settings Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_renesting_workflow">Renesting Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_twinline_nesting_workflow">Twinline Nesting Workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_array_creation_workflow">Array Creation Workflow</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="14-script-execution.html">Script Execution</a></span>
+ <span class="next"><a href="16-helper-methods-reference.html">Helper Methods Reference</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

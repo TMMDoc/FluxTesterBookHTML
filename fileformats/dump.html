@@ -1,0 +1,520 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>TechDump file</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../tutorial/index.html">Tutorial</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../tutorial/tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">File formats</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a class="active" href="dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../lasertechno/index.html">Recepies Lasertechno</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">File formats</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="dump.html">TechDump file</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>TechDump file</h1>
+<div class="sect1">
+<h2 id="_overview">Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>Test (4519, "Flux should position back gauge for Duct model", …)</code> in
+<code>Bend Tech/BackgaugeTests.cs</code> is a three-line test:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test (4519, "Flux should position back gauge for Duct model", Type = TestType.Functional)]
+public void Test_C163311 () {
+    Utils.PerformBendTech (Utils.tData + "Duct.3d", "120067");  // <b class="conum">(1)</b>
+    Utils.DumpBendTech ();                                       // <b class="conum">(2)</b>
+    Assert.AreTextFilesEqual (                                   // <b class="conum">(3)</b>
+        Utils.tData + "BendTooling/Test_C163311/test.txt",
+        tempPath + "temp.txt");
+}</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<ol>
+<li>
+<p>Open the Duct part and run bend technology for machine 120067.</p>
+</li>
+<li>
+<p>Ask Flux to serialise the current bend-tech state to a text file.</p>
+</li>
+<li>
+<p>Compare that file against the stored reference.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>This document focuses on step 2 — <code>DumpBendTech</code> — and traces every layer
+down to the named-pipe round-trip.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_file_locations">File Locations</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Bend Tech/BackgaugeTests.cs  – Test_C163311,   line 295
+Utils.cs                     – DumpBendTech,   line 653
+Utils.cs                     – RunScriptWithOutput, line 1156
+Utils.cs                     – TestPipeCommand,     line 1230
+Utils.cs                     – TestPipeServer,      line 1134
+Utils.cs                     – SubmitCommand,       line 518
+Utils.cs                     – RunScript,           line 531</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_1_performbendtech_sets_the_stage">Step 1 — PerformBendTech Sets the Stage</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Before <code>DumpBendTech</code> can do anything, <code>PerformBendTech</code> must leave Flux in
+the right state.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">internal static AutomationElement? PerformBendTech (string part, string machineID, ...) {
+    OpenFile (part);   // opens Duct.3d in Flux
+    string[] commands = [
+        "if (BendMachine.Get(\"120067\") == null) BendMachine.Install(\"120067\");",
+        "var part = Flux.PartEditor.Current.Part; if (!part.Info.IsSrc3D) part.DoFoldTo3D();",
+        "part.DoSwitchToBending (Flux.EDoFlags.Default, Flux.BendMachine.Get(\"120067\"));",
+        "Flux.PartEditor.Current.Skin = Flux.EPartView.BendCAM;",
+        "var result = \"Bendtech created\";"
+    ];
+    _ = RunScriptWithOutput (commands);
+    FindElement (() =&gt; MainWin.FindFirstChild ("CmdBar")
+                              .FindAllChildren ()
+                              .First (a =&gt; a.Name.EqualsIC ("add")));
+    return MainWin;
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>After this call:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Duct.3d</code> is open in Flux.</p>
+</li>
+<li>
+<p>The part has been folded to 3-D and switched to bend-CAM view.</p>
+</li>
+<li>
+<p>Machine 120067 is installed and selected as the active bend machine.</p>
+</li>
+<li>
+<p><code>Flux.PartEditor.Current.Part.BendTech</code> contains fully computed bend
+technology including backgauge positions, tool mounts, bend sequence, etc.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>DumpBendTech</code> operates on exactly this in-memory state.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_2_dumpbendtech">Step 2 — DumpBendTech</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_full_source">Full Source</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Utils.cs : 653
+internal static void DumpBendTech (string test = "") {
+    if (!IsRunning ()) return;                                          // <b class="conum">(1)</b>
+    if (test == "") test = tempPath + "temp.txt";                      // <b class="conum">(2)</b>
+    if (File.Exists (test)) File.Delete (test);                        // <b class="conum">(3)</b>
+
+    var commands = "var part = Flux.PartEditor.Current.Part;";         // <b class="conum">(4)</b>
+    commands += "using (var f = File.CreateText(@\"" + test + "\"))";  // <b class="conum">(5)</b>
+    commands += "part.BendTech.Dump (f);";                             // <b class="conum">(6)</b>
+    commands += "var result = \"Done\";";                              // <b class="conum">(7)</b>
+
+    _ = RunScriptWithOutput (commands);                                 // <b class="conum">(8)</b>
+}</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<ol>
+<li>
+<p>Guard: if Flux is not running there is nothing to dump.</p>
+</li>
+<li>
+<p>Default output path is <code>&lt;tempPath&gt;/temp.txt</code>.</p>
+</li>
+<li>
+<p>Delete any stale file from a previous run to avoid false comparisons.</p>
+</li>
+<li>
+<p>First script line: capture the active part object.</p>
+</li>
+<li>
+<p>Second script line: open a <code>StreamWriter</code> to the output file.</p>
+</li>
+<li>
+<p>Third script line: call Flux&#8217;s internal <code>Dump</code> method on the bend tech.</p>
+</li>
+<li>
+<p>Fourth script line: declare the <code>result</code> variable <code>RunScriptWithOutput</code> requires.</p>
+</li>
+<li>
+<p>Send the combined script to Flux and wait for the "Done" reply.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_four_script_lines_in_detail">The Four Script Lines in Detail</h3>
+<div class="paragraph">
+<p>All four lines are concatenated into a single string before being passed to
+<code>RunScriptWithOutput</code>. Because they form one compilation unit inside Flux,
+variables declared in earlier lines are in scope for later ones.</p>
+</div>
+<div class="sect3">
+<h4 id="_line_1_get_the_active_part">Line 1 — Get the active part</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">var part = Flux.PartEditor.Current.Part;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>Flux.PartEditor.Current</code> is the editor that is currently active in the Flux
+UI. <code>.Part</code> returns the <code>FXPart</code> object whose bend technology
+<code>PerformBendTech</code> already computed. All subsequent lines operate on this
+object.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_line_2_open_the_output_file">Line 2 — Open the output file</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">using (var f = File.CreateText(@"C:\...\temp.txt"))</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>File.CreateText</code> creates (or truncates) the text file and wraps it in a
+<code>StreamWriter</code> (<code>f</code>). The <code>using</code> block keeps the writer open for line 3
+and flushes/closes it automatically when the block exits.
+The path is a hard-coded absolute string interpolated by the <strong>test process</strong>
+before the script is sent — the value of <code>tempPath</code> is embedded literally.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_line_3_dump_the_bend_tech">Line 3 — Dump the bend tech</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">part.BendTech.Dump(f);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This is a Flux API call. <code>BendTech.Dump(StreamWriter)</code> serialises the
+complete bend-technology state of the part as human-readable text into <code>f</code>.
+The content includes, among other things:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Bend sequence (operations in order)</p>
+</li>
+<li>
+<p>For each operation: bend angle, material, tool mounts (upper/lower punch and die, adapters)</p>
+</li>
+<li>
+<p>Backgauge positions (the data this specific test is verifying)</p>
+</li>
+<li>
+<p>Station assignments</p>
+</li>
+<li>
+<p>Error and warning counts</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The test is called <strong>"Flux should position back gauge for Duct model"</strong> because
+the reference file <code>test.txt</code> captures the expected backgauge positions for
+the <code>Duct.3d</code> part on machine 120067. If the algorithm changes those
+positions, <code>Dump</code> will write different values and <code>AreTextFilesEqual</code> will
+fail.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_line_4_signal_completion">Line 4 — Signal completion</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">var result = "Done";</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>RunScriptWithOutput</code> requires a string variable named <code>result</code> to be
+declared in the script (it checks for <code>varresult=</code> before sending the
+script). After <code>Dump</code> returns, Flux writes this string back to the test
+process over a second named pipe (<code>flux-tester</code>) so the test knows the
+script finished successfully.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_3_output">Step 3 — Output</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>You will find the output file <code>temp.txt</code> in the test&#8217;s temporary folder.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>[Info]
+  Matl=1.0038  Thick=1  MC=120067:"5130X 6A B23"
+[Seq]
+  58, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59
+[Setup 1]
+  'OW202/S R0.5/28 H219.8'  [300+10]  X=0
+  'EV001 W6/30 R0.6'  [300+10]  X=0
+[Bend 1]
+  Angle=175.3  Flip  Open=40  Wait
+  G1  (-302.2,205.5,-8)  Surf=4
+  G2  (25.8,397.1,-8)  Surf=4
+  Status=NoACB, TippingBack
+[Bend 2]
+  Angle=175.3  Flip  Open=40  Wait
+  G1  (-295.2,198.8,-8)  Surf=4
+  G2  (37.3,384.4,-8)  Surf=4
+  Status=NoACB, TippingBack
+[Bend 3]
+  Angle=175.3  Flip  Open=40  Wait  HBox=5
+  G1  (-288.3,191.8,-8)  Surf=4
+  G2  (48.4,371.4,-8)  Surf=4
+  Status=NoACB
+[Bend 4]
+  Angle=175.3  Flip  Open=40  Wait  HBox=6
+  G1  (-281.6,184.7,-8)  Surf=4
+  G2  (59.2,358.2,-8)  Surf=4</pre>
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/dump.png" alt="dump">
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_overview">Overview</a>
+  </li>
+  <li level="1">
+   <a href="#_file_locations">File Locations</a>
+  </li>
+  <li level="1">
+   <a href="#_step_1_performbendtech_sets_the_stage">Step 1 — PerformBendTech Sets the Stage</a>
+  </li>
+  <li level="1">
+   <a href="#_step_2_dumpbendtech">Step 2 — DumpBendTech</a>
+  </li>
+  <li level="2">
+   <a href="#_full_source">Full Source</a>
+  </li>
+  <li level="2">
+   <a href="#_the_four_script_lines_in_detail">The Four Script Lines in Detail</a>
+  </li>
+  <li level="1">
+   <a href="#_step_3_output">Step 3 — Output</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="curl.html">CURL File Overview</a></span>
+ <span class="next"><a href="../cookbook/index.html">Code Recepies</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

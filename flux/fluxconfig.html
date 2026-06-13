@@ -1,0 +1,473 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Flux Configurations</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">Flux Guidelines</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a class="active" href="fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../technotes/index.html">TechNotes</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../technotes/structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../technotes/structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../technotes/structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../technotes/structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/bend/index.html">Bend Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/bend/createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/bend/customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/laser/index.html">Laser Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/laser/loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/laser/laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../technotes/robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../technotes/flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../technotes/flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../technotes/flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../technotes/pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../documentation/index.html">Documentation</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../documentation/styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../documentation/flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../documentation/citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">Flux Guidelines</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="fluxconfig.html">Flux Configurations</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Flux Configurations</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Flux is compiled in several different flavors. There is the canonical Flux with Metamation branding, and some variants of Flux with Trumpf branding. This document explains the rules Flux follows to locate the various files it needs at runtime.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_flux_with_metamation_branding">Flux with Metamation branding</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Flux with Metamation branding is installed in C:\\Flux by default, but can be installed in any location chosen at install time. Thus, multiple different versions of Flux can be installed on the same computer.</p>
+</div>
+<div class="paragraph">
+<p>Assuming Flux is installed in the default location:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Folder</th>
+<th class="tableblock halign-left valign-top">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux\\Bin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program files (flux.exe, flux.wad)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux\\Bin\\hoops</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sub-folder containing HOOPS import libraries.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux\\Data\\Archive</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Catalogs for folding tools (later also other catalogs and reference information).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux\\Data\\Machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Folder for all machine data. Each machine is stored in a subfolder.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux\\Data\\System</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Global program settings and material tables.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux\\Doc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program manuals and other documentation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux\\Output</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target folder for NC code output (user configurable).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux\\Samples</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sample files for the Flux installation.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="imageblock">
+<div class="content">
+<img src="img/image9.png" alt="image9" width="129" height="44">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_flux_with_trumpf_branding">Flux with Trumpf branding</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Here are the various folders used for installation, along with their contents:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Folder</th>
+<th class="tableblock halign-left valign-top">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program Files\\Trumpf\\Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Installation folder containing Flux.exe and Flux.wad.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program Files\\Trumpf\\Flux\\hoops</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sub-folder of install folder, containing the HOOPS libraries.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ProgramData\\Trumpf\\Flux\\Archive</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Catalogs of all folding tools (ENW, ZBW, main blades, etc).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ProgramData\\Trumpf\\Flux\\Machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Folder that contains all machine data (for example Machine\\110001).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ProgramData\\Trumpf\\Flux\\System</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Common system information, including material tables, bend allowance tables, and global settings.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ProgramData\\Trumpf\\Flux\\Samples</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sample files for Flux installation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program Files\\Trumpf\\Flux\\Documentation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program manuals and other documentation.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Note: installation locations for this flavor are hard-coded. Multiple versions of Flux cannot be installed at the same time, and any installation overwrites the previous version.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/image10.png" alt="image10" width="132" height="46">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_flux_b23_edition">Flux - B23 Edition</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>There is a special B23 edition of Flux intended to be used only on the B23 controller. This differs from Flux with Trumpf branding in several ways:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>This is a bend-only version of Flux. Other technologies like Fold, Laser, and Punch are not available.</p>
+</li>
+<li>
+<p>In bending view, clicking inventory directly shows preferred tools for that machine; global tool inventory editing is not available.</p>
+</li>
+<li>
+<p>The toggle-fullscreen button is not shown at top right, and F11 does not toggle full-screen mode.</p>
+</li>
+<li>
+<p>The Trumpf logo is displayed at top left, and the product is called TecZone Bend.</p>
+</li>
+<li>
+<p>Bend deduction, K-factor, and bend allowance (flat length) are shown in bend lines in 2D/3D. In bend technology view, only deduction and bend allowance are shown.</p>
+</li>
+<li>
+<p>Flux can start on a specific monitor via command line (for example, flux -monitor=1).</p>
+</li>
+<li>
+<p>Fonts are changed to Segoe UI, Segoe UI Semibold, and Consolas as in Touchpoint UI.</p>
+</li>
+<li>
+<p>The Info button on the left command bar is removed to avoid accidental activation on touch screens.</p>
+</li>
+<li>
+<p>Bend machine cannot be changed from machine name or workflow panel; this edition is designed for one machine initialized from MachineConfig.xml.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image11.png" alt="image11" width="212" height="48"></span></p>
+</div>
+<div class="sect2">
+<h3 id="_initialization_process">Initialization process</h3>
+<div class="paragraph">
+<p>When Flux/B23 starts for the first time, it is initialized with machine-specific settings and options:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Flux checks whether initialization has already been done using X:\\Data\\Recentotes.ini. If it does not contain [Basic] B23MCinit=1, initialization is pending.</p>
+</li>
+<li>
+<p>If initialization has not been done, Flux loads C:\\MMI\\LocalSettings\\MachineConfig.xml, parses machine information, and selects the correct machine ID from the B23 machine list.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_flux_with_metamation_branding">Flux with Metamation branding</a>
+  </li>
+  <li level="1">
+   <a href="#_flux_with_trumpf_branding">Flux with Trumpf branding</a>
+  </li>
+  <li level="1">
+   <a href="#_flux_b23_edition">Flux - B23 Edition</a>
+  </li>
+  <li level="2">
+   <a href="#_initialization_process">Initialization process</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="fluxcomman.html">Flux command line options</a></span>
+ <span class="next"><a href="fluxboosti.html">Flux-Boost interface</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

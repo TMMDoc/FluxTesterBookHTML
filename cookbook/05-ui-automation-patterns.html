@@ -1,0 +1,394 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>UI Automation Patterns</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../tutorial/index.html">Tutorial</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../tutorial/tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../fileformats/index.html">File formats</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../fileformats/fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">Code Recepies</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a class="active" href="05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../lasertechno/index.html">Recepies Lasertechno</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">Code Recepies</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="05-ui-automation-patterns.html">UI Automation Patterns</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>UI Automation Patterns</h1>
+<div class="sect1">
+<h2 id="_finding_ui_elements">Finding UI Elements</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Find by automation ID
+Utils.MainWin.FindFirstChild ("FXMainWin");
+Utils.MainWin.FindFirstChild ("DocsPanel");
+Utils.MainWin.FindFirstChild ("CmdBar");
+Utils.MainWin.FindFirstChild ("Glob");
+
+// Find by name
+Utils.MainWin.FindFirstDescendant (e =&gt; e.ByName ("Laser Cut"));
+Utils.MainWin.FindFirstDescendant (a =&gt; a.ByName ("Reverse"));
+Utils.MainWin.FindFirstDescendant (a =&gt; a.ByName ("Contour"));
+
+// Find by class name
+Utils.MainWin.FindFirstDescendant (e =&gt; e.ByClassName ("TextBox"));
+Utils.MainWin.FindFirstDescendant (a =&gt; a.ByClassName ("ComboBox"));
+Utils.MainWin.FindFirstDescendant (a =&gt; a.ByClassName ("CheckBox"));
+
+// Find by control type
+Utils.MainWin.FindFirstChild (e =&gt; e.ByControlType (FlaUI.Core.Definitions.ControlType.Edit));
+Utils.MainWin.FindFirstDescendant (e =&gt; e.ByControlType (ControlType.Pane));
+
+// Complex queries with AND/OR
+Utils.MainWin.FindFirstDescendant (a =&gt; a.ByName ("Laser CAM").And (a.ByClassName ("TextBlock")));
+Utils.MainWin.FindFirstDescendant (a =&gt; a.ByName ("mm").Or (a.ByName ("inch")));
+
+// Find child at index
+Utils.MainWin.FindChildAt (0);
+settings.FindChildAt (2);
+
+// Find all descendants/children
+var descendants = element.FindAllDescendants ();
+var children = element.FindAllChildren ();
+var textBoxes = element.FindAllChildren (a =&gt; a.ByClassName ("TextBox"));</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_interacting_with_controls">Interacting with Controls</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_textbox_operations">TextBox Operations</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Set text value
+var appAngle = g.FindFirstChild ("AppAngle").AsTextBox ();
+appAngle.Text = "90";
+
+g.FindFirstChild ("EscLength").AsTextBox ().Text = "5";
+g.FindFirstChild ("EscRadius").AsTextBox ().Text = "10";
+g.FindFirstChild ("EscAngle").AsTextBox ().Text = "45";
+
+// Multi-step textbox update
+setting.FindAllChildren (c =&gt; c.ByClassName ("TextBox"))[1].AsTextBox ().Text = "5";
+setting.FindAllChildren (c =&gt; c.ByClassName ("TextBox"))[4].AsTextBox ().Text = "25";
+setting.FindAllChildren (c =&gt; c.ByClassName ("TextBox"))[5].AsTextBox ().Text = "25";</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_combobox_operations">ComboBox Operations</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Select from dropdown
+var comboBox = g.FindFirstChild (a =&gt; a.ByClassName ("ComboBox")).AsComboBox ();
+comboBox.Select ("Large");
+comboBox.Collapse ();
+
+// Multiple selections with loop
+string[] options = { "Small", "Medium", "Large", "Mark", "Vaporize", "Dot mark" };
+foreach (var option in options) {
+    comboBox.Select (option);
+    // Perform validation
+}
+
+// Get selected item
+var selectedItem = comboBox.SelectedItem.Name;
+Assert.AreEqual (selectedItem, "Footprint");</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_checkbox_operations">CheckBox Operations</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Toggle checkbox
+var dimpleCheckBox = g.FindFirstChild (a =&gt; a.ByAutomationId ("Dimple").And (a.ByClassName ("CheckBox"))).AsCheckBox ();
+dimpleCheckBox.ToggleState = ToggleState.On;
+dimpleCheckBox.ToggleState = ToggleState.Off;
+
+// Click checkbox
+g.FindFirstChild (a =&gt; a.ByName ("Layer")).Click ();</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_button_operations">Button Operations</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Click buttons
+LaserCutGlob (fxFile).FindFirstDescendant (a =&gt; a.ByName ("Reverse")).Click ();
+g.FindFirstDescendant (a =&gt; a.ByName ("Add")).Click ();
+g.FindFirstDescendant (a =&gt; a.ByName ("Remove All")).Click ();
+g.FindFirstDescendant (a =&gt; a.ByName ("Auto compute")).Click ();
+
+// Click with assertion
+Assert.IsNotNull (ToPointOperationButton, "Button not found");
+ToPointOperationButton.Click ();</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_window_management">Window Management</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Wait for dialog/glob
+var g = Utils.WaitForGlob ();
+Assert.IsNotNull (g, "Laser Cut glob did not open");
+
+// Close window
+glob.AsWindow ().Close ();
+
+// Check if element exists
+var element = Utils.MainWin.FindFirstDescendant (e =&gt; e.ByName ("Laser Cut"));
+Assert.True (element is null);  // Element should not exist
+
+// Use FindElement with retry
+Utils.FindElement (() =&gt; Utils.MainWin.FindFirstChild ("CmdBar"));
+Utils.FindElement (() =&gt; Utils.MainWin.FindFirstChild ("DocsPanel").FindFirstChild (a =&gt; a.ByName (file)));</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_glob_modal_dialog_pattern">Glob (Modal Dialog) Pattern</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Open laser cut editing dialog
+var g = LaserCutGlob (fxFile);
+
+// Interact with glob elements
+g.FindFirstChild (a =&gt; a.ByName ("Contour")).Click ();
+g.FindFirstChild ("AppLength").AsTextBox ().Text = "5";
+
+// Close glob
+Utils.Type (ESC);
+
+// Verify glob state
+Assert.IsNotNull (g, "Glob did not open");
+Assert.True (g.FindFirstDescendant (a =&gt; a.ByName ("Laser Cut")) is null);</code></pre>
+</div>
+</div>
+<hr>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_finding_ui_elements">Finding UI Elements</a>
+  </li>
+  <li level="1">
+   <a href="#_interacting_with_controls">Interacting with Controls</a>
+  </li>
+  <li level="2">
+   <a href="#_textbox_operations">TextBox Operations</a>
+  </li>
+  <li level="2">
+   <a href="#_combobox_operations">ComboBox Operations</a>
+  </li>
+  <li level="2">
+   <a href="#_checkbox_operations">CheckBox Operations</a>
+  </li>
+  <li level="2">
+   <a href="#_button_operations">Button Operations</a>
+  </li>
+  <li level="1">
+   <a href="#_window_management">Window Management</a>
+  </li>
+  <li level="1">
+   <a href="#_glob_modal_dialog_pattern">Glob (Modal Dialog) Pattern</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="08-part-manipulation.html">Part Manipulation</a></span>
+ <span class="next"><a href="06-assertions-validations.html">Assertions & Validations</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

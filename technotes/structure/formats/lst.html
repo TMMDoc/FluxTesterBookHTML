@@ -1,0 +1,1883 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../../res/bento.css">
+  <link rel="stylesheet" href="../../../res/site.css">
+  <link rel="stylesheet" href="../../../res/tree.css">
+  <link rel="stylesheet" href="../../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>.LST File Format</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../../../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../../../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../../../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../../../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../../../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../../../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../../../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../flux/index.html">Flux Guidelines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../../flux/fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="../../../flux/fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../../../flux/releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../../flux/sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../../flux/usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="../../../flux/shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../../flux/virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="../../../flux/fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="../../../flux/fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="../../../flux/fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../../index.html">TechNotes</a>
+   <ul>
+    <li>
+     <button class="tree open"></button>
+     <a href="../index.html">Structure of Flux</a>
+     <ul>
+      <li>
+       <button class="tree open"></button>
+       <a href="index.html">File formats</a>
+       <ul>
+        <li><button class="tree blank"></button><a href="fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a class="active" href="lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../bend/index.html">Bend Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../bend/createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="../../bend/customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../laser/index.html">Laser Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../laser/loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="../../laser/laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../../ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../../flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../documentation/index.html">Documentation</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../documentation/asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../documentation/asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../documentation/software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../documentation/software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../documentation/workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../documentation/workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../documentation/styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../../../documentation/flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../documentation/translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../documentation/translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../../../documentation/translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../documentation/citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../../index.html">TechNotes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="../index.html">Structure of Flux</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">File formats</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="lst.html">.LST File Format</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>.LST File Format</h1>
+<div class="sect1">
+<h2 id="_overview">Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>.LST</code> is a text-based setup and NC-program container for laser machines.
+It starts with a short file header, then stores a sequence of named sections.</p>
+</div>
+<div class="paragraph">
+<p>&#8594; see Vulcan manual for more details on the file format and its use in Trumpf laser machines</p>
+</div>
+<div class="paragraph">
+<p>Most sections have the same internal layout:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>a <code>BEGIN_&lt;name&gt;</code> marker</p>
+</li>
+<li>
+<p>a metadata block that defines columns with <code>MM,AT</code> rows</p>
+</li>
+<li>
+<p>a data block that provides values with <code>DA</code> rows</p>
+</li>
+<li>
+<p>an <code>ENDE_&lt;name&gt;</code> marker</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The file in this workspace is 212 lines long and ends with <code>ED</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_top_level_layout">Top-Level Layout</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">BD
+SET_METRIC
+
+BEGIN_SECTION
+C
+ZA,MM,&lt;field-count&gt;
+MM,AT,...
+...
+C
+ZA,DA,&lt;row-count&gt;
+DA,...
+...
+C
+ENDE_SECTION
+
+...
+
+ED</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_header_and_terminators">Header And Terminators</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The first two lines are:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">BD
+SET_METRIC</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>BD</code> identifies the file as an LST-style data file.</p>
+</div>
+<div class="paragraph">
+<p><code>SET_METRIC</code> declares that dimensional values use metric units.</p>
+</div>
+<div class="paragraph">
+<p>The final line is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">ED</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>ED</code> marks the end of the file.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_common_record_types">Common Record Types</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_c"><code>C</code></h3>
+<div class="paragraph">
+<p><code>C</code> is used as a separator or comment line between logical blocks.
+It does not carry payload data.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_zammn"><code>ZA,MM,&lt;n&gt;</code></h3>
+<div class="paragraph">
+<p>This line announces a metadata table with <code>&lt;n&gt;</code> field definitions.
+The next <code>&lt;n&gt;</code> logical rows are <code>MM,AT</code> entries.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_mmat"><code>MM,AT,&#8230;&#8203;</code></h3>
+<div class="paragraph">
+<p>These rows define the columns for the section.
+In this file they follow the pattern:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">MM,AT,1,&lt;field-id&gt;,1,1,,'&lt;field name&gt;',,'&lt;unit&gt;',&lt;type&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Relevant parts are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>&lt;field-id&gt;</code>: numeric field identifier inside the section</p>
+</li>
+<li>
+<p><code>&lt;field name&gt;</code>: human-readable label</p>
+</li>
+<li>
+<p><code>&lt;unit&gt;</code>: optional engineering unit such as <code>mm</code>, <code>kg</code>, <code>min</code>, or <code>deg</code></p>
+</li>
+<li>
+<p><code>&lt;type&gt;</code>: value class, usually <code>T</code> or <code>Z</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Observed types in <code>LST.LST</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>T</code>: text</p>
+</li>
+<li>
+<p><code>Z</code>: numeric value</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Some field names describe boolean semantics even though their metadata type is still stored as <code>Z</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_zadan"><code>ZA,DA,&lt;n&gt;</code></h3>
+<div class="paragraph">
+<p>This line announces <code>&lt;n&gt;</code> data rows.
+The following logical rows are <code>DA</code> records.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_da"><code>DA,&#8230;&#8203;</code></h3>
+<div class="paragraph">
+<p>Each <code>DA</code> row contains one record for the section, with values ordered exactly like the preceding <code>MM,AT</code> definitions.</p>
+</div>
+<div class="paragraph">
+<p>Example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">DA,'SHT-1',300,630,1.5,1,300,630,'1.0038-15',7.85,0,'Steel'</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id=""><code>*</code></h3>
+<div class="paragraph">
+<p>An asterisk at the start of a line continues the previous logical <code>DA</code> row.
+This is used when a record is split across multiple physical lines.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_sections_in_this_file">Sections In This File</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0002%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Section</th>
+<th class="tableblock halign-left valign-top">Lines</th>
+<th class="tableblock halign-left valign-top">Data Rows</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EINRICHTEPLAN_INFO</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4-39</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">General setup-plan information such as machine, controller, program number, date, material, working range, and file name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PROGRAM_PROPERTIES</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">42-52</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Small property table for program-level options like program type and cut-end optimization.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ANALYTICS_DATA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">55-67</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Key/value tracking data including provider name and GUID-based identifiers.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SHEET_TECH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">70-88</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sheet dimensions, material ID, density, and material designator.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MACHINE_LOAD_DATA</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">91-107</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Loading and measurement parameters for the machine.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LTT_CALLS</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">110-118</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reference to a laser technology table identifier.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MICROJOINT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">121-142</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Microjoint and nano-joint configuration for contour cutting.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LEAD_IN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">145-181</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lead-in strategy settings for small, medium, and large contours.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PROGRAMM</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">184-210</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 metadata row plus NC text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program identity fields followed by the embedded NC code block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_section_details">Section Details</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_einrichteplan_info"><code>EINRICHTEPLAN_INFO</code></h3>
+<div class="paragraph">
+<p>This section defines 26 fields and stores the main document identity.
+Representative fields include:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>machine and controller information</p>
+</li>
+<li>
+<p>program number and programmer</p>
+</li>
+<li>
+<p>date and file name</p>
+</li>
+<li>
+<p>material ID, sheet weight, and machining time</p>
+</li>
+<li>
+<p>working range X and Y</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Its single <code>DA</code> record is split over two physical lines with <code>*</code> continuation.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_program_properties"><code>PROGRAM_PROPERTIES</code></h3>
+<div class="paragraph">
+<p>This section defines 3 numeric properties:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Program Type</code></p>
+</li>
+<li>
+<p><code>Fluid Spray Mode</code></p>
+</li>
+<li>
+<p><code>Cut End Optimization</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The file stores one row: <code>DA,3,0,0</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_analytics_data"><code>ANALYTICS_DATA</code></h3>
+<div class="paragraph">
+<p>This section behaves like a simple key/value table.
+It defines two text fields:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Analytics Key</code></p>
+</li>
+<li>
+<p><code>Analytics Value</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In this file it contains four rows, including three GUID-based identifiers.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sheet_tech"><code>SHEET_TECH</code></h3>
+<div class="paragraph">
+<p>This section defines 11 fields for the raw sheet.
+It includes nominal and actual X/Y dimensions, thickness, material ID, density, and material designator.</p>
+</div>
+<div class="paragraph">
+<p>The example record describes a 300 x 630 x 1.5 mm steel sheet.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_machine_load_data"><code>MACHINE_LOAD_DATA</code></h3>
+<div class="paragraph">
+<p>This section defines 9 fields related to how the sheet is loaded and measured.
+Examples include loading type, calibration flag, measuring ranges, and measuring corner.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ltt_calls"><code>LTT_CALLS</code></h3>
+<div class="paragraph">
+<p>This is the smallest section.
+It has one field, <code>Table Identifier</code>, and one record referencing the technology table <code>ST015MD0-N2S0-30-2</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_microjoint"><code>MICROJOINT</code></h3>
+<div class="paragraph">
+<p>This section defines 14 fields covering:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>whether programmed and automatic microjoints are active</p>
+</li>
+<li>
+<p>microjoint widths for small, medium, and large contours</p>
+</li>
+<li>
+<p>contour dimension limits</p>
+</li>
+<li>
+<p>nano-joint related flags</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_lead_in"><code>LEAD_IN</code></h3>
+<div class="paragraph">
+<p>This section defines 28 fields.
+The values are grouped by contour size and describe:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>approach strategy</p>
+</li>
+<li>
+<p>piercing type</p>
+</li>
+<li>
+<p>approach method</p>
+</li>
+<li>
+<p>cutting or vaporizing type</p>
+</li>
+<li>
+<p>linear approach length</p>
+</li>
+<li>
+<p>arc radius</p>
+</li>
+<li>
+<p>approach angle</p>
+</li>
+<li>
+<p>precut length</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_programm"><code>PROGRAMM</code></h3>
+<div class="paragraph">
+<p>This section is structurally different because it contains both a normal <code>DA</code> row and a free-form NC text block.</p>
+</div>
+<div class="paragraph">
+<p>The metadata portion defines 7 fields:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>program number</p>
+</li>
+<li>
+<p>program type</p>
+</li>
+<li>
+<p>remark</p>
+</li>
+<li>
+<p>processing time</p>
+</li>
+<li>
+<p>file type</p>
+</li>
+<li>
+<p>increasing record number flag</p>
+</li>
+<li>
+<p>part type index</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The general record format is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">DA,'&lt;program number&gt;','&lt;program type&gt;','&lt;remark&gt;',&lt;processing time&gt;,'&lt;file type&gt;',&lt;inc-flag&gt;,&lt;part-type-index&gt;
+START_TEXT
+...
+STOP_TEXT</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The second field is the program type. In practice, the important variants are main program <code>HP</code> and sub program <code>SP</code>.</p>
+</div>
+<div class="sect3">
+<h4 id="_main_program_hp">Main Program <code>HP</code></h4>
+<div class="paragraph">
+<p><code>HP</code> is the main program entry point.
+In the example file, the <code>PROGRAMM</code> record is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">DA,'TST630NOMJ_1','HP','',0,'LST',1,0</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Its NC block typically contains program-level initialization and execution flow, for example:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>setup or mode commands such as <code>G71</code>, <code>F&#8230;&#8203;</code>, and <code>G90</code></p>
+</li>
+<li>
+<p>technology-table and setup references such as <code>TC_SHEET_TECH</code>, <code>TC_SHEET_LOAD</code>, and <code>TC_MICROJOINT</code></p>
+</li>
+<li>
+<p>cutting commands such as <code>TC_LASER_ON</code>, motion blocks, and <code>TC_LASER_OFF</code></p>
+</li>
+<li>
+<p>program termination, usually <code>M30</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Observed <code>HP</code> structure:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">DA,'&lt;main program&gt;','HP','',&lt;time&gt;,'LST',1,&lt;part-index&gt;
+START_TEXT
+N10 MSG("scope begin ...")
+N20 G71
+N30 F...
+N40 TC_POS_LEVEL(...)
+N50 TC_SHEET_TECH("...")
+N60 TC_SHEET_LOAD("...")
+N70 TC_MICROJOINT("...")
+N80 G90
+... cutting and motion blocks ...
+N2890 M30
+STOP_TEXT</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_sub_program_sp">Sub Program <code>SP</code></h4>
+<div class="paragraph">
+<p><code>SP</code> uses the same 7-field <code>PROGRAMM</code> schema, but the <code>Program type</code> field is <code>SP</code> instead of <code>HP</code>.</p>
+</div>
+<div class="paragraph">
+<p>Schema-level structure:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">DA,'&lt;sub program&gt;','SP','&lt;remark&gt;',&lt;time&gt;,'LST',1,&lt;part-index&gt;
+START_TEXT
+... reusable machining sequence ...
+STOP_TEXT</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Compared with <code>HP</code>, an <code>SP</code> block is typically used as a subordinate machining routine.
+It usually contains the contour or operation body that can be called from a higher-level program, while machine-wide setup is kept in the <code>HP</code> block.</p>
+</div>
+<div class="paragraph">
+<p>Typical <code>SP</code> characteristics:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>same <code>BEGIN_PROGRAMM</code> / <code>ZA,MM</code> / <code>ZA,DA</code> / <code>START_TEXT</code> / <code>STOP_TEXT</code> container</p>
+</li>
+<li>
+<p><code>DA</code> row uses <code>SP</code> in the program-type field</p>
+</li>
+<li>
+<p>NC text focuses on local machining steps rather than full-job initialization</p>
+</li>
+<li>
+<p>may omit global setup commands and final job termination logic handled by the main <code>HP</code> program</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>After the <code>DA</code> row, the NC code appears between <code>START_TEXT</code> and <code>STOP_TEXT</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">START_TEXT
+N10 MSG("scope begin NcProgramGuid: 0434d4a9-f4e7-40e5-9c28-d4b191f20b1a")
+N20 G71
+N30 F280000
+...
+N2890 M30
+STOP_TEXT</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This block is plain program text and should not be parsed as comma-separated <code>DA</code> data.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tc_laser_on">TC_LASER_ON</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<div class="title">Definition</div>
+<p>With the TC_LASER_ON cycle call-up, the following machine
+commands are executed independently of the entered cycle
+parameters:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Switch on the distance regulation.</p>
+</li>
+<li>
+<p>Select piercing gas.</p>
+</li>
+<li>
+<p>Move Z axis to piercing position.</p>
+</li>
+<li>
+<p>Switch on beam for piercing.</p>
+</li>
+<li>
+<p>Select the cutting gas.</p>
+</li>
+<li>
+<p>Move Z axis to cutting position.</p>
+</li>
+<li>
+<p>Switch on beam for cutting.</p>
+</li>
+<li>
+<p>Select focal position.</p>
+</li>
+<li>
+<p>Select beam diameter.</p>
+</li>
+<li>
+<p>Select laser power.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="title">Programming</div>
+<p>TC_LASER_ON (Laser method,"Technology table",piercing
+type,cutting type)</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The parameters of the technology table for TC_LASER_ON
+for different materials and material thicknesses are available
+at the machine control. The name of the suitable technology
+table must be specified at the time of programming.</p>
+</li>
+<li>
+<p>If pure cutting or piercing cycles are called up, the value "0"
+must be entered for the cycle parameter "Piercing type" or
+"Cutting type".</p>
+</li>
+<li>
+<p>Is deleted by TC_LASER_OFF.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="title">Laser method</div>
+<p>The following laser methods are available:</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Laser method</th>
+<th class="tableblock halign-left valign-top">Functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 or 9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piercing and cutting with distance regulation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 or 10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piercing and cutting without distance regulation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piercing without distance regulation, cutting with distance regulation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piercing with distance regulation, cutting without distance regulation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5 or 11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cutting with distance regulation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6 or 12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cutting without distance regulation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piercing with distance regulation, beam OFF.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piercing without distance regulation, beam OFF.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Microweld</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<div class="title">Piercing type</div>
+<p>Cycle parameters: data is selected from the active technology table via the
+piercing type. Several piercing types are stored there:</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Number</th>
+<th class="tableblock halign-left valign-top">Functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No piercing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Normal piercing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gentle piercing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dot punch marking</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Special processing hard Microweld</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">31</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Special processing soft Microweld</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<div class="title">Cutting type</div>
+<p>Cycle parameters: Data is selected from the active technology table via the
+cutting type. Cutting data (e. g. laser output, cutting and approach parameters)
+is stored there for different machining requirements. Differences are as
+follows:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Size, medium or small contour.</p>
+</li>
+<li>
+<p>Normal or reduced cutting speed.</p>
+</li>
+<li>
+<p>Normal or reduced acceleration values.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The cutting type is selected using a three-digit number, whereby each digit has
+a particular significance:</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">1st digit: contour</th>
+<th class="tableblock halign-left valign-top">2nd digit: cutting speed</th>
+<th class="tableblock halign-left valign-top">3rd digit: acceleration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 = large contour</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 = normal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 = normal</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 = medium contour</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 = reduced from piercing hole</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 = reduced</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 = small contour</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 = high</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all fit-content">
+<caption class="title">Table 1. Examples standard cutting types</caption>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Example</th>
+<th class="tableblock halign-left valign-top">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No cutting.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cut large contour at normal acceleration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">101</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cut large contour at reduced acceleration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cut medium contour at normal acceleration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">210</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cut medium contour at reduced approach speed from the piercing hole and normal acceleration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">211</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cut medium contour at reduced approach speed from the piercing hole and reduced acceleration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">310</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cut small contour at reduced approach speed from the piercing hole and normal acceleration.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>In addition to these standard cutting types, there are also 3 special cutting types:</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<caption class="title">Table 2. Special cutting types</caption>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Special cutting type</th>
+<th class="tableblock halign-left valign-top">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Special processing: vaporization.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Special processing: marking.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">600</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Special processing: geometric punch marking.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all fit-content">
+<caption class="title">Table 3. Example</caption>
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top" colspan="2">TC_LASER_ON(1,"1778",10,100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laser method 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piercing and cutting with distance regulation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piercing type 10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Normal piercing.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cutting type 100</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cut large contour at normal acceleration.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<div class="title">Cutting with "floating data exchange"</div>
+<p>With laser methods 5 or 11 and 6 or 12, cutting with "floating data exchange"
+can be programmed. If a further TC_LASER_ON instance is programmed with methods
+5 or 11 and 6 or 12 and the beam has already been ignited, switching over can be
+done as follows:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Switch among the various cutting data within a technology table (e. g. due to
+a contour change).</p>
+</li>
+<li>
+<p>Switch among the various technology tables.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>No axis stop is necessary in case of modifications of laser power and gating
+frequency as well as for minor modifications of cutting parameters such as gas
+pressure, gating frequency, and cutting distance. The switch will be made to the
+new parameters <strong>during the machining</strong>.</p>
+</div>
+<div class="ulist">
+<div class="title">Advantages</div>
+<ul>
+<li>
+<p>No pits due to reduction of the cutting speed during data exchange.</p>
+</li>
+<li>
+<p>Faster processing due to "floating data exchange".</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<caption class="title">Table 4. Example</caption>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Block</th>
+<th class="tableblock halign-left valign-top">NC program</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N100</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_ON(1,"1778",10,100)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piercing and cutting large contours.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N110</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G01 X20 Y40</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N120</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_ON(5,"1778",0,300)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">"Floating data exchange": Cut small contour.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N130</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G02 I0 J10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N140</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_OFF(1)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tc_laser_off">TC_LASER_OFF</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<div class="title">Definition</div>
+<p>Depending on the parameters entered, the following machine commands are executed with the TC_LASER_OFF cycle call-up:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Switch off the laser beam.</p>
+</li>
+<li>
+<p>Position the Z axis.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="title">Programming</div>
+<p>The TC_LASER_OFF cycle is called up with a cycle parameter in the NC program:<br>
+TC_LASER_OFF(Laser method)</p>
+</div>
+<div class="paragraph">
+<div class="title">Laser method</div>
+<p>The following TC_LASER_OFF cycles are available:</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Laser method</th>
+<th class="tableblock halign-left valign-top">Functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beam off, Z axis at overshoot height (standard overshoot height = 40 mm).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beam off, cutting gas off, high voltage off, Z axis at home position.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Corresponds to method 1.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beam off, Z axis remains at processing clearance (at piercing height for the following piercings / at cutting height for the following cuts).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">In the case of RotoLas: Laser beam off, Z axis to overshoot height (in relation to the outer circle).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beam off, preparation for hard Microweld.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beam off, preparation for soft Microweld.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The laser methods are used as follows:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If <strong>Laser method 1</strong> is programmed, the overshoot height to approach the Z axis
+must first be programmed with TC_POS_LEVEL. This method is used to switch off
+the laser beam after a processed part and to position the next part.</p>
+</li>
+<li>
+<p><strong>Laser method 2</strong> is used to switch off the laser beam at the end of part
+programming and to move the Z axis to the home position.</p>
+</li>
+<li>
+<p><strong>Laser method 3</strong> corresponds to <strong>Laser method 1</strong>.</p>
+</li>
+<li>
+<p><strong>Laser method 4</strong> is used when processing "Common cuts" and for SprintLine.
+During positioning, there must never be a hole or formed section.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tc_wait">TC_WAIT</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<div class="title">Definition</div>
+<p>Laser cycle for corner cooling to prevent burning in. The laser beam is switched off.</p>
+</div>
+<div class="paragraph">
+<div class="title">Programming</div>
+<p>TC_WAIT (Function, Time)</p>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Functions</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No information</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Waiting time from the laser technology table is used.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Waiting time from the laser technology table is used.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Delay time is used from the transfer parameter "Time".</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Waiting for start button (unconditional stop M0).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The function is optional.
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Functions</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Time</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time indication in seconds.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_g823_flyline">G823 (FlyLine)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<div class="title">Definition</div>
+<p>Programming a contour-related beam suppression. With the G823 function, the laser beam can be suppressed in relation to the block. At the same time, the beam at the block transition is switched off unsupported. If another travel block without a G823 function follows a travel block with this function, the beam will be ignited at the block transition unsupported. The respective process parameters remained unchanged thereby. At the same time, the beam suppression is not restricted to linear blocks.</p>
+</div>
+<div class="paragraph">
+<div class="title">Programming</div>
+<p><strong>G823</strong></p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The G823 function is assigned to a group of G commands. Only one G command may be used from this group within an NC block. The G commands G820 – G829 belong to this group.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The function only becomes effective if the laser processing was previously activated by TC_LASER_ON.</p>
+</li>
+<li>
+<p>A piercing process must be possible without axis standstill when the material is selected or the material thickness is selected.</p>
+</li>
+<li>
+<p>Depending on the machine, FlyLine can be used for various material thicknesses (for exact information on the material thickness, see the data collection for the machine concerned).</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<caption class="title">Table 5. Example</caption>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Block</th>
+<th class="tableblock halign-left valign-top">NC program</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N100</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G01 G90 X10 Y10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N110</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_ON(5,"4711",0,100)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laser ON.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N120</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">X20</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N130</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">X30 G823</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N140</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">X40</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">X50 G823</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N160</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">X60</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N170</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_OFF(3)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tc_pos_mode">TC_POS_MODE</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<div class="title">Definition</div>
+<p>The TC_POS_MODE cycle controls the positioning process of
+the cutting head between the cutting processes.</p>
+</div>
+<div class="paragraph">
+<div class="title">Programming</div>
+<p>TC_POS_MODE (Value)</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Self-holding (modal) operation.</p>
+</li>
+<li>
+<p>Is deactivated by the renewed programming of the cycle, the
+end of the program or the actuation of the Reset button.</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-left valign-top">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Standard behavior.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unsupported retraction of the contour after TC_LASER_OFF.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Prerequisite for the programming of this value is that programming be done without piercing and with TC_LASER_OFF(4).</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Floating approach of the contour with TC_LASER_ON.</p>
+</li>
+<li>
+<p>Unsupported retraction of the contour after TC_LASER_OFF.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Optimum positioning paths are urgently required when using the TC_POS_MODE(1).
+Pay attention especially to possible falling parts and holes in the traversing
+path of the cutting head.</p>
+</li>
+<li>
+<p>If no TC_LASER_OFF(4) is programmed during the use of TC_POS_MODE(2), then the
+function G823 is automatically deactivated for the contour start. No error is
+output.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tc_fluid_on_option">TC_FLUID_ON (Option)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<div class="title">Definition</div>
+<p>The cycle TC_FLUID_ON activates water spraying. Water spraying
+is used during laser flame cutting.</p>
+</div>
+<div class="paragraph">
+<div class="title">Programming</div>
+<p>TC_FLUID_ON</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Water spraying is generally controlled via the machine technology tables
+(program properties). Mode 0 or 1 switches water spraying on or off generally in
+the overall program. If in the machine technology table mode 2 is active, water
+spraying can be activated in a program-controlled manner via the cycle
+TC_FLUID_ON and deactivated via TC_FLUID_OFF.</p>
+</li>
+<li>
+<p>Is deactivated by program end, program interruption or TC_FLUID_OFF.</p>
+</li>
+<li>
+<p>Contour related: must be programmed before TC_LASER_ON.</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<caption class="title">Table 6. Example</caption>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Block</th>
+<th class="tableblock halign-left valign-top">NC program</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N110</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_SHEET_TECH("SHT-1")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N120</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_SHEET_LOAD("SHL-1")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pallet change</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N130</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_HEAD("LHT-1")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Activating cutting heads</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N140</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">X500 Y300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Positioning motion</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_FLUID_ON</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Activate water spraying</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N160</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_ON(1,"T2D-5102",10,100)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laser on</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">X&#8230;&#8203; Y&#8230;&#8203;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Contour processing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_OFF(1)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laser OFF</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N210</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_FLUID_OFF</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deactivate water spraying</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tc_fluid_off_option">TC_FLUID_OFF (Option)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<div class="title">Definition</div>
+<p>The TC_FLUID_OFF cycle deactivates water spraying.</p>
+</div>
+<div class="paragraph">
+<div class="title">Programming</div>
+<p>TC_FLUID_OFF</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Water spraying is generally controlled via the machine technology tables
+(program properties). Mode 0 or 1 switches water spraying on or off generally in
+the overall program. If in the machine technology table mode 2 is active, water
+spraying can be activated in a program-controlled manner via the cycle
+TC_FLUID_ON and deactivated via TC_FLUID_OFF.</p>
+</li>
+<li>
+<p>Deactivate TC_FLUID_ON.</p>
+</li>
+<li>
+<p>Is deactivated by program end or program cancellation.</p>
+</li>
+<li>
+<p>Contour related: must be programmed after TC_LASER_OFF.</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all fit-content">
+<caption class="title">Table 7. Example</caption>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Block</th>
+<th class="tableblock halign-left valign-top">NC program</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N110</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_SHEET_TECH("SHT-1")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N120</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_SHEET_LOAD("SHL-1")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pallet change</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N130</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_HEAD("LHT-1")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Activating cutting heads</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N140</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">X500 Y300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Positioning motion</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_FLUID_ON</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Activate water spraying</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N160</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_ON(1,"T2D-5102",10,100)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laser on</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8230;&#8203;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">X&#8230;&#8203; Y&#8230;&#8203;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Contour processing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_LASER_OFF(1)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laser OFF</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N210</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC_FLUID_OFF</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deactivate water spraying</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_overview">Overview</a>
+  </li>
+  <li level="1">
+   <a href="#_top_level_layout">Top-Level Layout</a>
+  </li>
+  <li level="1">
+   <a href="#_header_and_terminators">Header And Terminators</a>
+  </li>
+  <li level="1">
+   <a href="#_common_record_types">Common Record Types</a>
+  </li>
+  <li level="2">
+   <a href="#_c"><code>C</code></a>
+  </li>
+  <li level="2">
+   <a href="#_zammn"><code>ZA,MM,&lt;n&gt;</code></a>
+  </li>
+  <li level="2">
+   <a href="#_mmat"><code>MM,AT,&#8230;&#8203;</code></a>
+  </li>
+  <li level="2">
+   <a href="#_zadan"><code>ZA,DA,&lt;n&gt;</code></a>
+  </li>
+  <li level="2">
+   <a href="#_da"><code>DA,&#8230;&#8203;</code></a>
+  </li>
+  <li level="2">
+   <a href="#"><code>*</code></a>
+  </li>
+  <li level="1">
+   <a href="#_sections_in_this_file">Sections In This File</a>
+  </li>
+  <li level="1">
+   <a href="#_section_details">Section Details</a>
+  </li>
+  <li level="2">
+   <a href="#_einrichteplan_info"><code>EINRICHTEPLAN_INFO</code></a>
+  </li>
+  <li level="2">
+   <a href="#_program_properties"><code>PROGRAM_PROPERTIES</code></a>
+  </li>
+  <li level="2">
+   <a href="#_analytics_data"><code>ANALYTICS_DATA</code></a>
+  </li>
+  <li level="2">
+   <a href="#_sheet_tech"><code>SHEET_TECH</code></a>
+  </li>
+  <li level="2">
+   <a href="#_machine_load_data"><code>MACHINE_LOAD_DATA</code></a>
+  </li>
+  <li level="2">
+   <a href="#_ltt_calls"><code>LTT_CALLS</code></a>
+  </li>
+  <li level="2">
+   <a href="#_microjoint"><code>MICROJOINT</code></a>
+  </li>
+  <li level="2">
+   <a href="#_lead_in"><code>LEAD_IN</code></a>
+  </li>
+  <li level="2">
+   <a href="#_programm"><code>PROGRAMM</code></a>
+  </li>
+  <li level="1">
+   <a href="#_tc_laser_on">TC_LASER_ON</a>
+  </li>
+  <li level="1">
+   <a href="#_tc_laser_off">TC_LASER_OFF</a>
+  </li>
+  <li level="1">
+   <a href="#_tc_wait">TC_WAIT</a>
+  </li>
+  <li level="1">
+   <a href="#_g823_flyline">G823 (FlyLine)</a>
+  </li>
+  <li level="1">
+   <a href="#_tc_pos_mode">TC_POS_MODE</a>
+  </li>
+  <li level="1">
+   <a href="#_tc_fluid_on_option">TC_FLUID_ON (Option)</a>
+  </li>
+  <li level="1">
+   <a href="#_tc_fluid_off_option">TC_FLUID_OFF (Option)</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="geo.html">.GEO File Format</a></span>
+ <span class="next"><a href="bnc.html">.BNC File Format</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../../res/index.js"></script>
+    <script src="../../../res/files.js"></script>
+    <script src="../../../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Custom Cell Components</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../flux/index.html">Flux Guidelines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../flux/fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../index.html">TechNotes</a>
+   <ul>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="index.html">Bend Notes</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a class="active" href="customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../laser/index.html">Laser Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../laser/loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="../laser/laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../documentation/index.html">Documentation</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../../documentation/flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../index.html">TechNotes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Bend Notes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="customcell.html">Custom Cell Components</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Custom Cell Components</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>V1 ● 220701 ● AV</p>
+</div>
+<div class="paragraph">
+<p>This document explains how to import a custom model and use it as a pallet in a cell configuration, for pickup and deposits. In this discussion, we use the standard Flux coordinate system, where X is aligned with the bending line of the machine, Y is into the machine from the operator, and Z is vertical up.</p>
+</div>
+<div class="paragraph">
+<p>Custom components are imported into Flux using the File / Import / Bend-Cell Component menu.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_creating_a_custom_pallet">Creating a Custom Pallet</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A pallet model should be drawn with an orientation as shown below. The deposit surface (colored yellow in the image below) should be parallel to the XY plane, and the pallet model should be drawn with the base (bottom surface) at a height of Z = 0.</p>
+</div>
+<div class="paragraph">
+<p>The pallet model is created in any of the 3D model formats that Flux can read. In addition to the 3D model, there should be an INI file with the same base name in the same folder. For example, if you are importing a pallet from c:/etc/test-pallet.iges there should be an information file c:/etc/test-pallet.ini. This file should have a structure like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">[Data]
+Type=Pallet
+Xmin=44
+Ymin=50
+Xmax=2970
+Ymax=850
+Z=205</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image38.png" alt="image38" width="375" height="189"></span></p>
+</div>
+<div class="paragraph">
+<p>The Xmin, Xmax, Ymin and Ymax values indicate the limits of the pallet&#8217;s floor surface (the extent of the yellow area in the image above). Measure these from the 3D model and enter them into the INI file. The Z value is the height of the pallet&#8217;s flat surface from the floor.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_creating_a_conveyor">Creating a Conveyor</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A custom 3D model can be imported as a conveyor. In this case, it is available for use whenever the Conveyor deposit pattern is used. For example, here is a conveyor model, and the yellow area is the area of the conveyor where the deposit can happen.</p>
+</div>
+<div class="paragraph">
+<p>The INI file should contain Type=Conveyor to indicate that this is a conveyor, and the X and Y limits should indicate the limits of the yellow deposit zone (not the complete conveyor). For example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">[Data]
+Type=Conveyor
+Xmin=50
+Ymin=4450
+Xmax=1050
+Ymax=5300
+Z=850</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image39.png" alt="image39" width="305" height="193"></span></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_creating_an_inclined_pallet">Creating an Inclined Pallet</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An inclined pallet has a vertical retaining wall against which the parts can be stacked. This can be used with the Inclined deposit pattern. There are several additional restrictions to be followed when creating such a pallet model.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The orientation should be as in the image above - the pallet should have the retaining wall always on the -Y side of the floor.</p>
+</li>
+<li>
+<p>The retaining wall should be vertical, or it can be tilted back, but only in the -Y direction (as seen in the image).</p>
+</li>
+<li>
+<p>The Z = 0 of the model should lie at the bottom-most point of the model (as with all pallet models).</p>
+</li>
+<li>
+<p>The Y = 0 of the model should lie at the point where the vertical (or tilted) back wall meets the floor. If this condition is not met, then the model will not rest correctly on the pallet.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The INI file that marks an inclined pallet should use Type=InclinedPallet, and it should also specify the angle by which the back wall is tilted away from the vertical. As with all pallets, the X and Y limits should indicate the flat deposit area of the floor (colored yellow in the image above). Because of the fourth bullet point above, Ymin should always be 0 for an inclined pallet.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">[DATA]
+Type=InclinedPallet
+Xmin=0
+Ymin=0
+Xmax=1060
+Ymax=600
+Z=155
+BackWallTilt=3.8</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image40.png" alt="image40" width="186" height="298"></span></p>
+</div>
+<div class="paragraph">
+<p>In this example, the back wall is tilted 3.8 deg from the vertical.</p>
+</div>
+<div class="sect2">
+<h3 id="_inclined_pallet_with_front_wall">Inclined Pallet with Front Wall</h3>
+<div class="paragraph">
+<p>Some inclined pallets can have a small retaining wall in the front (+Y side), as shown in the image alongside. The pallet should be drawn following the rules for the inclined pallet above. In addition, the INI file should also specify the height of the front wall (relative to the floor).</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image41.png" alt="image41" width="126" height="206"></span></p>
+</div>
+<div class="paragraph">
+<p>We can use a side view (viewed along the Y direction) to make things more clear.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The bottom is at Z=0.</p>
+</li>
+<li>
+<p>The corner where the back wall meets the floor is at Y=0 (the blue dot in the image above).</p>
+</li>
+<li>
+<p>A is the angle by which the back wall tilts away from the vertical (this could be 0, to indicate a perfectly vertical back wall).</p>
+</li>
+<li>
+<p>H is the wall height (note it is measured from the floor top).</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">[DATA]
+Type=InclinedPallet
+Xmin=15
+Ymin=0
+Xmax=1045
+Ymax=590
+Z=155
+BackWallTilt=3.8
+FrontWallHeight=600</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image42.png" alt="Inclined 3" width="220" height="299"></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_creating_a_basket">Creating a Basket</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A custom 3D model can be imported as type Basket and used for deposit. For example, here is a basket model, and the yellow area is the area of the basket where the deposit can happen.</p>
+</div>
+<div class="paragraph">
+<p>The INI file should contain Type=Basket to indicate that this is a basket, and the X and Y limits should indicate the limits of the yellow deposit zone.</p>
+</div>
+<div class="paragraph">
+<p>For example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">[DATA]
+Type=Basket
+Xmin=15
+Ymin=15
+Xmax=785
+Ymax=585
+Z=30</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_creating_a_stopa_pallet">Creating a Stopa Pallet</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A custom 3D model can be imported as type Stopa and used for pickup and deposit. For example, here is a Stopa model, and the yellow area is the area of the conveyor where the pickup or deposit can happen.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image43.png" alt="image43" width="302" height="284"></span>
+<span class="image"><img src="img/image44.png" alt="image44" width="564" height="368"></span></p>
+</div>
+<div class="paragraph">
+<p>The INI file should contain Type=Stopa to indicate that this is a Stopa, and the X and Y limits should indicate the limits of the yellow pickup/deposit zone.</p>
+</div>
+<div class="paragraph">
+<p>For example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">[Data]
+Type=Stopa
+Xmin=0
+Ymin=0
+Xmax=4150
+Ymax=1900
+Z=465</code></pre>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_creating_a_custom_pallet">Creating a Custom Pallet</a>
+  </li>
+  <li level="1">
+   <a href="#_creating_a_conveyor">Creating a Conveyor</a>
+  </li>
+  <li level="1">
+   <a href="#_creating_an_inclined_pallet">Creating an Inclined Pallet</a>
+  </li>
+  <li level="2">
+   <a href="#_inclined_pallet_with_front_wall">Inclined Pallet with Front Wall</a>
+  </li>
+  <li level="1">
+   <a href="#_creating_a_basket">Creating a Basket</a>
+  </li>
+  <li level="1">
+   <a href="#_creating_a_stopa_pallet">Creating a Stopa Pallet</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="creatingfo.html">Creating fold tool .tdata file</a></span>
+ <span class="next"><a href="../laser/index.html">Laser Notes</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

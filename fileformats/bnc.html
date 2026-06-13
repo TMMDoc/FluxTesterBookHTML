@@ -1,0 +1,489 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>BNC File Overview</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../tutorial/index.html">Tutorial</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../tutorial/tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="../tutorial/ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">File formats</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a class="active" href="bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../lasertechno/index.html">Recepies Lasertechno</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">File formats</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="bnc.html">BNC File Overview</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>BNC File Overview</h1>
+<div class="sect1">
+<h2 id="_what_is_a_bnc_file">1. What Is a BNC File</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A <code>.bnc</code> file (<strong>Bend NC Code</strong>) is the program file that Flux exports to a
+Trumpf TruBend press brake. It contains everything the machine needs to execute
+a bending job: tool setup, backgauge positions, press parameters, and 3-D part
+geometry for the on-machine display.</p>
+</div>
+<div class="paragraph">
+<p>In Fluxtester it is produced by <code>Utils.GenBendCode()</code> and used as a reference
+output that tests compare against with <code>Assert.AreTextFilesEqual</code> or
+<code>Assert.AreBinaryFilesEqual</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_file_format">2. File Format</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The file is plain text. The first three lines are always:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">C           ← comment / blank separator line
+BD          ← file type identifier (Bend Data)
+SET_METRIC  ← unit system</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The rest of the file is a series of named sections, each enclosed by
+<code>BEGIN_&lt;NAME&gt;</code> … <code>ENDE_&lt;NAME&gt;</code> tags.</p>
+</div>
+<div class="sect2">
+<h3 id="_how_data_is_laid_out_inside_a_section">2.1. How Data Is Laid Out Inside a Section</h3>
+<div class="paragraph">
+<p>Every section follows the same three-part pattern:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">ZA,MM,N                         ← declares N attribute (column) definitions follow
+MM,AT,1,&lt;num&gt;,0,0,,'&lt;name&gt;',,&lt;unit&gt;,&lt;type&gt;   ← one column header per row
+ZA,DA,N                         ← declares N data rows follow
+DA,'&lt;ID&gt;',&lt;value1&gt;,&lt;value2&gt;...  ← one data row
+*  &lt;more values&gt;                ← line continuation (row too wide for one line)
+GE,PA,'&lt;parent&gt;','&lt;child&gt;'...  ← relationship row (links parent to child records)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>C</code> on its own is a comment or blank separator and appears between sections
+and between blocks inside a section.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_sections">3. Sections</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Section</th>
+<th class="tableblock halign-left valign-top">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KONFIGURATIONSDATEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine identification: machine name (e.g. <code>TruBend</code>), model
+(<code>5130 (X, 6-axes)</code>), Flux version, and the names of the two backgauge
+fingers (left/right).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FERTIGUNG_AUFTRAG_TMP</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manufacturing order header: job name, program file path, planned and
+actual part count.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BIEGETEILSTAMM</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Part master data: drawing number, material, sheet thickness, weight,
+bounding rectangle, number of bend steps, and part dimensions in X/Y/Z.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WERKZEUGSTAMM</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Individual tool records: name, type (punch/die), angle, radius, height,
+length, and ACB module number for each tool segment.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WERKZEUGGRUPPE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tool groups: how individual tools are assembled into a multi-segment
+group along the press beam, with total length and Z-position.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WERKZEUGSTATION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tool stations: which group(s) sit at which station on the press.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MODELLSTAMM</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Registry of 3-D model IDs (machine body, part, backgauge fingers, etc.)
+used for the on-machine 3-D visualisation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MODELLSTATION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Position and orientation (3×3 rotation matrix + translation) of each
+model ID for every bend step.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MODELLABLAUFDATEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sequence data: links each bend step number to the model positions that
+should be shown on the display before and after that bend.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ANSCHLAG_SETZEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Backgauge positioning: Z (left/right), X (depth), and R (height)
+coordinates for both backgauge fingers, plus travel speeds and the
+retract mode. One record per bend step.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TEIL_KLEMMEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clamping data: mute point, clamp point, closing speed, and sheet
+thickness correction. One record per bend step.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TEIL_BIEGEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bending parameters: target angle, ACB settings (module, always-identify
+flag), bottom dead centre, press force, bending speed, and LCB sensor
+positions. One record per bend step.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TEIL_FREIGEBEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Release data: how far and how fast the press opens after the bend,
+including the pull-out point for the backgauge.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BIEGESCHRITTDATEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The master bend-step table that ties all of the above together. Each row
+(one per bend step) references the station, backgauge, clamp, bend, and
+release records by their IDs, and also stores the bend length, X-position
+along the beam, and bend-shortening value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>START_MODELLDATEI_&lt;ID&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Embedded ACIS SAT 3-D geometry (one block per model ID). Contains the
+exact 3-D shape of the part, tools, and machine components for the
+on-machine display.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_the_sections_relate">4. How the Sections Relate</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">KONFIGURATIONSDATEN   ← machine identity
+BIEGETEILSTAMM        ← part description
+
+WERKZEUGSTAMM  ──►  WERKZEUGGRUPPE  ──►  WERKZEUGSTATION
+                                               │
+                                               │ referenced by
+                                               ▼
+ANSCHLAG_SETZEN  ─────────────────────►  BIEGESCHRITTDATEN  ◄── one row
+TEIL_KLEMMEN     ─────────────────────►        │                 per bend
+TEIL_BIEGEN      ─────────────────────►        │
+TEIL_FREIGEBEN   ─────────────────────►        │
+
+MODELLSTAMM ──► MODELLSTATION ──► MODELLABLAUFDATEN  ← 3-D display
+START_MODELLDATEI_*                                    per bend step</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>BIEGESCHRITTDATEN</code> is the central table: each of its rows represents one
+bend step and holds foreign-key references to every other table.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_minimal_example_2_bend_part">5. Minimal Example (2-bend part)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following is a condensed sketch of what a two-bend file looks like.
+Real files have more columns per row; <code>…</code> indicates omitted values.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">C
+BD
+SET_METRIC
+C
+BEGIN_KONFIGURATIONSDATEN
+DA,'Config001','TruBend','5130 (X, 6-axes)','1.0'
+DA,'Config002','CNC_Biegemaschine','TASC6000','1.0'
+DA,'Config003','Programmiersystem','Flux','108'
+DA,'Config004','BackgaugeFingerLeft','SixAxis_B03_Default_Left','1'
+DA,'Config005','BackgaugeFingerRight','SixAxis_B03_Default_Right','1'
+ENDE_KONFIGURATIONSDATEN
+C
+BEGIN_BIEGETEILSTAMM
+DA,'Part001',…,'St37',2.50,…,2,…   ← material St37, 2.5 mm, 2 bends
+ENDE_BIEGETEILSTAMM
+C
+BEGIN_WERKZEUGSTAMM
+DA,'Wzg001','OW202/S R1/28 H220',38,16,28,1.0,220.0,200.0,…  ← punch
+DA,'Wzg002','CDW W16/28 R1.6',39,16,28,1.6,100.0,300.0,…     ← die
+ENDE_WERKZEUGSTAMM
+C
+…tool group / station sections…
+C
+BEGIN_ANSCHLAG_SETZEN
+DA,'Backgauge001',1367.00,17.85,-8.00,1863.00,17.85,-8.00,…  ← step 1 pre
+DA,'Backgauge002',1367.00,17.85,-8.00,1863.00,17.85,-8.00,…  ← step 1 post
+DA,'Backgauge003',1376.00,52.95,-11.17,1854.00,52.95,-11.17,… ← step 2 pre
+DA,'Backgauge004',1376.00,83.95,-11.17,1854.00,83.95,-11.17,… ← step 2 post
+ENDE_ANSCHLAG_SETZEN
+C
+BEGIN_TEIL_BIEGEN
+DA,'Press001',90.000,0.000,0,1,1,-1,-1,298.985,…  ← bend 1: 90°
+DA,'Press002',90.000,0.000,1,2,-1,-1,-1,298.985,… ← bend 2: 90°
+ENDE_TEIL_BIEGEN
+C
+BEGIN_BIEGESCHRITTDATEN
+DA,'Work001',1,1,…,'WzgStat001',…,'Backgauge001','Clamp001',
+*  'Backgauge002','Press001','Release001',…
+DA,'Work002',2,2,…,'WzgStat001',…,'Backgauge003','Clamp002',
+*  'Backgauge004','Press002','Release002',…
+ENDE_BIEGESCHRITTDATEN
+C
+START_MODELLDATEI_Model001
+… ACIS SAT geometry …</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_role_in_fluxtester">6. Role in Fluxtester</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>GenBendCode(path)</code> — sends a <code>RunScript</code> call to Flux that calls
+<code>Flux.ProgOutput.GenBendCode(part, path)</code>, which writes the <code>.bnc</code> file to
+disk. Tests that validate bend NC output then compare the written file
+against a committed reference:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">var ncFile = tempPath + "temp.bnc";
+Utils.GenBendCode (ncFile);
+Assert.AreTextFilesEqual (tData + "sanity/nc/c259194.bnc", ncFile);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Because the file encodes exact numerical values (backgauge coordinates,
+press depth, tool positions), any change in the bend-tech algorithm will
+produce a different file and fail the comparison.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_what_is_a_bnc_file">1. What Is a BNC File</a>
+  </li>
+  <li level="1">
+   <a href="#_file_format">2. File Format</a>
+  </li>
+  <li level="2">
+   <a href="#_how_data_is_laid_out_inside_a_section">2.1. How Data Is Laid Out Inside a Section</a>
+  </li>
+  <li level="1">
+   <a href="#_sections">3. Sections</a>
+  </li>
+  <li level="1">
+   <a href="#_how_the_sections_relate">4. How the Sections Relate</a>
+  </li>
+  <li level="1">
+   <a href="#_minimal_example_2_bend_part">5. Minimal Example (2-bend part)</a>
+  </li>
+  <li level="1">
+   <a href="#_role_in_fluxtester">6. Role in Fluxtester</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="lsttechno.html">.LST file - technology</a></span>
+ <span class="next"><a href="curl.html">CURL File Overview</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

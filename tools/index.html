@@ -1,0 +1,302 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Best practises</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a class="active" href="index.html">Best practises</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="fluxgitworkflow.html">Flux Workflow</a></li>
+    <li><button class="tree blank"></button><a href="fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../fileformats/index.html">File formats</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../fileformats/fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/augoldfile.html">Au(Gold) streams</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/bnc.html">.BNC File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../cookbook/index.html">Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/09-helper-methods-reference.html">Helper Methods Reference</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/10-quick-reference-common-commands-by-use-case.html">Quick Reference: Common Commands by Use Case</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/11-best-practices.html">Best Practices</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../lasertechno/index.html">Recepies Lasertechno</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/12-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/13-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/14-ui-element-access.html">UI Element Access</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/16-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/19-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/20-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference: Operation Matrix</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/lasertoolingcookbook/index.html">tooling</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/lasertoolingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/lasertoolingcookbook/03-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/lasertoolingcookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/lasertoolingcookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/lasertoolingcookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/lasertoolingcookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/lasertoolingcookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/lasertoolingcookbook/09-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/lasertoolingcookbook/10-quick-reference-common-commands-by-use-case.html">Quick Reference: Common Commands by Use Case</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/lasertoolingcookbook/11-best-practices.html">Best Practices</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/05-navigation-view-management.html">Navigation & View Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/08-part-manipulation.html">Part Manipulation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../bendtechno/01-1-keyboard-commands-sent-through-type.html">1) Keyboard Commands Sent Through Type(...)</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/02-2-script-execution-entry-points.html">2) Script Execution Entry Points</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/03-3-common-flux-script-commands.html">3) Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/04-4-batch-script-pattern-commands-add.html">4) Batch Script Pattern (commands.Add)</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">5) Machine Settings Commands Used in Scripts</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/06-6-fx-command-file-usage.html">6) FX Command File Usage</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/07-7-high-value-command-recipes.html">7) High-Value Command Recipes</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/08-8-notes.html">8) Notes</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">Best practises</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Best practises</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Every content developer should strive to have the best structured documentation.</p>
+</div>
+<div class="paragraph">
+<p>Restructuring files, folders and images in Bento documentation is a little tricky.
+Here are some script tools to restructure. They are not self explanatory and mostly based on matlab scripts.</p>
+</div>
+<div class="paragraph">
+<p>Wolf Wadehn will help to restructure the Table of Contents.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_convert_word_to_bento_word2bento_m">Convert Word to Bento (Word2Bento.m)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A script that cleans up a via Pandoc-generated adoc file for use in Bento.</p>
+</div>
+<div class="paragraph">
+<p>C:\Users\wadehnwo\AppData\Local\Pandoc\pandoc Vulcan.docx -f docx -t asciidoc --wrap=none --markdown-headings=atx --extract-media=extracted-media -o output.adoc</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_convert_filestruc_to_btxt_bentofilestruc2txt_m">Convert Filestruc to Btxt (Bentofilestruc2txt.m)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A script which converts a Bento file structure into a text file like:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>.\contents.txt
+  .\index.adoc
+  .\fds.adoc
+  .\8_Windowssystemcontrol\contents.txt
+  .\8_Windowssystemcontrol\index.adoc</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_convert_btxt_to_mindmap_btxt2mm_m">Convert Btxt to Mindmap (Btxt2MM.m)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A script which converts the Btext file into a mind map for graphical rearrangement. Use Freemind.com.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/mm.png" alt="MM">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_convert_mindmap_to_btxt_mm2btxt_m">Convert Mindmap to Btxt (MM2Btxt.m)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A script which converts the Btext again out of MM.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_convert_btxt_to_a_new_bento_project_mm2btxt_m">Convert Btxt to a new Bento project (MM2Btxt.m)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Creates a new file structure in the subfolder "new" and sorts all pics in the right directories.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_convert_word_to_bento_word2bento_m">Convert Word to Bento (Word2Bento.m)</a>
+  </li>
+  <li level="1">
+   <a href="#_convert_filestruc_to_btxt_bentofilestruc2txt_m">Convert Filestruc to Btxt (Bentofilestruc2txt.m)</a>
+  </li>
+  <li level="1">
+   <a href="#_convert_btxt_to_mindmap_btxt2mm_m">Convert Btxt to Mindmap (Btxt2MM.m)</a>
+  </li>
+  <li level="1">
+   <a href="#_convert_mindmap_to_btxt_mm2btxt_m">Convert Mindmap to Btxt (MM2Btxt.m)</a>
+  </li>
+  <li level="1">
+   <a href="#_convert_btxt_to_a_new_bento_project_mm2btxt_m">Convert Btxt to a new Bento project (MM2Btxt.m)</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="../index.html">FluxTester</a></span>
+ <span class="next"><a href="codeformatting.html">Code Formatting</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

@@ -1,0 +1,830 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Writing Your First Test</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">Tutorial</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a class="active" href="first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../fileformats/index.html">File formats</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../fileformats/fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../fileformats/dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../lasertechno/index.html">Recepies Lasertechno</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/jobcookbook/index.html">Job</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/jobcookbook/21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../lasertechno/nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../lasertechno/nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">Tutorial</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="first.html">Writing Your First Test</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Writing Your First Test</h1>
+<div class="sect1">
+<h2 id="_step_1_find_a_free_id">Step 1 – Find a Free ID</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe nextid</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This prints the next available fixture ID and test ID for your branch.
+Suppose it prints <code>Fixture: 510, Test: 5100</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_2_create_a_fixture_file">Step 2 – Create a Fixture File</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Add a new file, e.g. <code>MyFeatureTests.cs</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">using System.Threading;
+using Flit;
+
+[TestFixture(510, "My Feature Tests", Module = "MyFeature")]
+class MyFeatureTests {
+
+    // Runs once before all tests in this fixture
+    [FixtureInitialize]
+    void PreSetup() {
+        Utils.ResetFluxData();   // start from a clean state
+    }
+
+    // Runs once after all tests in this fixture
+    [FixtureCleanUp]
+    void CleanUp() { }
+
+    // Runs before each test
+    [TestInitialize]
+    void Setup() { }
+
+    // Runs after each test
+    [TestCleanUp]
+    void TearDown() {
+        Utils.Type(Utils.KeyShort.ESC);   // dismiss any open dialog
+    }
+
+    [Test(5100, "Panel opens when pressing B", Type = TestType.Sanity)]
+    public void Test_C99999() {   // replace 99999 with the real TestRail case ID
+        var window = Utils.OpenFile(Utils.tData + "sample.dxf");
+        Utils.Type('b');
+        Thread.Sleep(300);
+
+        var panel = window.FindFirstDescendant(a =&gt; a.ByName("Bend Panel"));
+        Assert.IsNotNull(panel, "Bend Panel should be visible after pressing B");
+    }
+}</code></pre>
+</div>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+===
+The method name <strong>must</strong> follow the pattern <code>Test_C&lt;TestRailCaseID&gt;</code>.
+The integer in <code>[Test(id, &#8230;&#8203;)]</code> is the internal Fluxtester ID; <code>C99999</code> is the TestRail case ID.
+They are different numbers.
+===
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_3">Step 3</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Place any input files your test needs under <code>Resources/tData/</code>.
+Reference them in code using the <code>Utils.tData</code> constant:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">var window = Utils.OpenFile(Utils.tData + "my_part.dxf");</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_4_add_test_data">Step 4 – Add Test Data</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe 5100 -stop</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>-stop</code> halts execution on the first failure so you see the error immediately.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_common_utils_methods">Common Utils Methods</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These helpers are used in nearly every test.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_opening_files">Opening Files</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Opens a file in Flux and returns its AutomationElement window
+var window = Utils.OpenFile(Utils.tData + "part.dxf");</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_simulating_input">Simulating Input</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Utils.Type('b');                                         // press a key
+Utils.Type(Utils.KeyShort.ESC);                          // press Escape
+Utils.Type(Utils.KeyShort.ENTER);                        // press Enter
+Utils.Type('z', Utils.KeyShort.CONTROL);                 // Ctrl+Z
+Utils.MouseClick(new System.Windows.Point(400, 300));    // left-click at screen coordinates</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_finding_ui_elements">Finding UI Elements</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// By display name
+var btn = window.FindFirstDescendant(a =&gt; a.ByName("OK"));
+
+// By automation ID
+var field = window.FindFirstDescendant(a =&gt; a.ByAutomationId("txtAmount"));
+
+// With retry until element appears (throws with message on timeout)
+var panel = Utils.FindElement(() =&gt;
+    window.FindFirstDescendant(a =&gt; a.ByName("Results")), "Results panel not found");</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_running_flux_scripts">Running Flux Scripts</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The running Flux instance exposes a named pipe. Send C# snippets that execute inside Flux:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// Fire-and-forget script
+Utils.RunScript("Flux.ActiveJob.Save()");
+
+// Script that returns a value
+string result = Utils.RunScriptWithOutput("return Flux.ActiveJob.Name;");
+Assert.AreEqual("MyPart", result);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_waiting_for_ui_events">Waiting for UI Events</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Utils.WaitForGlob();                          // wait for a context menu or popup to appear
+Utils.WaitForFileExists(path, timeoutMs: 5000);
+Utils.WaitForFileAccess(path, timeout: 3000);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_assertions">Assertions</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Assert.True(element.IsEnabled);
+Assert.False(element.IsOffscreen);
+Assert.IsNotNull(element, "element should exist");
+Assert.AreEqual("Expected", actual);
+
+// File comparison helpers
+Assert.AreTextFilesEqual(expected, actual);
+Assert.AreBitmapsEqual(expected, actual, tolerance: 0.01);
+Assert.AreBinaryFilesEqual(expected, actual);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_reference_file_comparisons">Reference File Comparisons</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Many tests compare Flux output against a stored reference file.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_creating_reference_files_the_first_time">Creating Reference Files the First Time</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Run the test with <code>-regenerate</code> to capture current output as the new reference:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe 5100 -regenerate</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This writes output files to the appropriate <code>Resources/tData/Test_C&lt;ID&gt;/</code> directory.
+Commit these reference files alongside the test code.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_investigating_differences">Investigating Differences</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When a comparison fails, use <code>-diff</code> to open WinMerge (or your configured diff tool):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe 5100 -diff</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_running_tests">Running Tests</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="_run_a_single_test">Run a Single Test</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe 5100</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_run_a_range_of_tests">Run a Range of Tests</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe 5100..5120</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_run_multiple_tests_by_id">Run Multiple Tests by ID</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe 5100 5105 5110</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_run_all_tests_in_a_module">Run All Tests in a Module</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe -m MyFeature</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_skip_a_module">Skip a Module</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe -m - FluxCut</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_run_by_test_type">Run by Test Type</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe -t Smoke</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_run_all_tests">Run All Tests</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-powershell hljs" data-lang="powershell">.\bin\Debug\net10.0-windows\FluxTester.exe</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_other_useful_flags">Other Useful Flags</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>|==
+|Flag |Effect</p>
+</div>
+<div class="paragraph">
+<p>|<code>-stop</code>
+|Halt on first failure.</p>
+</div>
+<div class="paragraph">
+<p>|<code>-regenerate</code>
+|Re-capture reference files instead of comparing.</p>
+</div>
+<div class="paragraph">
+<p>|<code>-diff</code>
+|Open diff tool when a file comparison fails.</p>
+</div>
+<div class="paragraph">
+<p>|<code>-find TEXT</code>
+|Run tests whose description contains <code>TEXT</code>.</p>
+</div>
+<div class="paragraph">
+<p>|<code>-failed</code>
+|Re-run only tests that failed in the last run.</p>
+</div>
+<div class="paragraph">
+<p>|<code>-skipped</code>
+|List tests that are currently in the skip file.</p>
+</div>
+<div class="paragraph">
+<p>|<code>-noreport</code>
+|Skip HTML report generation (faster).</p>
+</div>
+<div class="paragraph">
+<p>|<code>nextid</code>
+|Print the next available fixture and test ID for your branch.</p>
+</div>
+<div class="paragraph">
+<p>|<code>?</code>
+|Print full CLI help.
+|==</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_advanced_patterns">Advanced Patterns</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="_temporary_machine_setup">Temporary Machine Setup</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Some tests need a specific bending machine installed only for their duration.
+<code>Utils.TmpMachine</code> is an <code>IDisposable</code> that installs the machine on entry and removes it on exit:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[Test(5101, "Bend with machine X", Type = TestType.Functional)]
+public void Test_C99998() {
+    using (Utils.TmpMachine("MachineX", machineID: 42)) {
+        var window = Utils.OpenFile(Utils.tData + "part.dxf");
+        Utils.PerformBendTech(Utils.tData + "part.dxf", machineID: 42);
+        // assertions ...
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>H Temporary Catalog Setup</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">using (Utils.TmpCatalog("StandardTools")) {
+    // test that needs this catalog ...
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_capturing_screenshots_for_comparison">Capturing Screenshots for Comparison</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">var image = window.Capture();
+var refPath = Utils.tData + $"Test_C99997/expected.png";
+Assert.AreBitmapsEqual(refPath, image, tolerance: 0.005);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_running_fx_command_files">Running FX Command Files</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Utils.RunFXCommand(Utils.tData + "setup.fxcmd");</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_detecting_a_crash">Detecting a Crash</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Fluxtester monitors Flux for crashes automatically, but you can also check explicitly:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Utils.Type(Utils.KeyShort.ENTER);
+Thread.Sleep(500);
+if (Utils.FluxCrashed())
+    Assert.Fail("Flux crashed after pressing Enter");</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_testrail_integration">TestRail Integration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When <code>RUNID</code> is set in <code>fluxtester.ini</code>, test results are uploaded to TestRail automatically after each test.
+The method name <code>Test_C&lt;ID&gt;</code> is how Fluxtester identifies the TestRail case to update.</p>
+</div>
+<div class="paragraph">
+<p>To upload results manually from code:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Utils.SetResult(caseID: 99999, runID: 1234, status: TestStatus.Passed, comment: "Passed on build 42");</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tips_and_best_practices">Tips and Best Practices</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="_keep_tests_isolated">Keep Tests Isolated</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Always call <code>Utils.ResetFluxData()</code> in <code>[FixtureInitialize]</code> to start from a clean Flux data directory.
+Never rely on state left by a previous test.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_use_utils_findelement_over_direct_finds">Use <code>Utils.FindElement</code> Over Direct Finds</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Direct <code>FindFirstDescendant</code> calls can fail if Flux hasn&#8217;t rendered the element yet.
+<code>Utils.FindElement</code> retries with a timeout and produces a readable error message on failure.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_prefer_keyboard_shortcuts_over_mouse_clicks">Prefer Keyboard Shortcuts Over Mouse Clicks</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Clicking at absolute screen coordinates is fragile if the window moves or resizes.
+Drive the UI with keyboard shortcuts where possible (<code>Utils.Type()</code>), falling back to Flux scripts via <code>Utils.RunScript()</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_keep_sleep_times_short">Keep Sleep Times Short</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>Thread.Sleep</code> is acceptable for brief UI settle time, but keep it under 500 ms.
+For longer waits use <code>Utils.WaitForFileExists</code>, <code>Utils.WaitForGlob</code>, or <code>Utils.FindElement</code> with an appropriate timeout.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_abort_a_run_safely">Abort a Run Safely</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Press <strong>CapsLock</strong> once to signal Fluxtester to stop after the current test finishes cleanly.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_check_your_id_range">Check Your ID Range</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Always run <code>FluxTester.exe nextid</code> before adding a new fixture or test.
+Using an ID that belongs to another developer causes conflicts.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_step_1_find_a_free_id">Step 1 – Find a Free ID</a>
+  </li>
+  <li level="1">
+   <a href="#_step_2_create_a_fixture_file">Step 2 – Create a Fixture File</a>
+  </li>
+  <li level="1">
+   <a href="#_step_3">Step 3</a>
+  </li>
+  <li level="1">
+   <a href="#_step_4_add_test_data">Step 4 – Add Test Data</a>
+  </li>
+  <li level="1">
+   <a href="#_common_utils_methods">Common Utils Methods</a>
+  </li>
+  <li level="1">
+   <a href="#_opening_files">Opening Files</a>
+  </li>
+  <li level="1">
+   <a href="#_simulating_input">Simulating Input</a>
+  </li>
+  <li level="1">
+   <a href="#_finding_ui_elements">Finding UI Elements</a>
+  </li>
+  <li level="1">
+   <a href="#_running_flux_scripts">Running Flux Scripts</a>
+  </li>
+  <li level="1">
+   <a href="#_waiting_for_ui_events">Waiting for UI Events</a>
+  </li>
+  <li level="1">
+   <a href="#_assertions">Assertions</a>
+  </li>
+  <li level="1">
+   <a href="#_reference_file_comparisons">Reference File Comparisons</a>
+  </li>
+  <li level="1">
+   <a href="#_creating_reference_files_the_first_time">Creating Reference Files the First Time</a>
+  </li>
+  <li level="1">
+   <a href="#_investigating_differences">Investigating Differences</a>
+  </li>
+  <li level="1">
+   <a href="#_running_tests">Running Tests</a>
+  </li>
+  <li level="1">
+   <a href="#_run_a_single_test">Run a Single Test</a>
+  </li>
+  <li level="1">
+   <a href="#_run_a_range_of_tests">Run a Range of Tests</a>
+  </li>
+  <li level="1">
+   <a href="#_run_multiple_tests_by_id">Run Multiple Tests by ID</a>
+  </li>
+  <li level="1">
+   <a href="#_run_all_tests_in_a_module">Run All Tests in a Module</a>
+  </li>
+  <li level="1">
+   <a href="#_skip_a_module">Skip a Module</a>
+  </li>
+  <li level="1">
+   <a href="#_run_by_test_type">Run by Test Type</a>
+  </li>
+  <li level="1">
+   <a href="#_run_all_tests">Run All Tests</a>
+  </li>
+  <li level="1">
+   <a href="#_other_useful_flags">Other Useful Flags</a>
+  </li>
+  <li level="1">
+   <a href="#_advanced_patterns">Advanced Patterns</a>
+  </li>
+  <li level="1">
+   <a href="#_temporary_machine_setup">Temporary Machine Setup</a>
+  </li>
+  <li level="1">
+   <a href="#_capturing_screenshots_for_comparison">Capturing Screenshots for Comparison</a>
+  </li>
+  <li level="1">
+   <a href="#_running_fx_command_files">Running FX Command Files</a>
+  </li>
+  <li level="1">
+   <a href="#_detecting_a_crash">Detecting a Crash</a>
+  </li>
+  <li level="1">
+   <a href="#_testrail_integration">TestRail Integration</a>
+  </li>
+  <li level="1">
+   <a href="#_tips_and_best_practices">Tips and Best Practices</a>
+  </li>
+  <li level="1">
+   <a href="#_keep_tests_isolated">Keep Tests Isolated</a>
+  </li>
+  <li level="1">
+   <a href="#_use_utils_findelement_over_direct_finds">Use <code>Utils.FindElement</code> Over Direct Finds</a>
+  </li>
+  <li level="1">
+   <a href="#_prefer_keyboard_shortcuts_over_mouse_clicks">Prefer Keyboard Shortcuts Over Mouse Clicks</a>
+  </li>
+  <li level="1">
+   <a href="#_keep_sleep_times_short">Keep Sleep Times Short</a>
+  </li>
+  <li level="1">
+   <a href="#_abort_a_run_safely">Abort a Run Safely</a>
+  </li>
+  <li level="1">
+   <a href="#_check_your_id_range">Check Your ID Range</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="tutorial.html">Fluxtester Tutorial</a></span>
+ <span class="next"><a href="tst1.html">Learm from other tests</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

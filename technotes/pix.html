@@ -1,0 +1,2361 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Pix Codebase Documentation</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../flux/index.html">Flux Guidelines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../flux/fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="../flux/fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../flux/releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../flux/sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../flux/usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="../flux/shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="../flux/virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="../flux/fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="../flux/fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="../flux/fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="index.html">TechNotes</a>
+   <ul>
+    <li>
+     <button class="tree closed"></button>
+     <a href="structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="bend/index.html">Bend Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="bend/createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="bend/importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="bend/importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="bend/importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="bend/fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="bend/toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="bend/kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a href="bend/bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="bend/bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="bend/suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="bend/customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="bend/creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="bend/customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="laser/index.html">Laser Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="laser/loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="laser/laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a class="active" href="pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../documentation/index.html">Documentation</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../documentation/styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../documentation/flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../documentation/translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../documentation/translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../documentation/translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../documentation/citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="index.html">TechNotes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="pix.html">Pix Codebase Documentation</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Pix Codebase Documentation</h1>
+<div class="sect1">
+<h2 id="_overview">1. Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Pix is a 2D CAD application built on .NET 10 using WPF for the UI. It provides interactive drawing, editing, and manipulation capabilities for 2D geometry, with a focus on sheet metal design and fabrication.</p>
+</div>
+<div class="sect2">
+<h3 id="_key_characteristics">1.1. Key Characteristics</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Platform</strong>: .NET 10 (Windows-only due to WPF)</p>
+</li>
+<li>
+<p><strong>UI Framework</strong>: Windows Presentation Foundation (WPF)</p>
+</li>
+<li>
+<p><strong>Graphics</strong>: Custom rendering via Nori.Lux (OpenGL wrapper)</p>
+</li>
+<li>
+<p><strong>Architecture</strong>: Model-View-Controller with Command pattern</p>
+</li>
+<li>
+<p><strong>File Formats</strong>: DXF, GEO (custom format)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_design_philosophy">1.2. Design Philosophy</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Separation of Concerns</strong>: Core geometry (Nori) separated from application (Pix)</p>
+</li>
+<li>
+<p><strong>Attribute-Driven</strong>: Reflection-based command and widget routing</p>
+</li>
+<li>
+<p><strong>Interactive &amp; Non-Interactive Commands</strong>: Dual command model</p>
+</li>
+<li>
+<p><strong>Undo/Redo</strong>: Complete undo stack for all operations</p>
+</li>
+<li>
+<p><strong>Multi-Phase Interaction</strong>: Step-by-step user guidance</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_solution_structure">2. Solution Structure</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_projects">2.1. Projects</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 60%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Project</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+<th class="tableblock halign-left valign-top">Target Framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Pix\Pix.csproj</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Main WPF application</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">net10.0-windows</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>N:\Core\Nori.Core.csproj</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Core geometry and drawing data structures</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">.NET Standard 2.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>N:\Lux\Nori.Lux.csproj</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OpenGL rendering engine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">.NET Standard 2.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>N:\WGL\Nori.WGL.csproj</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Windows GL integration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">.NET Standard 2.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>N:\Tools\Generate\Nori.Gen.csproj</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Source generators (analyzer only)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">.NET Standard 2.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Test\Pix.Test.csproj</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unit tests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">net10.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tools\Console\Pix.Con.csproj</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Console utilities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">net10.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_directory_structure">2.2. Directory Structure</h3>
+<div class="listingblock">
+<div class="content">
+<pre>Pix/
+├── DwgEdit/              # Drawing editing logic
+│   ├── DwgHub.cs         # Central coordinator
+│   ├── DwgCmds.cs        # Non-interactive commands
+│   ├── DwgOps.cs         # Operation widgets (Move, Array, etc.)
+│   ├── PickMode.cs       # Selection logic
+│   ├── PolyEditor.cs     # Polyline editing
+│   ├── PolyMaker.cs      # Polyline creation
+│   └── ...
+├── Widgets/              # Interactive command widgets
+│   ├── Widget.cs         # Base widget class
+│   ├── BaseWidget.cs     # Common widget functionality
+│   ├── InputBar.cs       # Command input UI
+│   ├── Toolbar.cs        # Command toolbar
+│   └── WAttribute.cs     # Widget attributes
+├── WPF/                  # WPF-specific UI
+│   ├── LayersDlg.xaml    # Layer management dialog
+│   ├── EditLayerDlg.xaml # Layer editing dialog
+│   ├── CmdRouter.cs      # Command routing
+│   ├── MRUList.cs        # Recent files
+│   └── UIBuilder.cs      # UI utilities
+├── IO/                   # File I/O
+│   ├── GEOReader.cs      # GEO file reader
+│   └── GeoWriter.cs      # GEO file writer
+├── VModel/               # View models
+│   └── TableVM.cs        # Table editing VM
+├── DwgScene.cs           # Drawing scene renderer
+├── MainWindow.xaml       # Main application window
+├── App.xaml              # Application entry point
+├── Globals.cs            # Global usings
+└── Util.cs               # Utility functions</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_core_objects_nori_library">3. Core Objects (Nori Library)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Nori library (<code>N:\Core\</code>) provides the foundational geometry and drawing data structures. It is framework-agnostic and does not depend on WPF.</p>
+</div>
+<div class="sect2">
+<h3 id="_dwg2">3.1. Dwg2</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">namespace Nori;
+public class Dwg2 {
+    public IReadOnlyList&lt;Layer2&gt; Layers { get; }
+    public IReadOnlyList&lt;Ent2&gt; Ents { get; }
+    public Rect2 Bound { get; }
+    public Grid2 Grid { get; set; }
+    public Layer2 CurrentLayer { get; }
+    // ... methods for Add, Remove, UpdateLayer, Select, etc.
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Central drawing document containing all layers and entities.</p>
+</div>
+<div class="paragraph">
+<p><strong>Responsibilities</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Manages collections of layers and entities</p>
+</li>
+<li>
+<p>Provides spatial bounds for the drawing</p>
+</li>
+<li>
+<p>Handles selection state</p>
+</li>
+<li>
+<p>Grid configuration</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Key Operations</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Add(Layer2)</code> / <code>Add(Ent2)</code> - Add layers/entities</p>
+</li>
+<li>
+<p><code>Remove(Ent2)</code> - Remove entity</p>
+</li>
+<li>
+<p><code>UpdateLayer(Layer2, Layer2)</code> - Modify layer properties</p>
+</li>
+<li>
+<p><code>Select(Ent2[], bool)</code> - Selection management</p>
+</li>
+<li>
+<p><code>GetLayer(string)</code> - Find layer by name</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_layer2">3.2. Layer2</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">public record Layer2(string Name, Color4 Color, ELineType Linetype);
+
+public enum ELineType {
+    Continuous, Dashed, Dotted, DashDot, DashDotDot
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Layer definition (similar to AutoCAD layers).</p>
+</div>
+<div class="paragraph">
+<p><strong>Characteristics</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Immutable record type</p>
+</li>
+<li>
+<p>Name-based identification</p>
+</li>
+<li>
+<p>Visual properties (color, line style)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Special Layers in Pix</strong>:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 50%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+<th class="tableblock halign-left valign-top">Color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>"0"</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Default layer (mandatory)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Black</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>"CleanupMarker"</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Temporary diagnostic markers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Red</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>"Dimension"</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dimension entities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dark Green</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_ent2_entity_hierarchy">3.3. Ent2 (Entity Hierarchy)</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">public abstract class Ent2 {
+    public Layer2 Layer { get; set; }
+    public bool IsSelected { get; set; }
+    public abstract Rect2 Bound { get; }
+    public abstract Ent2 Transform(Matrix2 xfm);
+}
+
+// Concrete types:
+public class E2Poly : Ent2   // Polylines, arcs, circles
+public class E2Point : Ent2  // Point entities
+public class E2Bendline : Ent2  // Sheet metal bend lines
+public class E2Block : Ent2  // Block references</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Base class for all drawable entities.</p>
+</div>
+<div class="paragraph">
+<p><strong>Design Pattern</strong>: Template Method pattern for transformation and rendering.</p>
+</div>
+<div class="paragraph">
+<p><strong>Common Operations</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Transform(Matrix2)</code> - Apply geometric transformation</p>
+</li>
+<li>
+<p><code>Clone()</code> - Deep copy</p>
+</li>
+<li>
+<p>Selection state management</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_poly">3.4. Poly</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">public class Poly {
+    public IReadOnlyList&lt;Seg&gt; Segs { get; }
+    public Point2 A { get; }  // Start point
+    public Point2 B { get; }  // End point
+    public bool IsOpen { get; }
+    public bool IsCircle { get; }
+
+    // Factory methods
+    public static Poly Line(Point2 a, Point2 b);
+    public static Poly Arc(Point2 a, double slope, Point2 b);
+    public static Poly Circle(Point2 center, double radius);
+    // ... many geometric operations
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Geometric primitive representing polylines with mixed line and arc segments.</p>
+</div>
+<div class="paragraph">
+<p><strong>Key Features</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Segment-based representation (<code>Seg</code> = line or arc)</p>
+</li>
+<li>
+<p>Open/closed polylines</p>
+</li>
+<li>
+<p>Circle as special case (single arc segment)</p>
+</li>
+<li>
+<p>Rich geometric operations (offset, trim, extend, boolean ops)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Design Pattern</strong>: Value type semantics with immutable operations.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_geometric_primitives">3.5. Geometric Primitives</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">public struct Point2(double X, double Y);
+public struct Vector2(double X, double Y);
+public struct Rect2(double X, double Y, double Width, double Height);
+public struct Matrix2; // 2D affine transformation
+public struct Color4(byte R, byte G, byte B, byte A);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Basic 2D geometry building blocks.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_application_objects_pix_layer">4. Application Objects (Pix Layer)</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_dwghub_static_coordinator">4.1. DwgHub (Static Coordinator)</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">static class DwgHub {
+    public static Dwg2? Dwg { get; set; }
+    public static Widget? Widget { get; set; }
+    public static InputBar? IBar { get; set; }
+    public static DwgSnap? Snap { get; set; }
+    public static bool KeyboardMode { get; set; }
+
+    public static Dictionary&lt;ECmd, Action&lt;Dwg2&gt;&gt; MethodMap { get; }
+    public static Dictionary&lt;ECmd, Type&gt; WidgetMap { get; }
+
+    // Input state
+    public static bool CtrlPressed { get; }
+    public static bool ShiftPressed { get; }
+    public static double PickAperture { get; }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Central coordinator and global state manager for drawing editing.</p>
+</div>
+<div class="paragraph">
+<p><strong>Responsibilities</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Current Context</strong>: Tracks active drawing, widget, input mode</p>
+</li>
+<li>
+<p><strong>Command Routing</strong>: Maps <code>ECmd</code> enum to implementation (method or widget)</p>
+</li>
+<li>
+<p><strong>Input Management</strong>: Mouse/keyboard event coordination</p>
+</li>
+<li>
+<p><strong>Mode Switching</strong>: Keyboard vs. mouse input modes</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Design Pattern</strong>: Facade + Registry patterns.</p>
+</div>
+<div class="sect3">
+<h4 id="_command_routing">4.1.1. Command Routing</h4>
+<div class="paragraph">
+<p>Commands are dispatched via two mechanisms:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Non-Interactive Commands</strong> (<code>MethodMap</code>):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[DwgCmd(ECmd.Grid)]
+static void GridSettings(Dwg2 dwg) {
+    dwg.Grid = dwg.Grid.WithVisible(!dwg.Grid.Visible);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Discovered via reflection, executed immediately.</p>
+</div>
+</li>
+<li>
+<p><strong>Interactive Commands</strong> (<code>WidgetMap</code>):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[DwgCmd(ECmd.Circle)]
+class CircleMaker : Widget {
+    [Click(0)] Point2 Center;
+    [Textbox(0)] double Radius;
+    // ...
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Widget instantiated, user interacts over multiple phases.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_widget_system">4.2. Widget System</h3>
+<div class="sect3">
+<h4 id="_widget_base_class">4.2.1. Widget Base Class</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">abstract class Widget {
+    public int Phase { get; }           // Current interaction step
+    public int Phases { get; }          // Total steps required
+    public IReadOnlyList&lt;WField&gt; Fields { get; }
+    public readonly CmdPrompt Prompt;   // UI text and labels
+
+    public readonly bool CanRepeat;     // Ctrl+Click to repeat
+    public readonly bool NoKeyboardMode; // Mouse-only widget
+    public readonly bool NoMouseInput;   // No mouse interaction
+
+    public void Activate();
+    public void IncrPhase();
+    public virtual void Completed();
+    protected virtual void OnActivated();
+    protected virtual void OnDeactivated();
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Base class for all interactive drawing commands.</p>
+</div>
+<div class="paragraph">
+<p><strong>Lifecycle</strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-mermaid hljs" data-lang="mermaid">stateDiagram-v2
+    [*] --&gt; Created: ECmd invoked
+    Created --&gt; Activated: Activate()
+    Activated --&gt; Phase0: SetPhase(0)
+    Phase0 --&gt; Phase1: Click or Enter
+    Phase1 --&gt; PhaseN: Continue...
+    PhaseN --&gt; Completed: Final input
+    Completed --&gt; [*]: Widget deactivated
+    Completed --&gt; Phase0: Repeat (if CanRepeat)</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_widget_attributes">4.2.2. Widget Attributes</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[DwgCmd(ECmd.Line)]          // Associates widget with command
+[CanRepeat]                  // Allow Ctrl+Click repeat
+[NoKeyboardMode]             // Mouse-only interaction
+[NoMouseInput]               // No mouse clicks needed
+[NoSimMouse]                 // Disable snap simulation
+
+// Field attributes:
+[Click(N)]                   // Bound to Nth mouse click
+[Textbox(N)]                 // Bound to Nth input box
+[HotKey(EKey.X)]            // Keyboard shortcut
+[Angle]                      // Angle input (degrees)
+[Distance]                   // Distance input</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Design Pattern</strong>: Attribute-based metadata for reflection-driven behavior.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_example_widget_linemaker">4.2.3. Example Widget: LineMaker</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">[DwgCmd(ECmd.Line)]
+[CanRepeat]
+class LineMaker : PolyMaker {
+    [Click(0)] Point2 StartPt;
+    [Click(1)] Point2 EndPt;
+
+    public override Poly MakePoly() =&gt; Poly.Line(StartPt, EndPt);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Interaction Flow</strong>:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>User invokes <code>ECmd.Line</code></p>
+</li>
+<li>
+<p><code>LineMaker</code> widget created and activated</p>
+</li>
+<li>
+<p>Phase 0: Prompt for <code>StartPt</code>, wait for click</p>
+</li>
+<li>
+<p>User clicks → <code>StartPt</code> set, phase increments</p>
+</li>
+<li>
+<p>Phase 1: Prompt for <code>EndPt</code>, show rubber-band line</p>
+</li>
+<li>
+<p>User clicks → <code>EndPt</code> set, <code>Completed()</code> called</p>
+</li>
+<li>
+<p>Line entity created via <code>MakePoly()</code></p>
+</li>
+<li>
+<p>If <code>CanRepeat</code> + Ctrl pressed: reset to Phase 0</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_field_binding">4.2.4. Field Binding</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class WField {
+    public int NClick { get; }   // -1 if not click field
+    public int NInput { get; }   // -1 if not input field
+    public UIElement? UIElement; // TextBox, CheckBox, etc.
+
+    public object? GetValue();
+    public void SetValue(object value);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Reflection wrapper around widget fields decorated with <code>[Click(N)]</code> or <code>[Textbox(N)]</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Responsibilities</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Bind field to UI element (TextBox for numeric, CheckBox for bool)</p>
+</li>
+<li>
+<p>Synchronize field value ↔ UI value</p>
+</li>
+<li>
+<p>Enable/disable based on current phase</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_dwgscene_rendering">4.3. DwgScene (Rendering)</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class DwgScene : Scene2 {
+    public DwgScene(Dwg2 dwg) {
+        Root = new GroupVN([
+            new Dwg2VN(dwg),          // Drawing entities
+            WidgetVN.It,              // Widget visuals
+            ActiveDraggersVN.It,      // Selection handles
+            new DwgFillVN(dwg),       // Fill areas
+            new DwgGridVN(dwg, false),// Major grid
+            new DwgGridVN(dwg, true), // Minor grid
+            DwgSnapVN.It,             // Snap indicators
+            DwgConsLineVN.It,         // Construction lines
+            TraceVN.It                // Debug traces
+        ]);
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Scene graph root for rendering the drawing.</p>
+</div>
+<div class="paragraph">
+<p><strong>VNode Hierarchy</strong>:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">VNode</th>
+<th class="tableblock halign-left valign-top">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dwg2VN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders all entities from <code>Dwg2.Ents</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WidgetVN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders active widget visuals (rubber-banding, preview)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ActiveDraggersVN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders selection handles for editing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DwgFillVN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders filled regions (hatch patterns)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DwgGridVN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders grid lines with adaptive density</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DwgSnapVN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders snap indicators (endpoint, midpoint, etc.)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DwgConsLineVN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders construction/reference lines</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TraceVN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renders debug text output</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Design Pattern</strong>: Composite pattern for scene graph.</p>
+</div>
+<div class="paragraph">
+<p><strong>Rendering Pipeline</strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Lux.OnFrame
+  ├─&gt; Scene2.Draw()
+  ├─&gt; GroupVN.Draw()
+  │     ├─&gt; Dwg2VN.Draw()    [foreach entity]
+  │     ├─&gt; WidgetVN.Draw()  [widget visuals]
+  │     └─&gt; ...
+  └─&gt; GL swap buffers</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_undoredo_system">4.4. Undo/Redo System</h3>
+<div class="sect3">
+<h4 id="_undostack">4.4.1. UndoStack</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class UndoStack {
+    public static UndoStack? Current { get; set; }
+
+    public UndoStep? NextUndo { get; }
+    public UndoStep? NextRedo { get; }
+
+    public void Push(UndoStep step);
+    public void Undo();
+    public void Redo();
+    public void ClubSteps();  // Combine multiple steps
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Manages undo/redo stack for the current drawing.</p>
+</div>
+<div class="paragraph">
+<p><strong>Design Pattern</strong>: Command pattern with memento.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_undostep_base_class">4.4.2. UndoStep (Base Class)</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">abstract class UndoStep {
+    protected UndoStep(Dwg2 dwg, string description);
+
+    public string Description { get; }
+
+    public abstract void Step(EUndoDir dir);
+
+    public void Push() {
+        UndoStack.Current?.Push(this);
+        Step(EUndoDir.Redo);  // Apply the change
+    }
+}
+
+enum EUndoDir { Undo, Redo }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Base class for all undoable operations.</p>
+</div>
+<div class="paragraph">
+<p><strong>Derived Classes</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ModifyDwgEnts</code> - Add/remove entities</p>
+</li>
+<li>
+<p><code>ModifyDwgLayers</code> - Add/remove/modify layers</p>
+</li>
+<li>
+<p><code>ModifyEntLayer</code> - Change entity layer</p>
+</li>
+<li>
+<p><code>ModifyEntGeometry</code> - Geometry changes</p>
+</li>
+<li>
+<p><code>ClubbedStep</code> - Groups multiple steps</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_example_modifydwgents">4.4.3. Example: ModifyDwgEnts</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class ModifyDwgEnts : UndoStep {
+    readonly List&lt;Ent2&gt; mAdd, mRemove;
+
+    public override void Step(EUndoDir dir) {
+        if (dir == EUndoDir.Undo) {
+            mAdd.ForEach(dwg.Remove);
+            mRemove.ForEach(dwg.Add);
+        } else {
+            mRemove.ForEach(dwg.Remove);
+            mAdd.ForEach(dwg.Add);
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Usage</strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">new ModifyDwgEnts(dwg, "Delete", [], selectedEnts).Push();</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_command_system">4.5. Command System</h3>
+<div class="sect3">
+<h4 id="_ecmd_enumeration">4.5.1. ECmd Enumeration</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">enum ECmd {
+    // Drawing primitives
+    Arc, Arc2P, Arc3P, Circle, Circle2P, Circle3P,
+    Line, Lines, Point, Rect,
+
+    // Editing
+    Trim, Extend, Fillet, Chamfer, Offset, Mirror,
+    Move, Rotate, Scale,
+
+    // Arrays
+    PolarArray, RectArray, IrregularArray,
+
+    // Dimensions
+    Dim2P, DimAngle, DimRadius, DimBaseline,
+
+    // Boolean ops
+    Union, Subtract, Intersect,
+
+    // Utilities
+    Grid, LayerSetup, Cleanup, Info, Pick,
+
+    // ... 60+ total commands
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Enumeration of all available drawing commands.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_cmdrouter">4.5.2. CmdRouter</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class CmdRouter {
+    public CmdRouter(MainWindow window) {
+        // Listen to toolbar, menu, hotkeys
+        Observable.Merge(
+            ToolbarClicks,
+            MenuCommands,
+            HotKeyPresses
+        ).Subscribe(cmd =&gt; InvokeCommand(cmd));
+    }
+
+    void InvokeCommand(ECmd cmd) {
+        if (DwgHub.MethodMap.TryGetValue(cmd, out var action)) {
+            action(DwgHub.Dwg);  // Non-interactive
+        } else if (DwgHub.WidgetMap.TryGetValue(cmd, out var type)) {
+            DwgHub.Widget = (Widget)Activator.CreateInstance(type);
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Routes user actions to command handlers.</p>
+</div>
+<div class="paragraph">
+<p><strong>Input Sources</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Toolbar button clicks</p>
+</li>
+<li>
+<p>Menu selections</p>
+</li>
+<li>
+<p>Keyboard shortcuts (hotkeys)</p>
+</li>
+<li>
+<p>Command-line input</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_inputoutput">4.6. Input/Output</h3>
+<div class="sect3">
+<h4 id="_georeader">4.6.1. GEOReader</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class GEOReader {
+    public GEOReader(string filename);
+    public Dwg2 Build();
+
+    // Parses sections:
+    // #~1   - Drawing data (units, scale)
+    // #~11  - Drawing info (thickness)
+    // #~31  - Points
+    // #~32  - Line segments
+    // #~33  - Contours (polylines)
+    // #~37  - Bend data
+    // #~371 - Bend lines
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Reads custom GEO file format.</p>
+</div>
+<div class="paragraph">
+<p><strong>Format</strong>: Text-based with section markers.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_geowriter">4.6.2. GeoWriter</h4>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class GeoWriter {
+    public static void Write(Dwg2 dwg, string filename);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Writes drawing to GEO format.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_dxf_support">4.6.3. DXF Support</h4>
+<div class="paragraph">
+<p>DXF import/export is handled by the Nori library (not shown in Pix code).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_data_flow">5. Data Flow</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_user_interaction_flow">5.1. User Interaction Flow</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-mermaid hljs" data-lang="mermaid">sequenceDiagram
+    participant User
+    participant CmdRouter
+    participant DwgHub
+    participant Widget
+    participant Dwg2
+    participant UndoStack
+    participant DwgScene
+
+    User-&gt;&gt;CmdRouter: Click toolbar (ECmd.Line)
+    CmdRouter-&gt;&gt;DwgHub: Check WidgetMap[ECmd.Line]
+    DwgHub-&gt;&gt;Widget: Create LineMaker instance
+    Widget-&gt;&gt;Widget: Activate()
+    Widget-&gt;&gt;DwgHub: Set as current widget
+    DwgHub-&gt;&gt;DwgScene: Redraw (show prompts)
+
+    User-&gt;&gt;DwgHub: Click point (150, 200)
+    DwgHub-&gt;&gt;Widget: Set StartPt field
+    Widget-&gt;&gt;Widget: IncrPhase()
+    Widget-&gt;&gt;DwgScene: Redraw (show rubber-band)
+
+    User-&gt;&gt;DwgHub: Click point (300, 400)
+    DwgHub-&gt;&gt;Widget: Set EndPt field
+    Widget-&gt;&gt;Widget: Completed()
+    Widget-&gt;&gt;Dwg2: Create E2Poly(Line)
+    Widget-&gt;&gt;UndoStack: Push(ModifyDwgEnts)
+    UndoStack-&gt;&gt;Dwg2: Add entity
+    Dwg2-&gt;&gt;DwgScene: Redraw</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_mouse_event_processing">5.2. Mouse Event Processing</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">// In DwgHub initialization:
+HW.MouseClicks
+    .Where(a =&gt; a.IsLeftPress)
+    .Subscribe(a =&gt; DoMouse(a.Position, true));
+
+void DoMouse(Vec2S pixelPos, bool isClick) {
+    if (KeyboardMode &amp;&amp; isClick) {
+        KeyboardMode = false;  // Click exits keyboard mode
+    }
+
+    Point2 worldPt = Util.ToWorld(pixelPos);
+
+    if (Snap != null) {
+        worldPt = Snap.Snap(worldPt);  // Apply snapping
+    }
+
+    if (Widget != null) {
+        var field = Widget.Fields.FirstOrDefault(
+            f =&gt; f.NClick == Widget.Phase
+        );
+        if (field != null) {
+            field.SetValue(worldPt);
+            if (isClick) {
+                Widget.IncrPhase();
+                if (Widget.Phase &gt;= Widget.Phases) {
+                    Widget.Completed();
+                }
+            }
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_keyboard_event_processing">5.3. Keyboard Event Processing</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">void OnKey(EKey key) {
+    if (key == EKey.Escape) {
+        if (KeyboardMode) {
+            KeyboardMode = false;  // ESC exits keyboard mode
+        } else {
+            DwgHub.Widget = null;  // Cancel current command
+        }
+        return;
+    }
+
+    if (key == EKey.Enter &amp;&amp; KeyboardMode) {
+        DwgHub.Enter();  // Complete current phase
+        return;
+    }
+
+    if (char.IsDigit((char)key) || key == EKey.Minus) {
+        if (!KeyboardMode) {
+            KeyboardMode = true;  // Switch to keyboard mode
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_rendering_flow">5.4. Rendering Flow</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-mermaid hljs" data-lang="mermaid">flowchart TD
+    A[Lux.OnFrame Event] --&gt; B[Scene2.Draw]
+    B --&gt; C[GroupVN.Draw]
+    C --&gt; D[Dwg2VN.Draw]
+    C --&gt; E[WidgetVN.Draw]
+    C --&gt; F[DwgGridVN.Draw]
+    C --&gt; G[Other VNodes]
+
+    D --&gt; H[For each Ent2]
+    H --&gt; I[E2Poly.Render]
+    H --&gt; J[E2Point.Render]
+    H --&gt; K[E2Bendline.Render]
+
+    E --&gt; L[Widget.DrawVisuals]
+    L --&gt; M[Rubber-band lines]
+    L --&gt; N[Preview geometry]
+
+    F --&gt; O[Compute visible bounds]
+    O --&gt; P[Draw grid lines]
+    P --&gt; Q[Apply alpha fading]</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_undoredo_flow">5.5. Undo/Redo Flow</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-mermaid hljs" data-lang="mermaid">flowchart LR
+    A[User Action] --&gt; B[Create UndoStep]
+    B --&gt; C[step.Push]
+    C --&gt; D[Add to UndoStack]
+    D --&gt; E[step.Step Redo]
+    E --&gt; F[Modify Dwg2]
+    F --&gt; G[Redraw Scene]
+
+    H[User: Ctrl+Z] --&gt; I[UndoStack.Undo]
+    I --&gt; J[step.Step Undo]
+    J --&gt; K[Restore Dwg2 state]
+    K --&gt; G</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_key_subsystems">6. Key Subsystems</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_snap_system">6.1. Snap System</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class DwgSnap {
+    public Point2 Snap(Point2 worldPt);
+
+    // Snap types:
+    // - Endpoint
+    // - Midpoint
+    // - Center (of arcs/circles)
+    // - Quadrant
+    // - Intersection
+    // - Perpendicular
+    // - Tangent
+    // - Nearest
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Automatic geometric constraint snapping.</p>
+</div>
+<div class="paragraph">
+<p><strong>Algorithm</strong>:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Find entities within pick aperture of cursor</p>
+</li>
+<li>
+<p>For each entity, compute candidate snap points</p>
+</li>
+<li>
+<p>Rank by distance to cursor</p>
+</li>
+<li>
+<p>Return closest snap point</p>
+</li>
+<li>
+<p>Display snap indicator glyph</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_selection_system">6.2. Selection System</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class PickMode : Widget {
+    // Selection modes:
+    // - Single click: Toggle selection
+    // - Ctrl+Click: Add to selection
+    // - Shift+Click: Remove from selection
+    // - Window: Left-to-right (inside only)
+    // - Crossing: Right-to-left (touching counts)
+
+    public void PickAt(Point2 pt);
+    public void PickWindow(Rect2 rect, bool crossing);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Pick Aperture</strong>: Small circle around cursor (configurable, DPI-aware).</p>
+</div>
+<div class="paragraph">
+<p><strong>Selection Rendering</strong>: Selected entities drawn with highlight color.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_polyline_editing">6.3. Polyline Editing</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class PolyEditor : Widget {
+    // Operations:
+    // - Add vertex
+    // - Remove vertex
+    // - Move vertex
+    // - Convert line ↔ arc
+    // - Adjust bulge (arc curvature)
+}
+
+class PolyEditor2 : Widget {
+    // Advanced operations:
+    // - Fillet corners
+    // - Chamfer corners
+    // - Offset polyline
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Direct manipulation of polyline geometry.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_layer_management">6.4. Layer Management</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class LayersDlg {
+    // Features:
+    // - Create/delete/rename layers
+    // - Change color/linetype
+    // - Set current layer
+    // - Move entities between layers
+    // - Select all entities on layer
+    // - Purge unused layers
+}
+
+class LayersTableVM : EditTableVM {
+    // Binding layer data to UI table
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Complete layer lifecycle management.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_dimension_system">6.5. Dimension System</h3>
+<div class="paragraph">
+<p>Dimensions are specialized entities with:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Leader lines</p>
+</li>
+<li>
+<p>Extension lines</p>
+</li>
+<li>
+<p>Dimension text</p>
+</li>
+<li>
+<p>Arrowheads</p>
+</li>
+<li>
+<p>Baseline/continued dimensions</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Dimension Types</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Linear (horizontal/vertical/aligned)</p>
+</li>
+<li>
+<p>Angular</p>
+</li>
+<li>
+<p>Radial/diameter</p>
+</li>
+<li>
+<p>Ordinate</p>
+</li>
+<li>
+<p>Baseline/continued</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sheet_metal_features">6.6. Sheet Metal Features</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class E2Bendline : Ent2 {
+    public double Angle;      // Bend angle
+    public double Radius;     // Bend radius
+    public double KFactor;    // Bend deduction factor
+    public double Thickness;  // Material thickness
+    public double Deduction;  // Bend allowance
+}
+
+class FoldedPartScene : Scene2 {
+    // 3D preview of folded sheet metal
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Purpose</strong>: Sheet metal design and flat pattern development.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_architecture_patterns">7. Architecture Patterns</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_pattern_summary">7.1. Pattern Summary</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Pattern</th>
+<th class="tableblock halign-left valign-top">Usage</th>
+<th class="tableblock halign-left valign-top">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>MVC</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Overall architecture</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dwg2 (Model), DwgScene (View), DwgHub/Widget (Controller)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Command</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Undo/Redo</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UndoStep</code> hierarchy</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Template Method</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entity operations</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Ent2.Transform()</code>, <code>Widget.Completed()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Factory Method</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Poly creation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Poly.Line()</code>, <code>Poly.Circle()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Composite</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scene graph</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GroupVN</code> contains child `VNode`s</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Observer</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reactive events</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rx.NET for mouse/keyboard/frame events</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Facade</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">API simplification</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DwgHub</code> hides complexity</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Registry</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Command routing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MethodMap</code>, <code>WidgetMap</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Strategy</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drawing algorithms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Different snap strategies</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Memento</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Undo state</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UndoStep</code> captures state</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Attribute-Based</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reflection metadata</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[DwgCmd]</code>, <code>[Click(N)]</code>, <code>[Textbox(N)]</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_dependency_injection">7.2. Dependency Injection</h3>
+<div class="paragraph">
+<p>Pix uses <strong>Poor Man&#8217;s DI</strong> (manual):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>DwgHub</code> acts as service locator</p>
+</li>
+<li>
+<p>Singletons for global services (<code>Lux</code>, <code>Lib</code>)</p>
+</li>
+<li>
+<p>Constructor injection for local dependencies</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_reactive_extensions_rx_net">7.3. Reactive Extensions (Rx.NET)</h3>
+<div class="paragraph">
+<p>Used extensively for event streams:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">HW.MouseClicks
+    .Where(a =&gt; a.IsLeftPress)
+    .Subscribe(OnMouseClick);
+
+HW.MouseMoves
+    .Throttle(TimeSpan.FromMilliseconds(16))
+    .Subscribe(OnMouseMove);
+
+Lux.OnReady
+    .Subscribe(InitializeScene);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Benefits</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Declarative event handling</p>
+</li>
+<li>
+<p>Easy composition/filtering</p>
+</li>
+<li>
+<p>Backpressure management</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_immutability">7.4. Immutability</h3>
+<div class="paragraph">
+<p>Core geometry types are immutable:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Point2</code>, <code>Vector2</code>, <code>Rect2</code> (structs)</p>
+</li>
+<li>
+<p><code>Poly</code> (returns new instance on modification)</p>
+</li>
+<li>
+<p><code>Layer2</code> (record type)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Benefits</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Thread-safe</p>
+</li>
+<li>
+<p>Easier undo/redo (store references, not copies)</p>
+</li>
+<li>
+<p>Predictable behavior</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_testing_strategy">8. Testing Strategy</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_test_project_structure">8.1. Test Project Structure</h3>
+<div class="listingblock">
+<div class="content">
+<pre>Test/Pix.Test.csproj
+├── DwgEdit/
+│   ├── PolyEditorTests.cs
+│   ├── DwgCleanupTests.cs
+│   └── ...
+├── Widgets/
+│   ├── WidgetTests.cs
+│   └── ...
+└── IO/
+    ├── GEOReaderTests.cs
+    └── ...</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_test_approach">8.2. Test Approach</h3>
+<div class="paragraph">
+<p><strong>Unit Tests</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Geometry operations (Poly, Point2, etc.)</p>
+</li>
+<li>
+<p>Command logic (<code>DwgCmds</code> methods)</p>
+</li>
+<li>
+<p>Undo/Redo correctness</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Integration Tests</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Widget lifecycle</p>
+</li>
+<li>
+<p>File I/O round-trip</p>
+</li>
+<li>
+<p>Command routing</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>UI Tests</strong> (limited):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>WPF dialogs</p>
+</li>
+<li>
+<p>Manual testing emphasized</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_performance_considerations">9. Performance Considerations</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_rendering_optimization">9.1. Rendering Optimization</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Lazy evaluation</strong>: Grid lines computed only when visible</p>
+</li>
+<li>
+<p><strong>Culling</strong>: Entities outside viewport not rendered</p>
+</li>
+<li>
+<p><strong>OpenGL batching</strong>: Geometry grouped by layer/color</p>
+</li>
+<li>
+<p><strong>DPI scaling</strong>: Grid adapts to zoom level (fades when dense)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_memory_management">9.2. Memory Management</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Object pooling</strong>: Reuse geometry buffers</p>
+</li>
+<li>
+<p><strong>Weak references</strong>: Cache invalidation</p>
+</li>
+<li>
+<p><strong>Dispose pattern</strong>: Cleanup OpenGL resources</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_responsiveness">9.3. Responsiveness</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Background loading</strong>: File I/O on worker threads</p>
+</li>
+<li>
+<p><strong>Progressive rendering</strong>: Large drawings load incrementally</p>
+</li>
+<li>
+<p><strong>Throttling</strong>: Mouse move events debounced</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_extension_points">10. Extension Points</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_adding_a_new_command">10.1. Adding a New Command</h3>
+<div class="literalblock">
+<div class="content">
+<pre>1 Add enum value to `ECmd`
+2 Create widget class or method:</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>**Non-Interactive**:
+[source,csharp]
+----
+[DwgCmd(ECmd.MyCommand)]
+static void MyCommand(Dwg2 dwg) {
+    // Implementation
+}
+----</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>**Interactive**:
+[source,csharp]
+----
+[DwgCmd(ECmd.MyWidget)]
+class MyWidget : Widget {
+    [Click(0)] Point2 Point1;
+    [Textbox(0)] double Value;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>    public override void Completed() {
+        // Create entities, push undo step
+    }
+}
+----</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>3 Add entry to `cmd-prompt.txt`
+4 Add toolbar button/menu item</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_adding_a_new_entity_type">10.2. Adding a New Entity Type</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Derive from <code>Ent2</code>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class E2MyEntity : Ent2 {
+    public override Rect2 Bound =&gt; ...;
+    public override Ent2 Transform(Matrix2 xfm) =&gt; ...;
+}</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Create corresponding <code>VNode</code>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class MyEntityVN : VNode {
+    public override void Draw() {
+        // OpenGL rendering
+    }
+}</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Register in <code>Dwg2VN</code> rendering</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_adding_file_format_support">10.3. Adding File Format Support</h3>
+<div class="paragraph">
+<p>Implement reader/writer:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class MyFormatReader {
+    public Dwg2 Read(string filename);
+}
+
+class MyFormatWriter {
+    public void Write(Dwg2 dwg, string filename);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Hook into <code>MainWindow</code> file open/save dialogs.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_troubleshooting">11. Troubleshooting</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_common_issues">11.1. Common Issues</h3>
+<div class="paragraph">
+<p><strong>Grid not visible</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Check <code>dwg.Grid.Visible</code></p>
+</li>
+<li>
+<p>Verify grid pitch not too small for zoom level</p>
+</li>
+<li>
+<p>Grid fades below ~10 pixel spacing</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Command not working</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Verify <code>[DwgCmd]</code> attribute present</p>
+</li>
+<li>
+<p>Check <code>cmd-prompt.txt</code> entry exists</p>
+</li>
+<li>
+<p>Ensure command in toolbar/menu</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Undo not working</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>All modifications must create <code>UndoStep</code></p>
+</li>
+<li>
+<p>Call <code>.Push()</code> on undo step</p>
+</li>
+<li>
+<p>Verify <code>UndoStack.Current</code> is set</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Selection not working</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Check pick aperture (<code>DwgHub.PickAperture</code>)</p>
+</li>
+<li>
+<p>Verify entities have correct bounds</p>
+</li>
+<li>
+<p>Entity layer may be frozen/locked</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_future_enhancements">12. Future Enhancements</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Potential areas for extension:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>3D visualization</strong>: Full 3D sheet metal folding</p>
+</li>
+<li>
+<p><strong>Parametric constraints</strong>: Dimensional constraints</p>
+</li>
+<li>
+<p><strong>Scripting</strong>: Python/Lua automation</p>
+</li>
+<li>
+<p><strong>Collaboration</strong>: Multi-user editing</p>
+</li>
+<li>
+<p><strong>Cloud storage</strong>: Azure integration</p>
+</li>
+<li>
+<p><strong>Mobile</strong>: Touch-optimized UI</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conclusion">13. Conclusion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Pix is a well-architected CAD application demonstrating:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Clean separation between geometry engine (Nori) and UI (Pix)</p>
+</li>
+<li>
+<p>Attribute-driven command dispatch</p>
+</li>
+<li>
+<p>Comprehensive undo/redo</p>
+</li>
+<li>
+<p>Interactive widget system with dual keyboard/mouse modes</p>
+</li>
+<li>
+<p>Extensible architecture</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The codebase emphasizes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Clarity</strong>: Well-named classes, clear responsibilities</p>
+</li>
+<li>
+<p><strong>Testability</strong>: Public static methods, dependency injection points</p>
+</li>
+<li>
+<p><strong>Maintainability</strong>: Modular design, consistent patterns</p>
+</li>
+<li>
+<p><strong>Performance</strong>: Efficient rendering, lazy evaluation</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Key strengths:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Mature geometry library (Nori)</p>
+</li>
+<li>
+<p>Flexible command system</p>
+</li>
+<li>
+<p>Robust undo/redo</p>
+</li>
+<li>
+<p>Rich CAD features</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Areas for improvement:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>More comprehensive unit tests</p>
+</li>
+<li>
+<p>API documentation</p>
+</li>
+<li>
+<p>Plugin system</p>
+</li>
+<li>
+<p>Cross-platform support (Avalonia/MAUI)</p>
+</li>
+</ul>
+</div>
+<hr>
+<div class="paragraph">
+<p><em>Document Version: 1.0</em></p>
+</div>
+<div class="paragraph">
+<p><em>Last Updated: 2026-05-03</em></p>
+</div>
+<div class="paragraph">
+<p><em>Pix Version: Based on .NET 10 codebase</em></p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_overview">1. Overview</a>
+  </li>
+  <li level="2">
+   <a href="#_key_characteristics">1.1. Key Characteristics</a>
+  </li>
+  <li level="2">
+   <a href="#_design_philosophy">1.2. Design Philosophy</a>
+  </li>
+  <li level="1">
+   <a href="#_solution_structure">2. Solution Structure</a>
+  </li>
+  <li level="2">
+   <a href="#_projects">2.1. Projects</a>
+  </li>
+  <li level="2">
+   <a href="#_directory_structure">2.2. Directory Structure</a>
+  </li>
+  <li level="1">
+   <a href="#_core_objects_nori_library">3. Core Objects (Nori Library)</a>
+  </li>
+  <li level="2">
+   <a href="#_dwg2">3.1. Dwg2</a>
+  </li>
+  <li level="2">
+   <a href="#_layer2">3.2. Layer2</a>
+  </li>
+  <li level="2">
+   <a href="#_ent2_entity_hierarchy">3.3. Ent2 (Entity Hierarchy)</a>
+  </li>
+  <li level="2">
+   <a href="#_poly">3.4. Poly</a>
+  </li>
+  <li level="2">
+   <a href="#_geometric_primitives">3.5. Geometric Primitives</a>
+  </li>
+  <li level="1">
+   <a href="#_application_objects_pix_layer">4. Application Objects (Pix Layer)</a>
+  </li>
+  <li level="2">
+   <a href="#_dwghub_static_coordinator">4.1. DwgHub (Static Coordinator)</a>
+  </li>
+  <li level="3">
+   <a href="#_command_routing">4.1.1. Command Routing</a>
+  </li>
+  <li level="2">
+   <a href="#_widget_system">4.2. Widget System</a>
+  </li>
+  <li level="3">
+   <a href="#_widget_base_class">4.2.1. Widget Base Class</a>
+  </li>
+  <li level="3">
+   <a href="#_widget_attributes">4.2.2. Widget Attributes</a>
+  </li>
+  <li level="3">
+   <a href="#_example_widget_linemaker">4.2.3. Example Widget: LineMaker</a>
+  </li>
+  <li level="3">
+   <a href="#_field_binding">4.2.4. Field Binding</a>
+  </li>
+  <li level="2">
+   <a href="#_dwgscene_rendering">4.3. DwgScene (Rendering)</a>
+  </li>
+  <li level="2">
+   <a href="#_undoredo_system">4.4. Undo/Redo System</a>
+  </li>
+  <li level="3">
+   <a href="#_undostack">4.4.1. UndoStack</a>
+  </li>
+  <li level="3">
+   <a href="#_undostep_base_class">4.4.2. UndoStep (Base Class)</a>
+  </li>
+  <li level="3">
+   <a href="#_example_modifydwgents">4.4.3. Example: ModifyDwgEnts</a>
+  </li>
+  <li level="2">
+   <a href="#_command_system">4.5. Command System</a>
+  </li>
+  <li level="3">
+   <a href="#_ecmd_enumeration">4.5.1. ECmd Enumeration</a>
+  </li>
+  <li level="3">
+   <a href="#_cmdrouter">4.5.2. CmdRouter</a>
+  </li>
+  <li level="2">
+   <a href="#_inputoutput">4.6. Input/Output</a>
+  </li>
+  <li level="3">
+   <a href="#_georeader">4.6.1. GEOReader</a>
+  </li>
+  <li level="3">
+   <a href="#_geowriter">4.6.2. GeoWriter</a>
+  </li>
+  <li level="3">
+   <a href="#_dxf_support">4.6.3. DXF Support</a>
+  </li>
+  <li level="1">
+   <a href="#_data_flow">5. Data Flow</a>
+  </li>
+  <li level="2">
+   <a href="#_user_interaction_flow">5.1. User Interaction Flow</a>
+  </li>
+  <li level="2">
+   <a href="#_mouse_event_processing">5.2. Mouse Event Processing</a>
+  </li>
+  <li level="2">
+   <a href="#_keyboard_event_processing">5.3. Keyboard Event Processing</a>
+  </li>
+  <li level="2">
+   <a href="#_rendering_flow">5.4. Rendering Flow</a>
+  </li>
+  <li level="2">
+   <a href="#_undoredo_flow">5.5. Undo/Redo Flow</a>
+  </li>
+  <li level="1">
+   <a href="#_key_subsystems">6. Key Subsystems</a>
+  </li>
+  <li level="2">
+   <a href="#_snap_system">6.1. Snap System</a>
+  </li>
+  <li level="2">
+   <a href="#_selection_system">6.2. Selection System</a>
+  </li>
+  <li level="2">
+   <a href="#_polyline_editing">6.3. Polyline Editing</a>
+  </li>
+  <li level="2">
+   <a href="#_layer_management">6.4. Layer Management</a>
+  </li>
+  <li level="2">
+   <a href="#_dimension_system">6.5. Dimension System</a>
+  </li>
+  <li level="2">
+   <a href="#_sheet_metal_features">6.6. Sheet Metal Features</a>
+  </li>
+  <li level="1">
+   <a href="#_architecture_patterns">7. Architecture Patterns</a>
+  </li>
+  <li level="2">
+   <a href="#_pattern_summary">7.1. Pattern Summary</a>
+  </li>
+  <li level="2">
+   <a href="#_dependency_injection">7.2. Dependency Injection</a>
+  </li>
+  <li level="2">
+   <a href="#_reactive_extensions_rx_net">7.3. Reactive Extensions (Rx.NET)</a>
+  </li>
+  <li level="2">
+   <a href="#_immutability">7.4. Immutability</a>
+  </li>
+  <li level="1">
+   <a href="#_testing_strategy">8. Testing Strategy</a>
+  </li>
+  <li level="2">
+   <a href="#_test_project_structure">8.1. Test Project Structure</a>
+  </li>
+  <li level="2">
+   <a href="#_test_approach">8.2. Test Approach</a>
+  </li>
+  <li level="1">
+   <a href="#_performance_considerations">9. Performance Considerations</a>
+  </li>
+  <li level="2">
+   <a href="#_rendering_optimization">9.1. Rendering Optimization</a>
+  </li>
+  <li level="2">
+   <a href="#_memory_management">9.2. Memory Management</a>
+  </li>
+  <li level="2">
+   <a href="#_responsiveness">9.3. Responsiveness</a>
+  </li>
+  <li level="1">
+   <a href="#_extension_points">10. Extension Points</a>
+  </li>
+  <li level="2">
+   <a href="#_adding_a_new_command">10.1. Adding a New Command</a>
+  </li>
+  <li level="2">
+   <a href="#_adding_a_new_entity_type">10.2. Adding a New Entity Type</a>
+  </li>
+  <li level="2">
+   <a href="#_adding_file_format_support">10.3. Adding File Format Support</a>
+  </li>
+  <li level="1">
+   <a href="#_troubleshooting">11. Troubleshooting</a>
+  </li>
+  <li level="2">
+   <a href="#_common_issues">11.1. Common Issues</a>
+  </li>
+  <li level="1">
+   <a href="#_future_enhancements">12. Future Enhancements</a>
+  </li>
+  <li level="1">
+   <a href="#_conclusion">13. Conclusion</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="flux/lts.html">LTS (Long term support mechanism)</a></span>
+ <span class="next"><a href="../software/index.html">3d party software</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

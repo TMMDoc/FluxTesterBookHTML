@@ -1,0 +1,791 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Bend Area Modeling</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../index.html">Developer Notes</a></li>
+  <li><button class="tree blank"></button><a href="../../resourcemap.html">Resource Map</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../tools/index.html">Tools</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../tools/codeformatting.html">Code Formatting</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/configuregit.html">Configuring Git</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/environment.html">Environment variables</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/assignments.html">Assignments</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/testsandbox.html">Testing with Windows Sandbox</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/singlefileapps.html">Single Binary Applications</a></li>
+    <li><button class="tree blank"></button><a href="../../tools/selfupdate.html">Self-Updating Applications</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../flux/index.html">Flux Guidelines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../flux/fluxdevelopementstyleguide.html">Flux Development Style Guide</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxgitworkflow.html">Flux Coding Workflow</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/releasenotes.html">Release notes for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/sonarcloud.html">SonarCloud analysis for Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/usingfluxsdk.html">Build a Flux SDK Program</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/shippingflux.html">Shipping Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/virtualdrives.html">Virtual drives</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxcomman.html">Flux command line options</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxconfig.html">Flux Configurations</a></li>
+    <li><button class="tree blank"></button><a href="../../flux/fluxboosti.html">Flux-Boost interface</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../index.html">TechNotes</a>
+   <ul>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../structure/index.html">Structure of Flux</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/formats/index.html">File formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/formats/fx.html">.FX File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/geo.html">.GEO File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/lst.html">.LST File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/bnc.html">.BNC File Format</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/wadfile.html">.WAD Files: Flux Resource Packages</a></li>
+        <li><button class="tree blank"></button><a href="../structure/formats/curlfiles.html">.Curl Files: ASCII config information</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/fluxstructure.html">Code structure of Flux</a></li>
+      <li><button class="tree blank"></button><a href="../structure/datamodel.html">Flux Data Model</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../structure/data/index.html">Data formats</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../structure/data/partinformation.html">Part.Dwg: Part Information in Drawing2</a></li>
+        <li><button class="tree blank"></button><a href="../structure/data/augoldfile.html">Au (Gold) files: stream encoding</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../structure/partload.html">Part.Load</a></li>
+      <li><button class="tree blank"></button><a href="../structure/partload2.html">Part.Load to Part.Dwg</a></li>
+      <li><button class="tree blank"></button><a href="../structure/walkthrough.html">From Drawing to NC Output</a></li>
+      <li><button class="tree blank"></button><a href="../structure/machineids.html">Machine ID Scheme</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../internal/index.html">Internals</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../internal/curveandsu.html">Curve and Surface Parametrization</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="index.html">Bend Notes</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="createbendmc.html">Creating bend machines</a></li>
+      <li><button class="tree blank"></button><a href="importbendmc.html">Importing bend machines</a></li>
+      <li><button class="tree blank"></button><a href="importbendtools.html">Importing bend tools</a></li>
+      <li><button class="tree blank"></button><a href="importcomponents.html">Importing bend and cell components</a></li>
+      <li><button class="tree blank"></button><a href="fluxmetacaminterface.html">Flux-MetaCAM interface</a></li>
+      <li><button class="tree blank"></button><a href="toolarvfields.html">ARV fields used in tool import</a></li>
+      <li><button class="tree blank"></button><a href="kfactorandradius.html">Bend radius and K factor calculation</a></li>
+      <li><button class="tree blank"></button><a class="active" href="bendareamo.html">Bend Area Modeling</a></li>
+      <li><button class="tree blank"></button><a href="bendinform.html">Bend Information in DXF files</a></li>
+      <li><button class="tree blank"></button><a href="suctioncup.html">Suction Cup Gripper information in dxf/geo files</a></li>
+      <li><button class="tree blank"></button><a href="customairg.html">Custom Air-Gap Tables</a></li>
+      <li><button class="tree blank"></button><a href="creatingfo.html">Creating fold tool .tdata file</a></li>
+      <li><button class="tree blank"></button><a href="customcell.html">Custom Cell Components</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../laser/index.html">Laser Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../laser/loadparts.html">LoadParts: What Gets Loaded and How</a></li>
+      <li><button class="tree blank"></button><a href="../laser/laserflow.html">Laser Flow: From 3D Model to Laser Tooling</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../ra/index.html">RightAngle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../ra/tracegatherer.html">Trace Gatherer</a></li>
+      <li><button class="tree blank"></button><a href="../ra/testingcontroller.html">Testing in Controller</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../robot/index.html">FluxRobot</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../flux/index.html">Flux Notes</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../flux/xlate.html">Translation tables</a></li>
+      <li><button class="tree blank"></button><a href="../flux/lts.html">LTS (Long term support mechanism)</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../pix.html">Pix Codebase Documentation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../software/index.html">3d party software</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../software/python.html">Python</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../documentation/index.html">Documentation</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/asciidoc/index.html">Bento tool</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/bento.html">Structure</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/asciidoc/attributes.html">Attributes</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/software/index.html">Software</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/software/softwarerequired.html">Software Requirement</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/prerequisites.html">Installation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/git.html">Git Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/environmentvariables.html">Environment Variable</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/software/tools/index.html">Tools</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/workflow/index.html">Workflow</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/roles.html">Roles</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/analyze.html">Analyze</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/edit.html">Edit</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/review.html">Proofread</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/approve.html">Pre-Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/publish.html">Publish</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/release.html">Release cycle</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/informationrequired.html">Information required for Documentation Team</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/workflow/checklist.html">Checklist for Documenters</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/styleguide.html">Styleguide</a></li>
+    <li><button class="tree blank"></button><a href="../../documentation/flavoring.html">Flavoring</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../documentation/translation/index.html">Translation</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../documentation/translation/deltatranslation.html">General process</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/anchor.html">Anchor points</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/generate/index.html">BT Diff Generation</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/edit/index.html">BT Translate</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/btapply/index.html">BT Apply Changes</a></li>
+      <li><button class="tree blank"></button><a href="../../documentation/translation/order/index.html">Order at Seprotec</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../documentation/citations.html">Citations</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../index.html">TechNotes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Bend Notes</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="bendareamo.html">Bend Area Modeling</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Bend Area Modeling</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>V1 ● 20130606 ● AV
+V2 ● 20140422 ● AV ● Added some documentation on <code>SequenceSign</code></p>
+</div>
+<div class="paragraph">
+<p>Sheet metal models contain some areas that are flat and some that bend. These connect only to each other, and in Flux are modeled using <code>E3Plane</code> and <code>E3Flex</code> entities. Planes can connect to flexes and flexes to planes, but no plane-plane or flex-flex connections are possible.</p>
+</div>
+<div class="paragraph">
+<p>Note that <code>Bend2</code> contains two seemingly disjointed pieces, but this is actually a single entity since these two bends are hard-bound to each other and cannot be processed separately.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image8.png" alt="image8" width="330" height="173"></span></p>
+</div>
+<div class="paragraph">
+<p>A typical model forms a tree with the base plane as the root. Alternate levels in this tree are bends. In this tree each bend connects to a flat on the up, or leeward, side and to one or more flats on the down, or windward, side.</p>
+</div>
+<div class="paragraph">
+<p>In the more general case, there could be two or more connections even on the leeward side. Consider this model, with <code>F1</code> as the base plane.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image9.png" alt="Flat-bend tree" width="500" height="162"></span></p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image10.png" alt="General case" width="532" height="200"></span></p>
+</div>
+<div class="paragraph">
+<p>Both <code>B1</code> and <code>B2</code> are connected to <code>F4</code> on their leeward side. However, this is a weaker connection than their connection to <code>F1</code>, which is the one and only dominant leeward connection.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The model is not quite a tree. It is really a DAG, a directed acyclic graph, as the subsequent examples show.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_deformable_areas">Deformable areas</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Here is the hierarchy of deformation operations.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image11.png" alt="image11" width="367" height="174"></span></p>
+</div>
+<div class="paragraph">
+<p>Not all possible deformations can be used for sheet metal. Here, we deal only with a subset of these deformations called developable deformations. These are deformed surfaces that can be unfolded flat without any area changes. For example, a section of a cone can be unfolded flat without any area change. A section of a sphere cannot; a sphere is not developable, while a cone is.</p>
+</div>
+<div class="paragraph">
+<p>Mostly, though, we are dealing with prismatic deformation, where the deformation happens only in two dimensions across a cross-section, which can then be extruded in a straight line. We therefore focus on prismatic deformations.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_iflexspine">IFlexSpine</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>IFlexSpine</code> provides the interface used to describe flexure or bending in 2D, meaning the cross-section. Simply put, the spine is the center line through the cross-section of a bending area.</p>
+</div>
+<div class="paragraph">
+<p><code>IFlexSpine</code> defines an interface, and Flux can provide multiple implementations of it to support air-bends, hems, Z-bends, and similar cases. To convert this cross-section into a surface, a UV curve, meaning a trim curve, is mapped to it. The UV curve has the same Y height as the flat length of the <code>IFlexSpine</code> and must extend from <code>Y=0</code> to <code>Y=FlatLength</code>.</p>
+</div>
+<div class="paragraph">
+<p>The origin point of the UV curve is mapped to the start point of the flex curve, which is the leeward-side point.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">interface IFlexSpine
+{
+    Pline GetSpine(double bendLie); // Gets the spine at a given bending lie
+    double Thickness; // Gets the thickness
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A <code>bendLie</code> of <code>0</code> corresponds to fully flat, while a <code>bendLie</code> of <code>1</code> corresponds to fully folded. This returns a <code>Pline</code> where the start point should be connected to the leeward plane and the end point should be connected to the windward side.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_mating_e3plane_and_e3flex_objects">Mating E3Plane and E3Flex objects</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The mating of the <code>IFlexSpine</code> is done only to the parent, meaning the <code>E3Plane</code> connected on the leeward side.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image12.png" alt="IFlexSpine" width="417" height="172"></span></p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image13.png" alt="IFlexSpine2" width="818" height="167"></span></p>
+</div>
+<div class="paragraph">
+<p>On the plane, the coordinate system is established as follows:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Variable</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Org</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Center of the sidewall where the <code>E3Flex</code> is to connect. This uses only thick-plane, true-shape models.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">XVec</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Along the edge direction, from <code>edge.P1</code> to <code>edge.P2</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">YVec</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Facing outward, opposite of <code>edge.InVec</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ZVec</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Computed as <code>XVec * YVec</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>In this coordinate system, the bend itself might be positive, toward the positive Z direction, or negative, toward the negative Z direction.</p>
+</div>
+<div class="paragraph">
+<p>The coordinate system on the <code>E3Flex</code> is established so that it connects neatly to the plane. The cross-section spine should now be interpreted as being in the YZ space. For the previous example, this is how it should look, with the X axis coming out of the paper.</p>
+</div>
+<div class="paragraph">
+<p>So, the <code>E3Plane</code> provides a socket coordinate system to which the <code>E3Flex</code> plug coordinate system is mated. Consider an <code>IFlexSpine</code> whose <code>Pline</code> looks like this:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image14.png" alt="Plane-Flex mate" width="366" height="268"></span></p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image15.png" alt="SideView" width="213" height="160"></span></p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image16.png" alt="image16" width="204" height="193"></span></p>
+</div>
+<div class="paragraph">
+<p>When this is converted into a 3D object by using the trim curve to loft it, the result is a 3D object defined in its own coordinate space by extruding the trim curve X direction along Z.</p>
+</div>
+<div class="paragraph">
+<p>Now define the origin, X, and Y vectors for the plug coordinate system for this <code>E3Flex</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Pline pline = IFlexSpine.GetSpine(0.5);
+Point2 a = pline.P1;
+Vector2 av = Vector2.UnitVec(pline[0].GetSlopeAt(0));
+Point3 Org = Point3(a.X, a.Y, 0);
+Vector3 XVec = Vector3(0, 0, 1); // the Z axis is the local X-vector
+Vector3 YVec = Vector3(av.X, av.Y, 0);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This <code>Org</code>, <code>XVec</code>, and <code>YVec</code> define the plug coordinate system for the <code>E3Flex</code>, and this can be mated to the corresponding socket in the parent <code>E3Plane</code>.</p>
+</div>
+<div class="sect2">
+<h3 id="_tail_coordinate">Tail coordinate</h3>
+<div class="paragraph">
+<p>For any <code>E3Flex</code> we can also define a tail coordinate system easily.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image17.png" alt="3DView" width="338" height="198"></span></p>
+</div>
+<div class="paragraph">
+<p>This is how it can be computed:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Pline pline = IFlexSpline.GetSpine(lie);
+Segment seg = pline[pline.Count - 1];
+Point2 b = seg.B;
+Vector2 bv = seg.GetSlopeAt(1.0);
+Org = Point3(b.X, b.Y, 0);
+XVec = Vector3.ZAxis;
+YVec = Vector3(bv.X, bv.Y, 0);</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+As the lie changes the tail coordinate system moves around, and so will usually the plug coordinate system. This is because the spine may be defined in such a manner that the start point is not fixed. This can actually be a good way to define a simple air-bending spine so that automatic simulation-ready model sinking is supported.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_class_e3flex">class E3Flex</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>With these definitions, <code>E3Flex</code> can be defined like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class E3Flex
+{
+    public IFlexSpine Spine; // This provides the cross-section of bending
+    public Pline[] Trims; // The set of trimming curves, multiple pieces and holes possible
+    CoordSystem GetPlugCS(double bendLie); // The coordinate system on the plug side
+    CoordSystem GetTailCS(double bendLie); // The coordinate system on the tail side
+    E3Plane[] Leeward; // Set of planes connected to our leeward edge
+    double FlatLength; // The flat length
+    Mesh3 GetMesh(double bendLie); // The mesh of this at a particular lie
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Correspondingly, in the <code>E3Plane</code> objects, sockets are provided where the <code>E3Flex</code> objects connect.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="img/image18.png" alt="Tail coordinate" width="271" height="245"></span></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">class E3Plane
+{
+    ...
+    Tuple&lt;E3Flex, CoordSystem&gt;[] Sockets; // Flex objects connect to these
+}</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+This was later changed so that the socket <code>CoordSystem</code> is stored directly along with the flex itself as a property. That simplifies the <code>E3Plane</code> side to a simple list of <code>E3Flex</code>, called <code>Windward</code>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_posing_a_model">Posing a Model</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A well-formed, bending-ready sheet metal model has these characteristics:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>It is simply connected, with no loops and no disjoint pieces.</p>
+</li>
+<li>
+<p>It contains only planes and flexes, meaning <code>E3Plane</code> and <code>E3Flex</code> objects.</p>
+</li>
+<li>
+<p>There is a unique <code>BasePlane</code>, typically the largest plane in the model.</p>
+</li>
+<li>
+<p>Each plane has zero or more flexes connected to it on its windward side.</p>
+</li>
+<li>
+<p>Each flex has zero or more planes connected to it on its windward side.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>So the model forms a simple tree, with the <code>BasePlane</code> as the root and alternate layers of the tree containing planes and flexes.</p>
+</div>
+<div class="paragraph">
+<p>Each flex represents a point of flexure and can go between fully folded, <code>lie = 1</code>, and fully flat, <code>lie = 0</code>. As a flex deforms, it moves all its windward descendants along with it, meaning the subtree under that flex. Since the base plane is at the root and is windward of nobody, the base plane never moves, but all other entities in the model can move or deform as the flexes change their lies.</p>
+</div>
+<div class="paragraph">
+<p>To capture the state of a model for display, the <code>PoseSheet</code> class is very useful. This maintains a pose, or transformation matrix, for each entity. For the flexes, it also maintains a mesh that captures the current, possibly partially bent, state of that flex.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">PoseSheet ps = new PoseSheet(model);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Then, the number of flexes in the model can be found like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">int cFlexes = ps.Flexes.Length;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>All entities, both planes and flexes, can be drawn like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">foreach (PoseSheet.Entry e in ps.Entries)
+{
+    PushTransform(e.Xfm);
+    DrawMesh(e.Mesh);
+    PopTransform();
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Initially, a <code>PoseSheet</code> is constructed with all flexes fully folded and the entities are therefore in their fully folded, home, position. So all transformation matrices are identity matrices at this point. The model can then be posed to some arbitrary state, where each flex is in any condition between <code>0</code> and <code>1</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">ps.SetLies(new double[] { 0, 0.5, 0.5, 1 });</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This sets the first flex flat, the next two partially folded, and the final one fully folded. After this, reading back the <code>ps.Entries</code> list returns entries with updated transformation matrices and meshes regenerated to reflect the changed state of some of these flexes.</p>
+</div>
+<div class="paragraph">
+<p>The number of doubles passed to <code>ps.SetLies</code> must match the number of flexes in the model, meaning <code>ps.Flexes.Length</code>. The flexes are listed in topological order. Flux starts from the base plane and traverses the tree, picking up flexes as they are encountered. This is the order in which the lie values are applied. The actual list of flexes in this order can be obtained like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">E3Flex[] flexes = ps.Flexes;</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_posesheet_and_bend_ops">PoseSheet and bend ops</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>PoseSheet</code> provides a very low-level way to pose a model by manipulating every flex to any bending lie. During the actual bending process, not all these possible poses are required. Only a small subset is needed. For example, a pose like <code>{ 0, 0.5, 0.5, 1 }</code> is unlikely to be useful since it represents no particular partially folded state of the model.</p>
+</div>
+<div class="paragraph">
+<p>In the simple case, there will be some bends fully done, <code>lie = 1</code>, some that are not yet started, <code>lie = 0</code>, and one that is partially done, meaning the current bend. So this could be a viable set of lies:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">{ 0, 1, 0, 0.5 }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This means flexes <code>0</code> and <code>2</code> are not yet started, flex <code>1</code> is done, and flex <code>3</code> is half done. This implies that the bending sequence is such that flex <code>1</code> is the first bend, flex <code>3</code> is the next, and flexes <code>0</code> and <code>2</code> follow after. So the actual lies being passed to <code>SetLies</code> during typical bending simulations are dependent on the bending sequence.</p>
+</div>
+<div class="paragraph">
+<p>In general, the <code>BendTech</code> will generate a set of lie values and pass them to <code>PoseSheet.SetLies</code>. If the BendTech is asked to pose the model at 50% done of bend 3, it can compute the lies for all internal flexes.</p>
+</div>
+<div class="sect2">
+<h3 id="_bending_sequence">Bending sequence</h3>
+<div class="paragraph">
+<p>The flexes in the <code>PoseSheet</code> are in an invariant order that depends only on the topology of the model and does not change once a model is created. As the bending sequence is shuffled around, the <code>BendTech</code> must map the folding lies to match the underlying invariant topological sequence of flexes.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_grouping_and_ungrouping_of_bends">Grouping and ungrouping of bends</h3>
+<div class="paragraph">
+<p>Assume there are four flexes with IDs <code>1</code>, <code>2</code>, <code>3</code>, and <code>4</code>. Assume further that flexes <code>2</code> and <code>3</code> are collinear bends that have now been grouped. So there are only three bend operations: <code>1</code>, <code>2+3</code>, and <code>4</code>. If the model is halfway through the second bend, the BendTech would do this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">ps.SetLies(new double[] { 1, 0.5, 0.5, 0 });</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This means flex <code>1</code> is folded, flexes <code>2</code> and <code>3</code> are half folded because they are bend 2, and flex <code>4</code> is flat because it is bend 3.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_pre_bending">Pre-bending</h3>
+<div class="paragraph">
+<p>Grouping creates the situation where multiple flexes are ganged together into one bend. Pre-bends are the opposite situation: multiple bend operations act on one flex.</p>
+</div>
+<div class="paragraph">
+<p>Suppose there is a 90-degree internal angle that is first pre-bent to 135 internal. The first bend takes it halfway, from lie <code>0</code> to lie <code>0.5</code>, and the second bend takes it the rest of the way, from <code>0.5</code> to <code>1</code>.</p>
+</div>
+<div class="paragraph">
+<p>Now there is just one flex, but two bend operations. Each bend operation itself goes from not yet started, lie <code>0</code>, to fully complete, lie <code>1</code>. Lie <code>1</code> of the first bend operation corresponds to bending lie <code>0.5</code> for the flex. Lie <code>0.5</code> of the second operation corresponds to bending lie <code>0.75</code> for the flex.</p>
+</div>
+<div class="paragraph">
+<p>One of the basic operations a <code>BendTech</code> can do is this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">double[] BendTech.GetRawLies(int nBend, double fBendLie);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Given a list of flexes in topological order, this returns the lies to which those flexes must be set in order to pose the model at the given bend lie of the given bend in sequence.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+This was later changed to <code>BendTech.ApplyToPoseSheet</code>, which computes this list of lies and applies them to the <code>PoseSheet</code> in one operation.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sequence_signature">Sequence-signature</h3>
+<div class="paragraph">
+<p>A higher-level way of doing grouping, ungrouping, pre-bending, and shuffling of the sequence is by calling <code>BendTech.SetSequence</code> and passing in a sequence-signature string.</p>
+</div>
+<div class="paragraph">
+<p>In the simplest case, the sequence-signature is a simple set of integers, comma-separated, like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">0,3,4</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>These are assumed to be the UIDs of <code>E3Flex</code> objects within the model.</p>
+</div>
+<div class="paragraph">
+<p>It is quite possible that some of these flexes might have multiple phases. In that case the phase is specified with a decimal point. For example, another valid sequence is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">0, 3.0, 4, 3.1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This means that the second bend is the pre-bending for flex <code>3</code>, followed finally by the complete bending for flex <code>3</code>.</p>
+</div>
+<div class="paragraph">
+<p>It is also possible that a bend operation contains two separate flexes that are group-bent. In that case the sequence might look like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">0, 3.0, 2+4, 3.1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This means that the third bend is a group bend made of flexes <code>2</code> and <code>4</code>. Suppose there is a group bend of a hemming operation. Then a sequence might end up like this:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">4, 3.0+5.0, 2, 1, 3.1+5.1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This can also be read back using the <code>BendTech.SequenceSign</code> property, and it provides a succinct representation of the entire bend sequence, including pre-bends and bend grouping.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Each <code>E3Flex</code> is assigned a UID when it is added into the model. This is just a monotonically increasing integer property of the model and is never reused. As entities are added or removed, the UID number keeps counting up.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_deformable_areas">Deformable areas</a>
+  </li>
+  <li level="1">
+   <a href="#_iflexspine">IFlexSpine</a>
+  </li>
+  <li level="1">
+   <a href="#_mating_e3plane_and_e3flex_objects">Mating E3Plane and E3Flex objects</a>
+  </li>
+  <li level="2">
+   <a href="#_tail_coordinate">Tail coordinate</a>
+  </li>
+  <li level="1">
+   <a href="#_class_e3flex">class E3Flex</a>
+  </li>
+  <li level="1">
+   <a href="#_posing_a_model">Posing a Model</a>
+  </li>
+  <li level="1">
+   <a href="#_posesheet_and_bend_ops">PoseSheet and bend ops</a>
+  </li>
+  <li level="2">
+   <a href="#_bending_sequence">Bending sequence</a>
+  </li>
+  <li level="2">
+   <a href="#_grouping_and_ungrouping_of_bends">Grouping and ungrouping of bends</a>
+  </li>
+  <li level="2">
+   <a href="#_pre_bending">Pre-bending</a>
+  </li>
+  <li level="2">
+   <a href="#_sequence_signature">Sequence-signature</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="kfactorandradius.html">Bend radius and K factor calculation</a></span>
+ <span class="next"><a href="bendinform.html">Bend Information in DXF files</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@400;600&family=Nunito+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:ital,wght@0,400;0,600;1,400;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Quick Reference</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/logo.png" width="207" height="34" /></div>
+        <div><p>Metamation Developer Notes</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../index.html">FluxTester</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../start/index.html">Getting started</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../start/git.html">Git installation</a></li>
+    <li><button class="tree blank"></button><a href="../../start/configuregit.html">Git Configuration</a></li>
+    <li><button class="tree blank"></button><a href="../../start/flawui.html">Install and Run FlawUI</a></li>
+    <li><button class="tree blank"></button><a href="../../start/codeformatting.html">Code Formatting</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../tutorial/index.html">Tutorial</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../tutorial/tutorial.html">Fluxtester Tutorial</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/first.html">Writing Your First Test</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/tst1.html">Learm from other tests</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/attrib.html">Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/command.html">Flux Command files</a></li>
+    <li><button class="tree blank"></button><a href="../../tutorial/ahk.html">Using AHK for Coordinates</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../fileformats/index.html">File formats</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../fileformats/fx.html">.FX File Format</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/geo.html">.GEO File Format</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/lst.html">.LST File Format</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/lsttechno.html">.LST file - technology</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/bnc.html">BNC File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/curl.html">CURL File Overview</a></li>
+    <li><button class="tree blank"></button><a href="../../fileformats/dump.html">TechDump file</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../cookbook/index.html">Code Recepies</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../cookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/03-file-operations.html">File Operations</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/04-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/08-part-manipulation.html">Part Manipulation</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/05-ui-automation-patterns.html">UI Automation Patterns</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/06-assertions-validations.html">Assertions & Validations</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/07-test-specific-utilities.html">Test-Specific Utilities</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/08-common-test-workflows.html">Common Test Workflows</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/16-script-execution.html">Script Execution</a></li>
+    <li><button class="tree blank"></button><a href="../../cookbook/06-6-fx-command-file-usage.html">FX Command File Usage</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../bendtechno/index.html">Recepies BendTooling</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../bendtechno/03-3-common-flux-script-commands.html">Common Flux Script Commands</a></li>
+    <li><button class="tree blank"></button><a href="../../bendtechno/04-4-batch-script-pattern-commands-add.html">Batch Script Pattern</a></li>
+    <li><button class="tree blank"></button><a href="../../bendtechno/05-5-machine-settings-commands-used-in-scripts.html">Machine Settings</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../index.html">Recepies Lasertechno</a>
+   <ul>
+    <li>
+     <button class="tree open"></button>
+     <a href="index.html">Job</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="03-idisposable-pattern-setup.html">IDisposable Pattern Setup</a></li>
+      <li><button class="tree blank"></button><a href="04-file-operations.html">File Operations</a></li>
+      <li><button class="tree blank"></button><a href="05-job-creation-management.html">Job Creation & Management</a></li>
+      <li><button class="tree blank"></button><a href="06-layout-operations.html">Layout Operations</a></li>
+      <li><button class="tree blank"></button><a href="07-part-management.html">Part Management</a></li>
+      <li><button class="tree blank"></button><a href="08-sheet-management.html">Sheet Management</a></li>
+      <li><button class="tree blank"></button><a href="09-part-properties-configuration.html">Part Properties Configuration</a></li>
+      <li><button class="tree blank"></button><a href="10-dialog-interactions.html">Dialog Interactions</a></li>
+      <li><button class="tree blank"></button><a href="11-add-dialog-search-sorting.html">Add Dialog: Search & Sorting</a></li>
+      <li><button class="tree blank"></button><a href="15-data-extraction-validation.html">Data Extraction & Validation</a></li>
+      <li><button class="tree blank"></button><a href="17-common-job-workflows.html">Common Job Workflows</a></li>
+      <li><button class="tree blank"></button><a href="18-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a class="active" href="21-quick-reference-operation-matrix.html">Quick Reference</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../nestingcookbook/index.html">Nesting</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../nestingcookbook/02-test-structure-attributes.html">Test Structure & Attributes</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/03-fixture-setup-teardown.html">Fixture Setup & Teardown</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/06-quick-nest-operations.html">Quick-Nest Operations</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/07-part-selection.html">Part Selection</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/09-keyboard-input-commands.html">Keyboard & Input Commands</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/10-mouse-operations.html">Mouse Operations</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/11-renesting-operations.html">Renesting Operations</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/12-recompute-operations.html">Recompute Operations</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/13-validation-assertions.html">Validation & Assertions</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/14-script-execution.html">Script Execution</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/15-common-nesting-workflows.html">Common Nesting Workflows</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/16-helper-methods-reference.html">Helper Methods Reference</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/17-best-practices.html">Best Practices</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/18-common-pitfalls-solutions.html">Common Pitfalls & Solutions</a></li>
+      <li><button class="tree blank"></button><a href="../nestingcookbook/19-quick-reference-cheat-sheet.html">Quick Reference Cheat Sheet</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../index.html">Recepies Lasertechno</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Job</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="21-quick-reference-operation-matrix.html">Quick Reference</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Quick Reference</h1>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 38%;">
+<col style="width: 31%;">
+<col style="width: 31%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Operation</th>
+<th class="tableblock halign-left valign-top">Command</th>
+<th class="tableblock halign-left valign-top">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open Job</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Utils.OpenJobOrLayout (path)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Utils.OpenJobOrLayout (Utils.tData &#43; "TwinJob.fxjob")</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Create Job</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CreateNewJob ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>var job = CreateNewJob ();</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Get Job Window</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GetNewJobWindow ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>var jobWin = GetNewJobWindow ();</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add Part</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AddPartsOrLayouts (ELoadOption.Part, parts)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AddPartsOrLayouts (ELoadOption.Part, new[] { "123.fx" })</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set Priority</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>partsTable.FindChildAt (idx &#43; 3).DoubleClick ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set via textbox entry</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set Group</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>partsTable.FindChildAt (idx &#43; 6).DoubleClick ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set
+via textbox entry</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add Layout</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job.FindFirstChild ("cAddLayout").Click ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Loop for
+multiple</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renest</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job.FindFirstChild ("cNesting").Click ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wait with
+<code>WaitTillNestingCompletes()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Search Parts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GetSearchBox ().FindFirstChild (&#8230;&#8203;).AsTextBox ().Text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>searchBox.Text = "PartName"</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sort Parts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GetComboBox ().Select ("Name")</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Multiple sort options
+available</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Validate Count</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CheckPartsCountInLayout (expected)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CheckPartsCountInLayout (5)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Save Parts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job.FindFirstChild ("cSavePart").Click ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specify save
+folder</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Export Sheet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>g.FindFirstDescendant (a =&gt; a.ByName ("Export&#8230;&#8203;")).Click ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DXF
+format</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Import Sheet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job.FindFirstChild ("cImportSheet").Click ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Choose
+DXF file</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>This recipe book covers all major patterns and commands used in the
+Job.cs framework for creating automated job management and nesting tests
+in the Flux application.</p>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc"></aside>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="18-helper-methods-reference.html">Helper Methods Reference</a></span>
+ <span class="next"><a href="../nestingcookbook/index.html">Nesting</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2025 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>
